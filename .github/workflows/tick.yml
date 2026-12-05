@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
+      - uses: actions/checkout@v4
       - name: Пульс
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,6 +34,17 @@ jobs:
           start=$(date +%s)
           while [ $(( $(date +%s) - start )) -lt 20700 ]; do
             gh workflow run tg.yml -R "$REPO" -f mode=auto && echo "$(date -u +%H:%M) канал разбужен" || echo "$(date -u +%H:%M) не вышло разбудить"
+            mode=$(gh api "repos/$REPO/contents/site/data.json" --jq .content |
+              base64 -d | python3 scripts/collection_due.py) || mode=""
+            if [ -n "$mode" ]; then
+              inflight=$(gh run list -R "$REPO" --workflow site.yml --limit 30 --json displayTitle,status,conclusion,createdAt \
+                --jq '[.[] | select(.displayTitle == "Сводка НХЛ: '"$mode"'" and
+                  ((.status != "completed" and ((now - (.createdAt | fromdateiso8601)) < 2400)) or
+                  (.conclusion == "success" and ((now - (.createdAt | fromdateiso8601)) < 1200))))] | length') || inflight=unknown
+              if [ "$inflight" = "0" ]; then
+                gh workflow run site.yml -R "$REPO" -f mode="$mode" && echo "Резервный сбор: $mode"
+              fi
+            fi
             sleep 600
           done
           gh workflow run tick.yml -R "$REPO" && echo "цепочка продолжена"

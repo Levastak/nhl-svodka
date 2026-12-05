@@ -307,17 +307,34 @@ def main(ap, dp, pp, gp_=None):
 
     unmatched = {"goalies": [], "injuries": []}
 
-    def gsax_factor(label):
-        if not label:
-            return 0.0, 1.0
+    def gsax_rate(label):
         k = nkey(label)
-        if k not in gsx_n and k not in cur_n and not any(nkey(g.get("name")) == k for g in D.get("goalies", [])):
-            unmatched["goalies"].append(label.split("(")[0].strip())
-        pg, px = (gsx_n.get(k) or [0.0, 0.0])
+        pg, px = gsx_n.get(k, (0.0, 0.0))
         c = cur_n.get(k) or {}
-        cg = (c.get("xga") or 0) - (c.get("ga") or 0); cx = c.get("xga") or 0
-        g = (pg + cg) / (px + cx + G_K)
-        return g, max(0.9, min(1.1, 1 - G_W * g))
+        cx = c.get("xga") or 0
+        return (pg + (cx - (c.get("ga") or 0))) / (px + cx + G_K)
+
+    available_goalies = gsx_n.keys() | cur_n.keys()
+    goalie_groups = defaultdict(list)
+    for g in D.get("goalies", []):
+        if g.get("gp") and nkey(g.get("name")) in available_goalies:
+            goalie_groups[g["team"]].append((gsax_rate(g["name"]), g["gp"]))
+    team_rates = {team: sum(rate * gp for rate, gp in group) / sum(gp for _, gp in group)
+                  for team, group in goalie_groups.items()}
+
+    def gsax_factor(team, label):
+        k = nkey(label)
+        known = k in gsx_n or k in cur_n
+        announced = label and k != nkey("не объявлен")
+        pending = announced and "не подтв" in label.lower()
+        if announced and known and not pending:
+            rate, basis = gsax_rate(label), "starter"
+        else:
+            if announced and not known:
+                unmatched["goalies"].append(label.split("(")[0].strip())
+            rate = team_rates.get(team, 0.0)
+            basis = "team" if team in team_rates else "league"
+        return rate, max(0.9, min(1.1, 1 - G_W * rate)), basis
 
     # --- травмы
     sk = defaultdict(list)
@@ -464,8 +481,8 @@ def main(ap, dp, pp, gp_=None):
         return n < COACH_N
 
     out = []; horizon = []
-    up_keys = {(m["away"], m["home"]) for m in D.get("upcoming", [])}
-    fut = [dict(w, horizon=True) for w in D.get("week", []) if w.get("date", "") > up_day and (w["away"], w["home"]) not in up_keys]
+    up_ids = {m["id"] for m in D.get("upcoming", [])}
+    fut = [dict(w, horizon=True) for w in D.get("week", []) if w.get("date", "") > up_day and w["id"] not in up_ids]
     for m in D.get("upcoming", []) + fut:
         a, h = m["away"], m["home"]
         day = m.get("date") or up_day
@@ -474,8 +491,8 @@ def main(ap, dp, pp, gp_=None):
         gl = (m.get("goalies") or []) + [None, None]
         ta, ca, la_ = talent(a, gl[0]); th, ch, lh_ = talent(h, gl[1])
         mix_a, mix_h = team_mix(a), team_mix(h)
-        ga_, fa = gsax_factor(gl[0])   # множитель к голам ПРОТИВ гостей
-        gh_, fh = gsax_factor(gl[1])
+        ga_, fa, gbase_a = gsax_factor(a, gl[0])   # множитель к голам ПРОТИВ гостей
+        gh_, fh, gbase_h = gsax_factor(h, gl[1])
         is_po = str(m.get("id", ""))[4:6] == "03"
         neutral = bool(m.get("neutral"))
         ha_g = 0.0 if neutral else ha
@@ -524,8 +541,8 @@ def main(ap, dp, pp, gp_=None):
                  p_over=round(p_over, 3), p_under=round(1 - p_over, 3),
                  fair_home=round(1 / ph, 2), fair_away=round(1 / pa, 2),
                  b2b_away=b2b_a, b2b_home=b2b_h, pacific_home=pac, playoff=is_po, neutral=neutral, out_home=out_h, out_away=out_a, new_coach_home=nc_h, new_coach_away=nc_a, p_ot_home=round(q_ot, 3), shares_home=[round(v, 3) for v in sh_h] if sh_h else None, shares_away=[round(v, 3) for v in sh_a] if sh_a else None, shares_adj=round(sh_adj, 3),
-                 goalie_away=dict(name=gl[0], gsax_rate=round(ga_, 4), talent=round(ta, 4), team_level=round(mix_a, 4), factor=round(fa, 3), sv=ca.get("sv"), gp=ca.get("gp"), last=la_),
-                 goalie_home=dict(name=gl[1], gsax_rate=round(gh_, 4), talent=round(th, 4), team_level=round(mix_h, 4), factor=round(fh, 3), sv=ch.get("sv"), gp=ch.get("gp"), last=lh_),
+                 goalie_away=dict(name=gl[0], gsax_rate=round(ga_, 4), basis=gbase_a, talent=round(ta, 4), team_level=round(mix_a, 4), factor=round(fa, 3), sv=ca.get("sv"), gp=ca.get("gp"), last=la_),
+                 goalie_home=dict(name=gl[1], gsax_rate=round(gh_, 4), basis=gbase_h, talent=round(th, 4), team_level=round(mix_h, 4), factor=round(fh, 3), sv=ch.get("sv"), gp=ch.get("gp"), last=lh_),
                  inj_away=inj_a, inj_home=inj_h, inj_adj_away=round(ia, 3), inj_adj_home=round(ih, 3), inj_def_away=round(ja, 3), inj_def_home=round(jh, 3),
                  rating_away=dict(att=round(math.exp(att[a]), 3), dfn=round(math.exp(dfn[a]), 3)),
                  rating_home=dict(att=round(math.exp(att[h]), 3), dfn=round(math.exp(dfn[h]), 3)))
@@ -599,7 +616,7 @@ def main(ap, dp, pp, gp_=None):
         if not xg_ok: miss.append("xg")             # нет командного xG MoneyPuck — сила только по голам
         if not (sh_h and sh_a): miss.append("shares")
         for side, nm_g in (("away", gl[0]), ("home", gl[1])):
-            if not nm_g: miss.append(f"goalie_{side}")
+            if not nm_g or nkey(nm_g) == nkey("не объявлен"): miss.append(f"goalie_{side}")
             elif nkey(nm_g) not in gsx_n and nkey(nm_g) not in cur_n: miss.append(f"goalie_{side}_unknown")
             elif "не подтв" in nm_g: miss.append(f"goalie_{side}_unconfirmed")
         if inj_unmatched(a) or inj_unmatched(h): miss.append("injuries_unmatched")

@@ -173,7 +173,11 @@ function essayOf(p){const g=((D.model_tab||{}).games||{})[p.id];if(g)return Arra
 function modelWhy(m,p){const out=[];const ra=p.rating_away,rh=p.rating_home;const nm=x=>String(x||"").split("(")[0].trim();
   if(ra&&rh)out.push(`Сила по матчам сезона с поправкой на прошлый: ${RU[m.away]} — атака ${Math.round(ra.att*100)}, оборона ${Math.round(100/ra.dfn)}; ${RU[m.home]} — атака ${Math.round(rh.att*100)}, оборона ${Math.round(100/rh.dfn)}. 100 — средний уровень лиги.`);
   if(M.league&&M.league.home_adv!=null)out.push(`Своя площадка: в этом сезоне хозяева забивают в среднем на ${Math.round(M.league.home_adv*100)}% больше гостей.`);
-  for(const [t,g,o] of [[m.away,p.goalie_away,m.home],[m.home,p.goalie_home,m.away]])if(g&&g.name&&g.factor&&Math.abs(g.factor-1)>=.02)out.push(`${nm(g.name)} (${RU[t]}) по сейвам сверх ожидаемого ${g.factor>1?"ниже":"выше"} среднего вратаря лиги: ожидаемые голы ${RU[o]} ${g.factor>1?"+":"−"}${Math.round(Math.abs(1-g.factor)*100)}%.`);
+  for(const [t,g,o] of [[m.away,p.goalie_away,m.home],[m.home,p.goalie_home,m.away]]){
+    if(!g||!g.factor||Math.abs(g.factor-1)<.02)continue;
+    const who=g.basis==="team"?`Вратари ${RU[t]}`:g.name?`${nm(g.name)} (${RU[t]})`:null;
+    if(who)out.push(`${who} по сейвам сверх ожидаемого ${g.factor>1?"ниже":"выше"} среднего уровня лиги: ожидаемые голы ${RU[o]} ${g.factor>1?"+":"−"}${Math.round(Math.abs(1-g.factor)*100)}%.`);
+  }
   for(const [t,l,adj,def] of [[m.away,p.inj_away,p.inj_adj_away,p.inj_def_away],[m.home,p.inj_home,p.inj_adj_home,p.inj_def_home]])if(l&&l.length)out.push(`Без ${l.map(x=>x.name).join(", ")}: атака ${RU[t]} −${Math.round((adj||0)*100)}%${def?`, соперник забивает +${Math.round(def*100)}%`:""}.`);
   if(p.b2b_away||p.b2b_home)out.push(`Второй матч за два дня: ${[p.b2b_away&&RU[m.away],p.b2b_home&&RU[m.home]].filter(Boolean).join(" и ")}. Самый надёжный фактор на истории: модель снимает уставшей команде 5% голов.`);
   for(const [t,f] of [[m.away,p.new_coach_away],[m.home,p.new_coach_home]])if(f)out.push(`У ${RU[t]} новый главный тренер: первые 10 матчей после смены обычно лучше ожиданий, модель добавляет 5%.`);

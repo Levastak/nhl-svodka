@@ -125,6 +125,21 @@ class PublicationRules(unittest.TestCase):
         calls, state = self.run_auto("2026-10-18T18:15:00+03:00", posted=posted, hot=True)
         self.assertEqual(calls, 1)
 
+    def test_site_lead_and_editorial_queue_share_daily_cap(self):
+        posted = {f"feed:{i}": f"2026-10-18T{8+i:02}:00:00Z" for i in range(5)}
+        calls, _ = self.run_auto("2026-10-18T19:00:00+03:00", key="news:site-lead", posted=posted)
+        self.assertEqual(calls, 0)
+        posted["news:site-lead"] = posted.pop("feed:4")
+        calls, _ = self.run_auto("2026-10-18T19:00:00+03:00", posted=posted)
+        self.assertEqual(calls, 0)
+
+    def test_site_lead_starts_the_same_seventy_five_minute_gap(self):
+        posted = {"news:site-lead": "2026-10-18T14:00:00Z"}
+        calls, _ = self.run_auto("2026-10-18T18:14:00+03:00", posted=posted, hot=True)
+        self.assertEqual(calls, 0)
+        calls, _ = self.run_auto("2026-10-18T18:15:00+03:00", posted=posted, hot=True)
+        self.assertEqual(calls, 1)
+
     def test_match_report_respects_global_gap_even_at_night(self):
         for gap, expected in [(19, 0), (20, 1)]:
             calls, _ = self.run_auto("2026-11-18T03:00:00+03:00", key="result:2026020342", gap_minutes=gap)

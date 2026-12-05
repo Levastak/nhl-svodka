@@ -13,10 +13,11 @@ import os
 import re
 from zoneinfo import ZoneInfo
 
+from news_rules import FEED_CAP, published_news_times
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE, TG = os.path.join(ROOT, "site"), os.path.join(ROOT, "tg")
 MSK = ZoneInfo("Europe/Moscow")
-FEED_CAP = 5
 CONF = {"Atlantic": "E", "Metropolitan": "E", "Central": "W", "Pacific": "W"}
 EN = {"ANA": "Anaheim Ducks", "BOS": "Boston Bruins", "BUF": "Buffalo Sabres", "CAR": "Carolina Hurricanes", "CBJ": "Columbus Blue Jackets",
       "CGY": "Calgary Flames", "CHI": "Chicago Blackhawks", "COL": "Colorado Avalanche", "DAL": "Dallas Stars", "DET": "Detroit Red Wings",
@@ -52,12 +53,16 @@ def main():
     state = load(f"{TG}/state.json", {}) or {}
     P = state.get("posted") or {}
     done_ids = {q.get("id") for q in queue} | {k[5:] for k in P if k.startswith("feed:")}
-    site_urls = {n.get("url") for n in D.get("news") or []}
+    site_urls = {n.get("url") for n in (D.get("news") or []) + queue} | {k[5:] for k in P if k.startswith("news:")}
     today = now.astimezone(MSK).date()
-    hotq = {f"feed:{q.get('id')}" for q in queue if q.get("hot")}
-    fed_today = sum(1 for k, v in P.items() if k.startswith("feed:")
-                    and dt.datetime.fromisoformat(v.replace("Z", "+00:00")).astimezone(MSK).date() == today)
-    queued = [q for q in queue if f"feed:{q.get('id')}" not in P and q.get('tg') is not False]  # ждут выхода в канал и едят лимит (горячие тоже, решение 17.10)
+    fed_today = sum(t.astimezone(MSK).date() == today for t in published_news_times(P))
+    queued = []
+    for q in queue:
+        if q.get("tg") is False or f"feed:{q.get('id')}" in P or f"news:{q.get('url')}" in P:
+            continue
+        ready = dt.datetime.fromisoformat((q.get("ready") or q.get("written") or now.isoformat()).replace("Z", "+00:00"))
+        if ready.astimezone(MSK).date() <= today and now < ready + dt.timedelta(hours=10):
+            queued.append(q)
 
     # кто есть кто
     rus = {x["name"] for x in D.get("russians") or []}

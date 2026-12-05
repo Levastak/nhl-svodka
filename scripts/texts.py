@@ -219,6 +219,8 @@ def model_paras(u, g):
 
 
 def journal_add(data, u, g, date):
+    if started(u):
+        return
     J = data.setdefault("journal", [])
     have = {(j.get("date"), j.get("type"), j.get("away"), j.get("home")) for j in J}
     v, o = g["verdict"], u.get("odds") or {}
@@ -389,7 +391,7 @@ def final(data, model):
 def needs_fallback(data):
     d = data.get("daily") or {}
     up = data.get("upcoming") or []
-    return d.get("date") != data.get("results_date") or any(not u.get("pick_side") for u in up)
+    return d.get("date") != data.get("results_date") or any(not u.get("pick_side") and not started(u) for u in up)
 
 
 def recap(g, box, idm):
@@ -486,8 +488,9 @@ def fallback(data, model, archive, box):
         if not g.get("recap"):
             g["recap"] = recap(g, box, idm)
     refresh_daily(data, archive, box)
-    up = data.get("upcoming") or []
-    tab = {}
+    all_games = data.get("upcoming") or []
+    up = [u for u in all_games if not started(u)]
+    tab = (data.get("model_tab") or {}).get("games") or {}
     for u in up:
         g = M.get(u["id"])
         if not g:
@@ -502,11 +505,17 @@ def fallback(data, model, archive, box):
         tab[str(u["id"])] = model_paras(u, g)
         if o:
             journal_add(data, u, g, date)
-    ex = express(data, M, up)
-    data["express"] = ex
-    if ex and not any(j.get("date") == date and j.get("type") == "express" for j in data.get("journal", [])):
-        data["journal"].append(dict(date=date, type="express", away=None, home=None, pick=" + ".join(l["pick"] for l in ex["legs"]),
-                                    legs=ex["legs"], odds=ex["odds"], src="Линия 1", result=None, score=None))
+    old_ex = data.get("express") or {}
+    games_left = {(u["away"], u["home"]) for u in up}
+    started_leg = old_ex.get("date") == date and any(
+        (leg["away"], leg["home"]) not in games_left for leg in old_ex.get("legs", [])
+    )
+    if up and not started_leg:
+        ex = express(data, M, up)
+        data["express"] = ex
+        if ex and not any(j.get("date") == date and j.get("type") == "express" for j in data.get("journal", [])):
+            data["journal"].append(dict(date=date, type="express", away=None, home=None, pick=" + ".join(l["pick"] for l in ex["legs"]),
+                                        legs=ex["legs"], odds=ex["odds"], src="Линия 1", result=None, score=None))
     if up:
         cand = [u for u in up if u["id"] in M]
         vs = [u for u in cand if M[u["id"]]["verdict"].get("vs_market")]
@@ -518,8 +527,9 @@ def fallback(data, model, archive, box):
                                       else f"Самый равный матч вечера по оценке модели. {lean_text(m, g)}"))
     n_lines = sum(1 for u in up if u.get("odds"))
     vs_n = sum(1 for u in up if u["id"] in M and M[u["id"]]["verdict"].get("vs_market"))
-    data["model_tab"] = dict(updated=iso(), auto=True, games=tab, essay=[
-        f"Сегодня {len(up)} матчей, линия есть на {n_lines}. Модель против рынка в исходе — в {vs_n}.",
-        "Это короткий автоматический разбор: подробные тексты сегодня не вышли, поэтому здесь только цифры модели."])
+    if up:
+        data["model_tab"] = dict(updated=iso(), auto=True, games=tab, essay=[
+            f"До начала осталось {len(up)} матчей, линия есть на {n_lines}. Модель против рынка в исходе — в {vs_n}.",
+            "Это короткий автоматический разбор: подробные тексты сегодня не вышли, поэтому здесь только цифры модели."])
     data["auto_texts"] = dict(t=iso(), date=date)
     return True

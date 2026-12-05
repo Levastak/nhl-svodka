@@ -187,7 +187,7 @@ def game_extras(gid, rec, idname):
     return players
 
 
-def repair_protocols(data, archive, box, idname=None):
+def repair_protocols(data, archive, box, idname=None, refresh_ids=()):
     """An archived final can still be missing its player boxscore after an API failure."""
     day = data.get("results_date")
     if box.get("date") != day:
@@ -198,12 +198,14 @@ def repair_protocols(data, archive, box, idname=None):
     names.update(idname or {})
     repaired = False
     for rec in archive.get("games", []):
-        if rec.get("date") != day or (by_id.get(rec["id"]) or {}).get("players"):
+        if rec.get("date") != day or ((by_id.get(rec["id"]) or {}).get("players") and rec["id"] not in refresh_ids):
             continue
-        players = game_extras(rec["id"], rec, names)
+        updated = dict(rec)
+        players = game_extras(rec["id"], updated, names)
         if not players:
             LOG["fail"].append(f"протокол {rec['id']}: статистика игроков пока недоступна")
             continue
+        rec.update(updated)
         by_id[rec["id"]] = dict(id=rec["id"], away=rec["away"], home=rec["home"],
                                 score=f'{rec["as"]}:{rec["hs"]}', end=rec["end"],
                                 stars=rec.get("stars", []), players=players)
@@ -257,9 +259,9 @@ def standings():
     return out
 
 
-def club_stats():
+def club_stats(teams=TEAMS):
     skaters, goalies, idname = [], [], {}
-    for t in TEAMS:
+    for t in teams:
         c, _ = get(f"https://api-web.nhle.com/v1/club-stats/{t}/now", label=f"club-stats {t}")
         if not c:
             continue
@@ -276,6 +278,28 @@ def club_stats():
                                 otl=p.get("overtimeLosses", 0), sv=round(p.get("savePercentage") or 0, 3),
                                 gaa=round(p.get("goalsAgainstAverage") or 0, 2), so=p.get("shutouts", 0)))
     return skaters, goalies, idname
+
+
+def refresh_player_stats(data, clubs=None):
+    if clubs is None:
+        skaters, goalies, idname = club_stats()
+    else:
+        skaters, goalies, idname = club_stats(sorted(clubs))
+    if skaters:
+        for field, fresh in (("skaters", skaters), ("goalies", goalies)):
+            updated = {row["team"] for row in fresh}
+            data[field] = [row for row in data.get(field, []) if row["team"] not in updated] + fresh
+        data["leaders"] = leaders(data["skaters"])
+    return idname
+
+
+def teams_behind_archive(standings_rows, archive):
+    played = {}
+    for g in archive.get("games", []):
+        if str(g["id"])[4:6] == "02":
+            for team in (g["away"], g["home"]):
+                played[team] = played.get(team, 0) + 1
+    return {row["abbr"] for row in standings_rows if row["gp"] < played.get(row["abbr"], 0)}
 
 
 def leaders(skaters):
@@ -371,7 +395,7 @@ def dfo_goalies(day):
             if not t or not nm:
                 continue
             strength = str(g.get(f"{side}NewsStrengthName") or "").lower()
-            out[t] = (nm, "подтв." if "confirm" in strength else "не подтв.")
+            out[t] = (nm, "подтв." if strength.strip() == "confirmed" else "не подтв.")
     return out
 
 
@@ -588,9 +612,20 @@ def schedule(today):
     return week
 
 
-def run_model():
+def run_model(frozen_ids=()):
     rc = os.system(f'python3 "{ROOT}/scripts/model.py" "{SITE}/archive.json" "{SITE}/data.json" "{ROOT}/scripts/prior.json" > "{SITE}/model.json.tmp"')
     if rc == 0 and os.path.getsize(f"{SITE}/model.json.tmp") > 100:
+        if frozen_ids:
+            current = load(f"{SITE}/model.json.tmp", None)
+            if not isinstance(current, dict) or not isinstance(current.get("games"), list):
+                LOG["fail"].append("model: некорректный результат")
+                os.remove(f"{SITE}/model.json.tmp")
+                return
+            previous = load(f"{SITE}/model.json", {})
+            old = {g["id"]: g for g in previous.get("games", [])}
+            current["games"] = [old[g["id"]] if g["id"] in frozen_ids else g for g in current["games"]
+                                if g["id"] not in frozen_ids or g["id"] in old]
+            save(f"{SITE}/model.json.tmp", current)
         os.replace(f"{SITE}/model.json.tmp", f"{SITE}/model.json")
         LOG["ok"].append("model")
     else:
@@ -609,9 +644,8 @@ def am():
     today = now_et.date().isoformat()
     yesterday = (now_et.date() - dt.timedelta(days=1)).isoformat()
 
-    skaters, goalies, idname = club_stats()
-    if skaters:
-        data["skaters"], data["goalies"], data["leaders"] = skaters, goalies, leaders(skaters)
+    idname = refresh_player_stats(data)
+    if idname:
         LOG["ok"].append("club-stats")
     box = update_archive(archive, yesterday, idname, data)
     cur = load(f"{SITE}/box.json", {})
@@ -627,7 +661,12 @@ def am():
         save(f"{SITE}/box.json", dict(date=yesterday, games=box))
     LOG["ok"].append(f"archive +{len(box)}")
     data["results_date"] = yesterday
-    protocols, repaired = repair_protocols(data, archive, load(f"{SITE}/box.json", {}), idname)
+    official = data.get("results_status") or {}
+    refresh_ids = {b["id"] for b in cur.get("games", [])} if (
+        cur.get("date") == yesterday and official.get("date") == yesterday
+        and set(official.get("scheduled_ids") or []) == set(official.get("finished_ids") or [])
+    ) else set()
+    protocols, repaired = repair_protocols(data, archive, load(f"{SITE}/box.json", {}), idname, refresh_ids)
     if repaired:
         save(f"{SITE}/box.json", protocols)
     refresh_daily(data, archive, protocols)
@@ -669,6 +708,7 @@ def am():
         data["skater_xg"] = sxg
 
     week = schedule(today)
+    frozen_ids = set()
     if week:
         old_up = {u["id"]: u for u in data.get("upcoming", [])}
         days = sorted({w["date"] for w in week if w["date"] >= today})
@@ -683,8 +723,14 @@ def am():
                     u[k] = old_up[w["id"]][k]
             upcoming.append(u)
         gl = dfo_goalies(up_day)
+        collected_at = now_utc()
+        frozen_ids = {w["id"] for w in week if dt.datetime.fromisoformat(w["start"]) <= collected_at}
         for u in upcoming:
-            u["goalies"] = [f"{gl[t][0]} ({gl[t][1]})" if t in gl else "не объявлен" for t in (u["away"], u["home"])]
+            if u["id"] in frozen_ids:
+                old = old_up.get(u["id"]) or {}
+                u.update({k: old[k] for k in ("goalies", "odds", "odds_am", "odds_1x", "books") if k in old})
+            else:
+                u["goalies"] = [f"{gl[t][0]} ({gl[t][1]})" if t in gl else "не объявлен" for t in (u["away"], u["home"])]
         data["week"], data["upcoming"], data["upcoming_date"] = week, upcoming, up_day
         LOG["ok"].append(f"schedule {len(week)}")
 
@@ -693,6 +739,8 @@ def am():
             m = match_odds(ev, week)
             for lst in (data["upcoming"], data["week"]):
                 for g in lst:
+                    if g["id"] in frozen_ids:
+                        continue
                     for k in ("odds", "odds_1x", "books"):
                         g.pop(k, None)
                     g.update(m.get(g["id"], {}))
@@ -705,7 +753,7 @@ def am():
     data["fetch"] = dict(mode="am", t=iso(), ok=LOG["ok"], fail=LOG["fail"])
     save(f"{SITE}/archive.json", archive)
     save(f"{SITE}/data.json", data)
-    run_model()
+    run_model(frozen_ids)
     sure_signals(data)
     save(f"{SITE}/data.json", data)
     edge_run(yesterday)
@@ -791,14 +839,12 @@ def pm():
     data = load(f"{SITE}/data.json", {})
     lines = load(f"{SITE}/lines.json", {"games": []})
     now = now_utc()
-    pending = [u for u in data.get("upcoming", []) if dt.datetime.fromisoformat(u["start"].replace("Z", "+00:00")) > now]
+    upcoming = data.get("upcoming", [])
+    pending = [u for u in upcoming if dt.datetime.fromisoformat(u["start"].replace("Z", "+00:00")) > now]
+    if not pending:
+        LOG["ok"].append("pm: все матчи уже начались")
+        return False
     gl = dfo_goalies(data.get("upcoming_date"))
-    for u in pending:
-        old = [str(x).split(" (")[0] for x in u.get("goalies", [])]
-        new = [f"{gl[t][0]} ({gl[t][1]})" if t in gl else (u.get("goalies") or ["не объявлен"] * 2)[i] for i, t in enumerate((u["away"], u["home"]))]
-        if [x.split(" (")[0] for x in new] != old and all(o and o != "не объявлен" for o in old):
-            u["goalie_changed"] = True
-        u["goalies"] = new
     teams = dict(data.get("teams") or {})
     for t in sorted({t for u in pending for t in (u["away"], u["home"])}):
         x = dfo_team(t)
@@ -816,6 +862,18 @@ def pm():
             data["heads"], data["ppos"] = heads, ppos
 
     ev, rem = odds_events()
+    cutoff = now_utc()
+    pending = [u for u in pending if dt.datetime.fromisoformat(u["start"]) > cutoff]
+    if not pending:
+        LOG["ok"].append("pm: матчи начались во время сбора")
+        return False
+    for u in pending:
+        old = (u.get("goalies") or []) + ["не объявлен"] * 2
+        old_names = [str(x).split(" (")[0] for x in old[:2]]
+        new = [f"{gl[t][0]} ({gl[t][1]})" if t in gl else old[i] for i, t in enumerate((u["away"], u["home"]))]
+        if [x.split(" (")[0] for x in new] != old_names and all(o and o != "не объявлен" for o in old_names):
+            u["goalie_changed"] = True
+        u["goalies"] = new
     if ev is not None:
         m = match_odds(ev, data.get("week", []))
         t = iso()
@@ -825,14 +883,14 @@ def pm():
             if not new or "odds" not in new:
                 continue
             rec = by_id.get(u["id"]) or dict(id=u["id"], date=u.get("date"), away=u["away"], home=u["home"], start=u["start"])
-            rec["open"] = dict(u.get("odds") or {}, t=data.get("odds_updated"))
+            rec.setdefault("open", dict(u.get("odds") or {}, t=data.get("odds_updated")))
             rec["late"] = dict(new["odds"], t=t)
-            rec["pick_am"] = u.get("pick_side")
+            rec.setdefault("pick_am", u.get("pick_side"))
             if u.get("total_pick"):
-                rec["total_pick_am"] = {k: u["total_pick"].get(k) for k in ("side", "line")}
+                rec.setdefault("total_pick_am", {k: u["total_pick"].get(k) for k in ("side", "line")})
             if u["id"] not in by_id:
                 lines["games"].append(rec)
-            u["odds_am"] = u.get("odds")
+            u.setdefault("odds_am", u.get("odds"))
             u.update(new)
         up_ids = {u["id"] for u in data.get("upcoming", [])}
         for w in data.get("week", []):
@@ -849,10 +907,11 @@ def pm():
     data["fetch"] = dict(mode="pm", t=iso(), ok=LOG["ok"], fail=LOG["fail"])
     save(f"{SITE}/lines.json", lines)
     save(f"{SITE}/data.json", data)
-    run_model()
+    run_model({u["id"] for u in upcoming if u not in pending})
     auto_texts(data, evening=True)
     data["fetch"] = dict(mode="pm", t=iso(), ok=LOG["ok"], fail=LOG["fail"])
     save(f"{SITE}/data.json", data)
+    return True
 
 
 def sure_signals(data, evening=False):
@@ -1021,15 +1080,22 @@ def night():
             save(f"{SITE}/box.json", protocols)
             save(f"{SITE}/archive.json", archive)
         changed = refresh_daily(data, archive, protocols)
+        lagging = teams_behind_archive(data.get("standings", []), archive)
+        if lagging:
+            st = standings()
+            refreshed = lagging - teams_behind_archive(st or [], archive)
+            if st and len(st) == len(data["standings"]) and refreshed:
+                if refresh_player_stats(data, refreshed):
+                    data["standings"] = st
+                    changed = True
+                    LOG["ok"].append(f"night: догнали таблицу и статистику {', '.join(sorted(refreshed))}")
         changed = changed or repaired or data.get("results_status") != old_status
         if changed:
             data["generated"] = iso()
             save(f"{SITE}/data.json", data)
         LOG["ok"].append("night: новых матчей нет")
         return changed
-    skaters, goalies, idname = club_stats()
-    if skaters:
-        data["skaters"], data["goalies"], data["leaders"] = skaters, goalies, leaders(skaters)
+    idname = refresh_player_stats(data)
     slate = max(day for day, _ in new)
     cur = load(f"{SITE}/box.json", {})
     box = list(cur.get("games", [])) if cur.get("date") == slate else []
@@ -1208,7 +1274,7 @@ if __name__ == "__main__":
         news_images()
         print(json.dumps(LOG, ensure_ascii=False))
         sys.exit(0)
-    {"am": am, "pm": pm}[mode]()
-    news_images()
-    snapshot(mode)
+    if {"am": am, "pm": pm}[mode]() is not False:
+        news_images()
+        snapshot(mode)
     print(json.dumps(LOG, ensure_ascii=False))

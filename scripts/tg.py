@@ -26,6 +26,7 @@ import uuid
 from zoneinfo import ZoneInfo
 
 from game_day import day_complete, daily_ready
+from news_rules import FEED_CAP, FEED_GAP, NEWS_PREFIXES, published_news_times
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -642,6 +643,7 @@ def build(D, A, M, E, S, N, *, reuse_number=False):
         out.append(dict(key=f"number:{rd}", due=msk(rd, 12, 0) + dt.timedelta(days=1), text=txt + FOOT, specs=[spec], needs_tg=True,
                         num_sig=list(sig(src))))
     # 4. Главная новость — фото из статьи (не пересказ матча, если есть; иначе — выбор Claude)
+    queue = (load(f"{TG}/news_queue.json", {}) or {}).get("items", [])
     pick = tgv(D, "news", rd)
     item = None
     if isinstance(pick, dict) and pick.get("url"):
@@ -653,7 +655,11 @@ def build(D, A, M, E, S, N, *, reuse_number=False):
         body = body or item.get("summary")
         txt = (f"<b>{e(item['title'])}</b>\n\n{e(body)}\n\n<i>Фото: {e(item.get('image_source') or item.get('source'))}</i>\n"
                f"<a href=\"{URL}#news\">Все новости дня</a>")
-        out.append(dict(key=f"news:{item.get('url')}", due=msk(rd, 13, 30) + dt.timedelta(days=1), text=txt + FOOT, photo=item["image"], needs_tg=True))
+        duplicate_feed = [f"feed:{q['id']}" for q in queue if q.get("id") and q.get("url") == item.get("url")]
+        published_at = item.get("time")
+        expires = dt.datetime.fromisoformat(published_at) + dt.timedelta(hours=18) if published_at else None
+        out.append(dict(key=f"news:{item.get('url')}", due=msk(rd, 13, 30) + dt.timedelta(days=1), expires=expires,
+                        text=txt + FOOT, photo=item["image"], needs_tg=True, duplicate_feed=duplicate_feed))
     # 5. Колонка / «Под микроскопом» / «Итоги недели»
     col = next((a for a in D.get("articles") or [] if (a.get("kind") or "column") == "column"), None)
     if col and col.get("kicker") == "Итоги недели" and (not day_complete(D, A, rd, box) or wk.get("to") != rd or wk.get("complete") is not True):
@@ -784,8 +790,8 @@ def build(D, A, M, E, S, N, *, reuse_number=False):
             hh, mm = slots[i]
             out.append(dict(key=c["key"], due=msk(rd, hh, mm) + dt.timedelta(days=1), expires=msk(rd, 23, 59) + dt.timedelta(days=1),
                             text=txt + FOOT, video=c, needs_tg=True))
-    # 7в. Новости дня из ленты — очередь, которую пишет задача Claude (tg/news_queue.json)
-    for q in (load(f"{TG}/news_queue.json", {}) or {}).get("items", []):
+    # 7в. Новости дня из редакционной очереди
+    for q in queue:
         if not q.get("id") or not q.get("text") or q.get("tg") is False:  # tg = false — только для сайта
             continue
         ready = dt.datetime.fromisoformat(str(q.get("ready") or q.get("time") or now_iso()).replace("Z", "+00:00"))
@@ -796,7 +802,8 @@ def build(D, A, M, E, S, N, *, reuse_number=False):
         if clips:
             txt = f"<b>{e(q.get('title'))}</b>\n\n{e(q['text'])}\n\n<i>Кадры трансляции: НХЛ / ТНТ Спортс</i>"
         out.append(dict(key=f"feed:{q['id']}", due=ready, expires=ready + dt.timedelta(hours=10), text=txt + FOOT, photo=q.get("image"),
-                        video=dict(clips=clips) if clips else None, hot=bool(q.get("hot"))))
+                        video=dict(clips=clips) if clips else None, hot=bool(q.get("hot")),
+                        duplicate_of=f"news:{q['url']}" if q.get("url") else None))
     # 8. Вечером передумали
     fin = D.get("final") or {}
     pf = p_final(D) if fin.get("t") else None
@@ -810,10 +817,6 @@ def build(D, A, M, E, S, N, *, reuse_number=False):
 
 
 import re  # noqa: E402
-
-FEED_CAP = 5  # новостей из ленты в день всего, включая горячие (решение Льва 17.10)
-FEED_GAP = 75  # минут между новостями ленты
-
 
 CONF = {"Atlantic": "E", "Metropolitan": "E", "Central": "W", "Pacific": "W"}
 
@@ -1113,7 +1116,8 @@ def main(mode, arg=None):
         tg_ready = (D.get("tg") or {}).get("date") == D.get("results_date")
         late = now.astimezone(MSK).hour * 60 + now.astimezone(MSK).minute >= 11 * 60 + 30
         due = [x for x in items if x["key"] not in P and x["due"] <= now and (not x.get("expires") or now < x["expires"])
-               and (not x.get("needs_tg") or tg_ready or late)]
+               and (not x.get("needs_tg") or tg_ready or late) and x.get("duplicate_of") not in P
+               and not any(k in P for k in x.get("duplicate_feed", []))]
         # дневные посты, у которых прошло больше 8 часов от срока, не догоняем
         due = [x for x in due if x.get("expires") or (now - x["due"]).total_seconds() < 8 * 3600]
         due = [x for x in due if not (x["key"].startswith("video:") and
@@ -1121,11 +1125,11 @@ def main(mode, arg=None):
         # лента новостей (решение Льва 17.10): не больше FEED_CAP в день ВСЕГО, включая горячие; hot — только первыми в очереди;
         # между новостями ленты — не меньше FEED_GAP минут
         today = now.astimezone(MSK).date()
-        feed_t = [dt.datetime.fromisoformat(v.replace("Z", "+00:00")) for k, v in P.items() if k.startswith("feed:")]
+        feed_t = published_news_times(P)
         fed = sum(1 for t in feed_t if t.astimezone(MSK).date() == today)
         feed_gap = min(((now - t).total_seconds() / 60 for t in feed_t), default=999)
         if fed >= FEED_CAP or feed_gap < FEED_GAP:
-            due = [x for x in due if not x["key"].startswith("feed:")]
+            due = [x for x in due if not x["key"].startswith(NEWS_PREFIXES)]
         due.sort(key=lambda x: (not x.get("hot"), not x["key"].startswith("result:"), x["due"]))
         if due and not state.get("paused"):
             x = due[0]

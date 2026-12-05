@@ -1,4 +1,5 @@
 name: Сводка НХЛ
+run-name: "Сводка НХЛ: ${{ inputs.mode || github.event_name }}"
 
 on:
   schedule:
@@ -57,6 +58,10 @@ jobs:
           else
             echo "mode=deploy" >> $GITHUB_OUTPUT
           fi
+      - name: Последняя версия main
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -82,7 +87,12 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Данные: ${{ steps.mode.outputs.mode }} $(date -u +%Y-%m-%dT%H:%MZ)"
           echo "changed=1" >> $GITHUB_OUTPUT
-          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then git rebase --abort; fi
+            sleep 5
+          done
+          exit 1
       - name: Версия скриптов
         if: (steps.mode.outputs.mode != 'night' && steps.mode.outputs.mode != 'watch') || steps.save.outputs.changed == '1'
         run: echo "${{ github.run_id }}" > site/version.txt

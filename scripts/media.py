@@ -28,7 +28,8 @@ def _get(url, timeout=60):
 
 def _load(p, d):
     try:
-        return json.load(open(p, encoding="utf-8"))
+        with open(p, encoding="utf-8") as file:
+            return json.load(file)
     except Exception:
         return d
 
@@ -124,7 +125,18 @@ def _og(url, x=None):
 
 def feed(LOG):
     items = {x["id"]: x for x in _load(f"{TG}/feed.json", {}).get("items", [])}
-    n0 = len(items)
+    previous_ids = set(items)
+
+    def update_item(item):
+        old = items.get(item["id"], {})
+        if old.get("url") == item.get("url"):
+            for key in ("body", "og_tried"):
+                if key in old:
+                    item[key] = old[key]
+            if not item.get("image"):
+                item["image"] = old.get("image")
+        items[item["id"]] = item
+
     try:
         j = _get("https://forge-dapi.d3.nhle.com/v2/content/en-us/stories?tags.slug=nhl&$limit=30")
         for x in j.get("items", []):
@@ -132,10 +144,10 @@ def feed(LOG):
             th = (x.get("thumbnail") or {}).get("templateUrl") or ""
             if not th:
                 continue
-            items[f"nhl:{x['slug']}"] = dict(id=f"nhl:{x['slug']}", source="NHL.com", title=x.get("headline") or x.get("title"),
+            update_item(dict(id=f"nhl:{x['slug']}", source="NHL.com", title=x.get("headline") or x.get("title"),
                                              summary=x.get("summary") or "", image=th.replace("{formatInstructions}", "t_ratio16_9-size50"),
                                              url=f"https://www.nhl.com/news/{x['slug']}", time=x.get("contentDate"),
-                                             kind="recap" if "game-recap" in tags else "story", tags=tags[:10])
+                                             kind="recap" if "game-recap" in tags else "story", tags=tags[:10]))
     except Exception as ex:
         LOG["fail"].append(f"feed nhl: {ex!r}"[:150])
     try:
@@ -144,10 +156,10 @@ def feed(LOG):
             if a.get("type") in ("Preview", "Media") or not a.get("images"):
                 continue
             img = max(a["images"], key=lambda i: (i.get("width") or 0))
-            items[f"espn:{a.get('id')}"] = dict(id=f"espn:{a.get('id')}", source="ESPN", title=a.get("headline"), summary=a.get("description") or "",
+            update_item(dict(id=f"espn:{a.get('id')}", source="ESPN", title=a.get("headline"), summary=a.get("description") or "",
                                                 image=img.get("url"), url=((a.get("links") or {}).get("web") or {}).get("href"),
                                                 time=a.get("published"), kind="recap" if a.get("type") == "Recap" else "story",
-                                                tags=[c.get("description") for c in a.get("categories") or [] if c.get("description")][:10])
+                                                tags=[c.get("description") for c in a.get("categories") or [] if c.get("description")][:10]))
     except Exception as ex:
         LOG["fail"].append(f"feed espn: {ex!r}"[:150])
     # инсайды и издания
@@ -193,12 +205,13 @@ def feed(LOG):
             x["og_tried"] = True
         x.setdefault("body", None)
     os.makedirs(TG, exist_ok=True)
-    json.dump(dict(t=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), items=keep),
-              open(f"{TG}/feed.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    with open(f"{TG}/feed.json", "w", encoding="utf-8") as file:
+        json.dump(dict(t=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), items=keep),
+                  file, ensure_ascii=False, indent=0)
     by = {}
     for x in keep:
         by[x["source"]] = by.get(x["source"], 0) + 1
-    LOG["ok"].append(f"лента: {len(keep)} историй, новых {max(0, len(keep) - n0)}; " + ", ".join(f"{k} {v}" for k, v in sorted(by.items(), key=lambda kv: -kv[1])[:8]))
+    LOG["ok"].append(f"лента: {len(keep)} историй, новых {sum(x['id'] not in previous_ids for x in keep)}; " + ", ".join(f"{k} {v}" for k, v in sorted(by.items(), key=lambda kv: -kv[1])[:8]))
 
 
 # ---------------------------------------------------------------- моменты ночи
