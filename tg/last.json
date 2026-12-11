@@ -1,10 +1,13 @@
 {
- "t": "2026-12-11T11:07:09Z",
+ "t": "2026-12-11T11:17:11Z",
  "mode": "auto",
  "ok": [
-  "final:2026-12-11"
+  "лента: 250 историй, новых 2; Sportsnet 91, NHL.com 52, Daily Faceoff 30, ProHockeyRumors 25, ESPN 23, The Hockey News 13, RMNB 12, nhl.com 2"
  ],
  "fail": [],
+ "warn": [
+  "лента Bing: ParseError('not well-formed (invalid token): line 1, column 41')"
+ ],
  "plan": [
   {
    "key": "am:2026-12-10",
@@ -119,7 +122,7 @@
   {
    "key": "final:2026-12-11",
    "due": "11.12 13:15",
-   "done": false
+   "done": true
   }
  ]
 }
