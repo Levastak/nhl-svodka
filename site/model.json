@@ -1,12 +1,12 @@
 {
  "version": 4.4,
  "xg_used": true,
- "generated": "2026-12-10T23:03Z",
+ "generated": "2026-12-11T06:06Z",
  "league": {
   "goals_pg": 3.134,
-  "home_adv": 0.01,
+  "home_adv": 0.009,
   "sv": 0.8959,
-  "games": 498
+  "games": 509
  },
  "backtest": {
   "source": "backtest/results/v4.4",
@@ -51,1750 +51,10 @@
  },
  "games": [
   {
-   "away": "EDM",
-   "home": "BUF",
-   "lam_away": 3.28,
-   "lam_home": 3.08,
-   "p_home": 0.489,
-   "p_away": 0.511,
-   "p_ot": 0.218,
-   "p_home_reg": 0.382,
-   "p_away_reg": 0.4,
-   "exp_total": 6.52,
-   "line": 6.5,
-   "p_over": 0.501,
-   "p_under": 0.499,
-   "fair_home": 2.04,
-   "fair_away": 1.96,
-   "b2b_away": false,
-   "b2b_home": false,
-   "pacific_home": false,
-   "playoff": false,
-   "neutral": false,
-   "out_home": false,
-   "out_away": false,
-   "new_coach_home": false,
-   "new_coach_away": false,
-   "p_ot_home": 0.492,
-   "shares_home": [
-    0.501,
-    0.494
-   ],
-   "shares_away": [
-    0.49,
-    0.491
-   ],
-   "shares_adj": 0.116,
-   "goalie_away": {
-    "name": "Tristan Jarry (подтв.)",
-    "gsax_rate": -0.0022,
-    "basis": "starter",
-    "talent": 0.8944,
-    "team_level": 0.8939,
-    "factor": 1.001,
-    "sv": 0.907,
-    "gp": 12,
-    "last": [
-     33,
-     832,
-     0.885
-    ]
-   },
-   "goalie_home": {
-    "name": "Colten Ellis (подтв.)",
-    "gsax_rate": 0.003,
-    "basis": "starter",
-    "talent": 0.8897,
-    "team_level": 0.8955,
-    "factor": 0.999,
-    "sv": 0.873,
-    "gp": 10,
-    "last": [
-     16,
-     455,
-     0.903
-    ]
-   },
-   "inj_away": [
-    {
-     "name": "Filip Hallander",
-     "ixg_pg": 0.223,
-     "toi": 10.3,
-     "basis": "xg",
-     "d_for": 0.02,
-     "d_against": 0.029
-    }
-   ],
-   "inj_home": [
-    {
-     "name": "Mattias Samuelsson",
-     "ixg_pg": 0.082,
-     "toi": 23.4,
-     "basis": "toi",
-     "d_for": 0.029,
-     "d_against": 0.027
-    }
-   ],
-   "inj_adj_away": 0.02,
-   "inj_adj_home": 0.029,
-   "inj_def_away": 0.029,
-   "inj_def_home": 0.027,
-   "rating_away": {
-    "att": 1.03,
-    "dfn": 0.958
-   },
-   "rating_home": {
-    "att": 1.007,
-    "dfn": 1.03
-   },
-   "mkt_home": 0.455,
-   "mkt_away": 0.545,
-   "edge_home": 0.034,
-   "edge_away": -0.034,
-   "p_home_blend": 0.469,
-   "p_away_blend": 0.531,
-   "fatigue_edge": false,
-   "value": null,
-   "mkt_over": 0.5,
-   "edge_over": 0.001,
-   "p_over_blend": 0.5,
-   "p_under_blend": 0.5,
-   "value_total": null,
-   "soft": [],
-   "h2h": [
-    {
-     "date": "2026-12-01",
-     "away": "BUF",
-     "home": "EDM",
-     "score": "2:3",
-     "end": "SO"
-    }
-   ],
-   "id": 2026020499,
-   "date": "2026-12-10",
-   "start": "2026-12-11T00:00:00Z",
-   "p_home_reg_raw": 0.363,
-   "p_ot_home_raw": 0.492,
-   "missing": [],
-   "incomplete": false,
-   "verdict": {
-    "fav": "away",
-    "p_fav": 0.511,
-    "mkt_fav": "away",
-    "vs_market": false,
-    "level": "lean",
-    "edge_side": "home",
-    "edge": 0.034,
-    "fatigue": false,
-    "bet": {
-     "kind": "win",
-     "side": "home",
-     "odds": 2.14,
-     "p_model": 0.489,
-     "p_mkt": 0.455,
-     "src": "Pinnacle"
-    },
-    "total": {
-     "side": "over",
-     "line": 6.5,
-     "p": 0.501,
-     "mkt_side": "over",
-     "vs_market": false,
-     "value": null
-    }
-   }
-  },
-  {
-   "away": "ANA",
-   "home": "MTL",
-   "lam_away": 3.19,
-   "lam_home": 3.49,
-   "p_home": 0.575,
-   "p_away": 0.425,
-   "p_ot": 0.212,
-   "p_home_reg": 0.458,
-   "p_away_reg": 0.33,
-   "exp_total": 6.84,
-   "line": 7.0,
-   "p_over": 0.44,
-   "p_under": 0.56,
-   "fair_home": 1.74,
-   "fair_away": 2.35,
-   "b2b_away": false,
-   "b2b_home": false,
-   "pacific_home": false,
-   "playoff": false,
-   "neutral": false,
-   "out_home": false,
-   "out_away": false,
-   "new_coach_home": false,
-   "new_coach_away": false,
-   "p_ot_home": 0.554,
-   "shares_home": [
-    0.518,
-    0.51
-   ],
-   "shares_away": [
-    0.52,
-    0.521
-   ],
-   "shares_adj": 0.021,
-   "goalie_away": {
-    "name": "Ville Husso (не подтв.)",
-    "gsax_rate": -0.0133,
-    "basis": "team",
-    "talent": 0.8868,
-    "team_level": 0.8847,
-    "factor": 1.003,
-    "sv": 0.857,
-    "gp": 10,
-    "last": [
-     20,
-     534,
-     0.884
-    ]
-   },
-   "goalie_home": {
-    "name": "Jacob Fowler (подтв.)",
-    "gsax_rate": 0.0598,
-    "basis": "starter",
-    "talent": 0.8989,
-    "team_level": 0.8965,
-    "factor": 0.985,
-    "sv": 0.91,
-    "gp": 20,
-    "last": [
-     17,
-     448,
-     0.908
-    ]
-   },
-   "inj_away": [
-    {
-     "name": "Troy Terry",
-     "ixg_pg": 0.246,
-     "toi": 14.1,
-     "basis": "xg",
-     "d_for": 0.023,
-     "d_against": 0.029
-    }
-   ],
-   "inj_home": [
-    {
-     "name": "Chris Kreider",
-     "ixg_pg": 0.268,
-     "toi": 13.3,
-     "basis": "xg",
-     "d_for": 0.024,
-     "d_against": 0.033
-    }
-   ],
-   "inj_adj_away": 0.023,
-   "inj_adj_home": 0.024,
-   "inj_def_away": 0.029,
-   "inj_def_home": 0.033,
-   "rating_away": {
-    "att": 1.049,
-    "dfn": 1.086
-   },
-   "rating_home": {
-    "att": 0.997,
-    "dfn": 0.997
-   },
-   "mkt_home": 0.617,
-   "mkt_away": 0.383,
-   "edge_home": -0.042,
-   "edge_away": 0.042,
-   "p_home_blend": 0.6,
-   "p_away_blend": 0.4,
-   "fatigue_edge": false,
-   "value": null,
-   "mkt_over": 0.457,
-   "edge_over": -0.017,
-   "p_over_blend": 0.45,
-   "p_under_blend": 0.55,
-   "value_total": null,
-   "soft": [],
-   "h2h": [],
-   "id": 2026020500,
-   "date": "2026-12-10",
-   "start": "2026-12-11T00:00:00Z",
-   "p_home_reg_raw": 0.436,
-   "p_ot_home_raw": 0.554,
-   "missing": [
-    "goalie_away_unconfirmed"
-   ],
-   "incomplete": false,
-   "verdict": {
-    "fav": "home",
-    "p_fav": 0.575,
-    "mkt_fav": "home",
-    "vs_market": false,
-    "level": "lean",
-    "edge_side": "away",
-    "edge": 0.042,
-    "fatigue": false,
-    "bet": {
-     "kind": "win",
-     "side": "away",
-     "odds": 2.55,
-     "p_model": 0.425,
-     "p_mkt": 0.383,
-     "src": "Pinnacle"
-    },
-    "total": {
-     "side": "under",
-     "line": 7.0,
-     "p": 0.56,
-     "mkt_side": "under",
-     "vs_market": false,
-     "value": null
-    }
-   }
-  },
-  {
-   "away": "VGK",
-   "home": "OTT",
-   "lam_away": 3.07,
-   "lam_home": 2.97,
-   "p_home": 0.497,
-   "p_away": 0.503,
-   "p_ot": 0.224,
-   "p_home_reg": 0.384,
-   "p_away_reg": 0.392,
-   "exp_total": 6.21,
-   "line": 5.5,
-   "p_over": 0.562,
-   "p_under": 0.438,
-   "fair_home": 2.01,
-   "fair_away": 1.99,
-   "b2b_away": false,
-   "b2b_home": false,
-   "pacific_home": false,
-   "playoff": false,
-   "neutral": false,
-   "out_home": false,
-   "out_away": false,
-   "new_coach_home": false,
-   "new_coach_away": false,
-   "p_ot_home": 0.504,
-   "shares_home": [
-    0.509,
-    0.52
-   ],
-   "shares_away": [
-    0.501,
-    0.513
-   ],
-   "shares_adj": 0.061,
-   "goalie_away": {
-    "name": "Carter Hart (подтв.)",
-    "gsax_rate": -0.0053,
-    "basis": "starter",
-    "talent": 0.8896,
-    "team_level": 0.891,
-    "factor": 1.001,
-    "sv": 0.888,
-    "gp": 17,
-    "last": [
-     18,
-     422,
-     0.891
-    ]
-   },
-   "goalie_home": {
-    "name": "Linus Ullmark (подтв.)",
-    "gsax_rate": 0.0638,
-    "basis": "starter",
-    "talent": 0.902,
-    "team_level": 0.8951,
-    "factor": 0.984,
-    "sv": 0.932,
-    "gp": 19,
-    "last": [
-     49,
-     1198,
-     0.891
-    ]
-   },
-   "inj_away": [],
-   "inj_home": [
-    {
-     "name": "William Eklund",
-     "ixg_pg": 0.347,
-     "toi": 13.9,
-     "basis": "xg",
-     "d_for": 0.034,
-     "d_against": 0.046
-    }
-   ],
-   "inj_adj_away": 0.0,
-   "inj_adj_home": 0.034,
-   "inj_def_away": 0.0,
-   "inj_def_home": 0.046,
-   "rating_away": {
-    "att": 1.053,
-    "dfn": 0.948
-   },
-   "rating_home": {
-    "att": 1.015,
-    "dfn": 0.923
-   },
-   "mkt_home": 0.554,
-   "mkt_away": 0.446,
-   "edge_home": -0.057,
-   "edge_away": 0.057,
-   "p_home_blend": 0.531,
-   "p_away_blend": 0.469,
-   "fatigue_edge": false,
-   "value": "away",
-   "mkt_over": 0.51,
-   "edge_over": 0.052,
-   "p_over_blend": 0.531,
-   "p_under_blend": 0.469,
-   "value_total": "over",
-   "soft": [],
-   "h2h": [
-    {
-     "date": "2026-10-27",
-     "away": "OTT",
-     "home": "VGK",
-     "score": "1:4",
-     "end": "REG"
-    }
-   ],
-   "id": 2026020501,
-   "date": "2026-12-10",
-   "start": "2026-12-11T00:00:00Z",
-   "p_home_reg_raw": 0.373,
-   "p_ot_home_raw": 0.504,
-   "missing": [],
-   "incomplete": false,
-   "verdict": {
-    "fav": "away",
-    "p_fav": 0.503,
-    "mkt_fav": "home",
-    "vs_market": true,
-    "level": "bet",
-    "edge_side": "away",
-    "edge": 0.057,
-    "fatigue": false,
-    "bet": {
-     "kind": "win",
-     "side": "away",
-     "odds": 2.19,
-     "p_model": 0.503,
-     "p_mkt": 0.446,
-     "src": "Pinnacle"
-    },
-    "total": {
-     "side": "over",
-     "line": 5.5,
-     "p": 0.562,
-     "mkt_side": "over",
-     "vs_market": false,
-     "value": "over"
-    }
-   }
-  },
-  {
-   "away": "BOS",
-   "home": "TBL",
-   "lam_away": 2.99,
-   "lam_home": 3.41,
-   "p_home": 0.569,
-   "p_away": 0.431,
-   "p_ot": 0.215,
-   "p_home_reg": 0.446,
-   "p_away_reg": 0.339,
-   "exp_total": 6.55,
-   "line": 5.5,
-   "p_over": 0.615,
-   "p_under": 0.385,
-   "fair_home": 1.76,
-   "fair_away": 2.32,
-   "b2b_away": false,
-   "b2b_home": false,
-   "pacific_home": false,
-   "playoff": false,
-   "neutral": false,
-   "out_home": false,
-   "out_away": false,
-   "new_coach_home": false,
-   "new_coach_away": false,
-   "p_ot_home": 0.572,
-   "shares_home": [
-    0.526,
-    0.545
-   ],
-   "shares_away": [
-    0.504,
-    0.493
-   ],
-   "shares_adj": -0.129,
-   "goalie_away": {
-    "name": "Michael DiPietro (подтв.)",
-    "gsax_rate": 0.0215,
-    "basis": "starter",
-    "talent": 0.8949,
-    "team_level": 0.8989,
-    "factor": 0.995,
-    "sv": 0.917,
-    "gp": 8,
-    "last": [
-     1,
-     2,
-     1.0
-    ]
-   },
-   "goalie_home": {
-    "name": "Andrei Vasilevskiy (не подтв.)",
-    "gsax_rate": 0.0666,
-    "basis": "team",
-    "talent": 0.9029,
-    "team_level": 0.9014,
-    "factor": 0.983,
-    "sv": 0.899,
-    "gp": 22,
-    "last": [
-     58,
-     1483,
-     0.912
-    ]
-   },
-   "inj_away": [
-    {
-     "name": "Elias Lindholm",
-     "ixg_pg": 0.284,
-     "toi": 16.9,
-     "basis": "xg",
-     "d_for": 0.028,
-     "d_against": 0.034
-    },
-    {
-     "name": "David Pastrnak",
-     "ixg_pg": 0.358,
-     "toi": 19.6,
-     "basis": "xg",
-     "d_for": 0.036,
-     "d_against": 0.043
-    }
-   ],
-   "inj_home": [
-    {
-     "name": "Brandon Hagel",
-     "ixg_pg": 0.471,
-     "toi": 20.5,
-     "basis": "xg",
-     "d_for": 0.042,
-     "d_against": 0.062
-    },
-    {
-     "name": "Pontus Holmberg",
-     "ixg_pg": 0.208,
-     "toi": 14.5,
-     "basis": "xg",
-     "d_for": 0.019,
-     "d_against": 0.028
-    }
-   ],
-   "inj_adj_away": 0.064,
-   "inj_adj_home": 0.061,
-   "inj_def_away": 0.077,
-   "inj_def_home": 0.09,
-   "rating_away": {
-    "att": 1.022,
-    "dfn": 1.014
-   },
-   "rating_home": {
-    "att": 1.045,
-    "dfn": 0.948
-   },
-   "mkt_home": 0.605,
-   "mkt_away": 0.395,
-   "edge_home": -0.036,
-   "edge_away": 0.036,
-   "p_home_blend": 0.591,
-   "p_away_blend": 0.409,
-   "fatigue_edge": false,
-   "value": null,
-   "mkt_over": 0.526,
-   "edge_over": 0.089,
-   "p_over_blend": 0.562,
-   "p_under_blend": 0.438,
-   "value_total": "over",
-   "soft": [
-    {
-     "book": "1xBet",
-     "bet": "ТБ 5.5",
-     "odds": 1.89,
-     "fair": 1.78,
-     "ev": 0.062
-    },
-    {
-     "book": "1xBet",
-     "bet": "П2 BOS (осн. время)",
-     "odds": 3.27,
-     "fair": 3.16,
-     "ev": 0.036
-    }
-   ],
-   "h2h": [],
-   "id": 2026020502,
-   "date": "2026-12-10",
-   "start": "2026-12-11T00:00:00Z",
-   "p_home_reg_raw": 0.453,
-   "p_ot_home_raw": 0.572,
-   "missing": [
-    "goalie_home_unconfirmed"
-   ],
-   "incomplete": false,
-   "verdict": {
-    "fav": "home",
-    "p_fav": 0.569,
-    "mkt_fav": "home",
-    "vs_market": false,
-    "level": "bet",
-    "edge_side": "away",
-    "edge": 0.036,
-    "fatigue": false,
-    "bet": {
-     "kind": "win",
-     "side": "away",
-     "odds": 2.47,
-     "p_model": 0.431,
-     "p_mkt": 0.395,
-     "src": "Pinnacle"
-    },
-    "total": {
-     "side": "over",
-     "line": 5.5,
-     "p": 0.615,
-     "mkt_side": "over",
-     "vs_market": false,
-     "value": "over"
-    }
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "FLA",
-   "lam_away": 3.05,
-   "lam_home": 3.49,
-   "p_home": 0.594,
-   "p_away": 0.406,
-   "p_ot": 0.212,
-   "p_home_reg": 0.472,
-   "p_away_reg": 0.315,
-   "exp_total": 6.69,
-   "line": 6.5,
-   "p_over": 0.527,
-   "p_under": 0.473,
-   "fair_home": 1.68,
-   "fair_away": 2.46,
-   "b2b_away": false,
-   "b2b_home": false,
-   "pacific_home": false,
-   "playoff": false,
-   "neutral": false,
-   "out_home": false,
-   "out_away": false,
-   "new_coach_home": false,
-   "new_coach_away": false,
-   "p_ot_home": 0.574,
-   "shares_home": [
-    0.533,
-    0.522
-   ],
-   "shares_away": [
-    0.527,
-    0.513
-   ],
-   "shares_adj": -0.04,
-   "goalie_away": {
-    "name": "Arturs Silovs (подтв.)",
-    "gsax_rate": -0.0634,
-    "basis": "starter",
-    "talent": 0.8885,
-    "team_level": 0.8892,
-    "factor": 1.016,
-    "sv": 0.874,
-    "gp": 18,
-    "last": [
-     39,
-     1020,
-     0.888
-    ]
-   },
-   "goalie_home": {
-    "name": "Jacob Markstrom (подтв.)",
-    "gsax_rate": 0.0053,
-    "basis": "starter",
-    "talent": 0.8921,
-    "team_level": 0.8926,
-    "factor": 0.999,
-    "sv": 0.899,
-    "gp": 18,
-    "last": [
-     44,
-     1113,
-     0.883
-    ]
-   },
-   "inj_away": [],
-   "inj_home": [],
-   "inj_adj_away": 0.0,
-   "inj_adj_home": 0.0,
-   "inj_def_away": 0.0,
-   "inj_def_home": 0.0,
-   "rating_away": {
-    "att": 1.01,
-    "dfn": 1.053
-   },
-   "rating_home": {
-    "att": 1.019,
-    "dfn": 0.983
-   },
-   "mkt_home": 0.642,
-   "mkt_away": 0.358,
-   "edge_home": -0.048,
-   "edge_away": 0.048,
-   "p_home_blend": 0.623,
-   "p_away_blend": 0.377,
-   "fatigue_edge": false,
-   "value": null,
-   "mkt_over": 0.485,
-   "edge_over": 0.042,
-   "p_over_blend": 0.502,
-   "p_under_blend": 0.498,
-   "value_total": null,
-   "soft": [
-    {
-     "book": "1xBet",
-     "bet": "П2 PIT (осн. время)",
-     "odds": 3.73,
-     "fair": 3.43,
-     "ev": 0.087
-    },
-    {
-     "book": "Марафон",
-     "bet": "П2 PIT (осн. время)",
-     "odds": 3.68,
-     "fair": 3.43,
-     "ev": 0.072
-    }
-   ],
-   "h2h": [
-    {
-     "date": "2026-10-22",
-     "away": "FLA",
-     "home": "PIT",
-     "score": "0:4",
-     "end": "REG"
-    }
-   ],
-   "id": 2026020503,
-   "date": "2026-12-10",
-   "start": "2026-12-11T00:00:00Z",
-   "p_home_reg_raw": 0.457,
-   "p_ot_home_raw": 0.574,
-   "missing": [],
-   "incomplete": false,
-   "verdict": {
-    "fav": "home",
-    "p_fav": 0.594,
-    "mkt_fav": "home",
-    "vs_market": false,
-    "level": "bet",
-    "edge_side": "away",
-    "edge": 0.048,
-    "fatigue": false,
-    "bet": {
-     "kind": "win",
-     "side": "away",
-     "odds": 2.72,
-     "p_model": 0.406,
-     "p_mkt": 0.358,
-     "src": "Pinnacle"
-    },
-    "total": {
-     "side": "over",
-     "line": 6.5,
-     "p": 0.527,
-     "mkt_side": "under",
-     "vs_market": true,
-     "value": null
-    }
-   }
-  },
-  {
-   "away": "CGY",
-   "home": "NYI",
-   "lam_away": 2.77,
-   "lam_home": 3.2,
-   "p_home": 0.596,
-   "p_away": 0.404,
-   "p_ot": 0.222,
-   "p_home_reg": 0.469,
-   "p_away_reg": 0.309,
-   "exp_total": 6.14,
-   "line": 6.0,
-   "p_over": 0.493,
-   "p_under": 0.507,
-   "fair_home": 1.68,
-   "fair_away": 2.48,
-   "b2b_away": false,
-   "b2b_home": false,
-   "pacific_home": false,
-   "playoff": false,
-   "neutral": false,
-   "out_home": false,
-   "out_away": false,
-   "new_coach_home": false,
-   "new_coach_away": false,
-   "p_ot_home": 0.575,
-   "shares_home": [
-    0.481,
-    0.492
-   ],
-   "shares_away": [
-    0.485,
-    0.497
-   ],
-   "shares_adj": -0.045,
-   "goalie_away": {
-    "name": "Dustin Wolf (подтв.)",
-    "gsax_rate": -0.0137,
-    "basis": "starter",
-    "talent": 0.8929,
-    "team_level": 0.8961,
-    "factor": 1.003,
-    "sv": 0.873,
-    "gp": 18,
-    "last": [
-     57,
-     1558,
-     0.899
-    ]
-   },
-   "goalie_home": {
-    "name": "Ilya Sorokin (подтв.)",
-    "gsax_rate": 0.0905,
-    "basis": "starter",
-    "talent": 0.9047,
-    "team_level": 0.9003,
-    "factor": 0.977,
-    "sv": 0.918,
-    "gp": 21,
-    "last": [
-     55,
-     1530,
-     0.906
-    ]
-   },
-   "inj_away": [
-    {
-     "name": "Kevin Bahl",
-     "ixg_pg": 0.05,
-     "toi": 21.9,
-     "basis": "toi",
-     "d_for": 0.025,
-     "d_against": 0.022
-    },
-    {
-     "name": "Jonathan Huberdeau",
-     "ixg_pg": 0.273,
-     "toi": null,
-     "basis": "xg",
-     "d_for": 0.014,
-     "d_against": 0.017
-    }
-   ],
-   "inj_home": [
-    {
-     "name": "Kyle Palmieri",
-     "ixg_pg": 0.289,
-     "toi": 16.1,
-     "basis": "xg",
-     "d_for": 0.027,
-     "d_against": 0.041
-    },
-    {
-     "name": "Logan Stanley",
-     "ixg_pg": 0.047,
-     "toi": 20.6,
-     "basis": "toi",
-     "d_for": 0.017,
-     "d_against": 0.02
-    }
-   ],
-   "inj_adj_away": 0.04,
-   "inj_adj_home": 0.045,
-   "inj_def_away": 0.04,
-   "inj_def_home": 0.061,
-   "rating_away": {
-    "att": 0.904,
-    "dfn": 1.059
-   },
-   "rating_home": {
-    "att": 0.949,
-    "dfn": 1.0
-   },
-   "mkt_home": 0.62,
-   "mkt_away": 0.38,
-   "edge_home": -0.024,
-   "edge_away": 0.024,
-   "p_home_blend": 0.611,
-   "p_away_blend": 0.389,
-   "fatigue_edge": false,
-   "value": null,
-   "mkt_over": 0.491,
-   "edge_over": 0.002,
-   "p_over_blend": 0.492,
-   "p_under_blend": 0.508,
-   "value_total": null,
-   "soft": [],
-   "h2h": [],
-   "id": 2026020504,
-   "date": "2026-12-10",
-   "start": "2026-12-11T00:00:00Z",
-   "p_home_reg_raw": 0.453,
-   "p_ot_home_raw": 0.575,
-   "missing": [],
-   "incomplete": false,
-   "verdict": {
-    "fav": "home",
-    "p_fav": 0.596,
-    "mkt_fav": "home",
-    "vs_market": false,
-    "level": "pass",
-    "edge_side": "away",
-    "edge": 0.024,
-    "fatigue": false,
-    "total": {
-     "side": "under",
-     "line": 6.0,
-     "p": 0.507,
-     "mkt_side": "under",
-     "vs_market": false,
-     "value": null
-    }
-   }
-  },
-  {
-   "away": "MIN",
-   "home": "CBJ",
-   "lam_away": 3.21,
-   "lam_home": 2.7,
-   "p_home": 0.362,
-   "p_away": 0.638,
-   "p_ot": 0.222,
-   "p_home_reg": 0.262,
-   "p_away_reg": 0.516,
-   "exp_total": 6.08,
-   "line": 6.0,
-   "p_over": 0.482,
-   "p_under": 0.518,
-   "fair_home": 2.77,
-   "fair_away": 1.57,
-   "b2b_away": false,
-   "b2b_home": false,
-   "pacific_home": false,
-   "playoff": false,
-   "neutral": false,
-   "out_home": false,
-   "out_away": false,
-   "new_coach_home": false,
-   "new_coach_away": false,
-   "p_ot_home": 0.448,
-   "shares_home": [
-    0.486,
-    0.505
-   ],
-   "shares_away": [
-    0.503,
-    0.491
-   ],
-   "shares_adj": -0.093,
-   "goalie_away": {
-    "name": "Filip Gustavsson (подтв.)",
-    "gsax_rate": 0.0289,
-    "basis": "starter",
-    "talent": 0.9001,
-    "team_level": 0.9037,
-    "factor": 0.993,
-    "sv": 0.905,
-    "gp": 3,
-    "last": [
-     50,
-     1377,
-     0.904
-    ]
-   },
-   "goalie_home": {
-    "name": "Jet Greaves (подтв.)",
-    "gsax_rate": 0.0658,
-    "basis": "starter",
-    "talent": 0.9008,
-    "team_level": 0.8976,
-    "factor": 0.984,
-    "sv": 0.893,
-    "gp": 14,
-    "last": [
-     55,
-     1539,
-     0.908
-    ]
-   },
-   "inj_away": [
-    {
-     "name": "Danila Yurov",
-     "ixg_pg": 0.244,
-     "toi": 15.3,
-     "basis": "xg",
-     "d_for": 0.022,
-     "d_against": 0.037
-    }
-   ],
-   "inj_home": [
-    {
-     "name": "Mathieu Olivier",
-     "ixg_pg": 0.235,
-     "toi": 15.2,
-     "basis": "xg",
-     "d_for": 0.027,
-     "d_against": 0.029
-    }
-   ],
-   "inj_adj_away": 0.022,
-   "inj_adj_home": 0.027,
-   "inj_def_away": 0.037,
-   "inj_def_home": 0.029,
-   "rating_away": {
-    "att": 1.055,
-    "dfn": 0.903
-   },
-   "rating_home": {
-    "att": 0.933,
-    "dfn": 1.002
-   },
-   "mkt_home": 0.455,
-   "mkt_away": 0.545,
-   "edge_home": -0.093,
-   "edge_away": 0.093,
-   "p_home_blend": 0.418,
-   "p_away_blend": 0.582,
-   "fatigue_edge": false,
-   "value": "away",
-   "mkt_over": 0.476,
-   "edge_over": 0.006,
-   "p_over_blend": 0.478,
-   "p_under_blend": 0.522,
-   "value_total": null,
-   "soft": [
-    {
-     "book": "1xBet",
-     "bet": "П2 MIN (осн. время)",
-     "odds": 2.25,
-     "fair": 2.17,
-     "ev": 0.037
-    }
-   ],
-   "h2h": [
-    {
-     "date": "2026-10-18",
-     "away": "CBJ",
-     "home": "MIN",
-     "score": "1:2",
-     "end": "REG"
-    }
-   ],
-   "id": 2026020505,
-   "date": "2026-12-10",
-   "start": "2026-12-11T00:00:00Z",
-   "p_home_reg_raw": 0.312,
-   "p_ot_home_raw": 0.448,
-   "missing": [],
-   "incomplete": false,
-   "verdict": {
-    "fav": "away",
-    "p_fav": 0.638,
-    "mkt_fav": "away",
-    "vs_market": false,
-    "level": "bet",
-    "edge_side": "away",
-    "edge": 0.093,
-    "fatigue": false,
-    "bet": {
-     "kind": "win",
-     "side": "away",
-     "odds": 1.79,
-     "p_model": 0.638,
-     "p_mkt": 0.545,
-     "src": "Pinnacle"
-    },
-    "total": {
-     "side": "under",
-     "line": 6.0,
-     "p": 0.518,
-     "mkt_side": "under",
-     "vs_market": false,
-     "value": null
-    }
-   }
-  },
-  {
-   "away": "CHI",
-   "home": "WPG",
-   "lam_away": 2.49,
-   "lam_home": 3.79,
-   "p_home": 0.778,
-   "p_away": 0.222,
-   "p_ot": 0.194,
-   "p_home_reg": 0.645,
-   "p_away_reg": 0.161,
-   "exp_total": 6.43,
-   "line": 6.0,
-   "p_over": 0.546,
-   "p_under": 0.454,
-   "fair_home": 1.29,
-   "fair_away": 4.5,
-   "b2b_away": false,
-   "b2b_home": false,
-   "pacific_home": false,
-   "playoff": false,
-   "neutral": false,
-   "out_home": false,
-   "out_away": false,
-   "new_coach_home": false,
-   "new_coach_away": false,
-   "p_ot_home": 0.682,
-   "shares_home": [
-    0.477,
-    0.471
-   ],
-   "shares_away": [
-    0.439,
-    0.448
-   ],
-   "shares_adj": 0.003,
-   "goalie_away": {
-    "name": "Drew Commesso (подтв.)",
-    "gsax_rate": 0.0231,
-    "basis": "starter",
-    "talent": 0.8948,
-    "team_level": 0.8949,
-    "factor": 0.994,
-    "sv": 0.92,
-    "gp": 5,
-    "last": [
-     3,
-     85,
-     0.918
-    ]
-   },
-   "goalie_home": {
-    "name": "Nico Daws (подтв.)",
-    "gsax_rate": 0.0099,
-    "basis": "starter",
-    "talent": 0.8953,
-    "team_level": 0.8917,
-    "factor": 0.998,
-    "sv": 0.914,
-    "gp": 9,
-    "last": [
-     3,
-     87,
-     0.908
-    ]
-   },
-   "inj_away": [
-    {
-     "name": "Bowen Byram",
-     "ixg_pg": 0.114,
-     "toi": 24.7,
-     "basis": "toi",
-     "d_for": 0.037,
-     "d_against": 0.031
-    },
-    {
-     "name": "Connor Bedard",
-     "ixg_pg": 0.352,
-     "toi": 20.1,
-     "basis": "xg",
-     "d_for": 0.037,
-     "d_against": 0.041
-    },
-    {
-     "name": "Patrick Kane",
-     "ixg_pg": 0.257,
-     "toi": 18.0,
-     "basis": "xg",
-     "d_for": 0.027,
-     "d_against": 0.03
-    }
-   ],
-   "inj_home": [],
-   "inj_adj_away": 0.102,
-   "inj_adj_home": 0.0,
-   "inj_def_away": 0.102,
-   "inj_def_home": 0.0,
-   "rating_away": {
-    "att": 0.889,
-    "dfn": 1.086
-   },
-   "rating_home": {
-    "att": 0.997,
-    "dfn": 1.018
-   },
-   "mkt_home": 0.667,
-   "mkt_away": 0.333,
-   "edge_home": 0.111,
-   "edge_away": -0.111,
-   "p_home_blend": 0.711,
-   "p_away_blend": 0.289,
-   "fatigue_edge": false,
-   "value": "home",
-   "mkt_over": 0.509,
-   "edge_over": 0.037,
-   "p_over_blend": 0.524,
-   "p_under_blend": 0.476,
-   "value_total": null,
-   "soft": [],
-   "h2h": [
-    {
-     "date": "2026-10-15",
-     "away": "WPG",
-     "home": "CHI",
-     "score": "3:4",
-     "end": "OT"
-    },
-    {
-     "date": "2026-11-14",
-     "away": "WPG",
-     "home": "CHI",
-     "score": "5:4",
-     "end": "SO"
-    },
-    {
-     "date": "2026-11-30",
-     "away": "CHI",
-     "home": "WPG",
-     "score": "3:2",
-     "end": "REG"
-    }
-   ],
-   "id": 2026020506,
-   "date": "2026-12-10",
-   "start": "2026-12-11T00:00:00Z",
-   "p_home_reg_raw": 0.586,
-   "p_ot_home_raw": 0.682,
-   "missing": [],
-   "incomplete": false,
-   "verdict": {
-    "fav": "home",
-    "p_fav": 0.778,
-    "mkt_fav": "home",
-    "vs_market": false,
-    "level": "bet",
-    "edge_side": "home",
-    "edge": 0.111,
-    "fatigue": false,
-    "sure": {
-     "side": "home",
-     "p": 0.778,
-     "mkt": 0.667,
-     "edge": 0.111,
-     "odds": 1.46
-    },
-    "bet": {
-     "kind": "win",
-     "side": "home",
-     "odds": 1.46,
-     "p_model": 0.778,
-     "p_mkt": 0.667,
-     "src": "Pinnacle"
-    },
-    "total": {
-     "side": "over",
-     "line": 6.0,
-     "p": 0.546,
-     "mkt_side": "over",
-     "vs_market": false,
-     "value": null
-    }
-   }
-  },
-  {
-   "away": "STL",
-   "home": "UTA",
-   "lam_away": 3.18,
-   "lam_home": 3.15,
-   "p_home": 0.593,
-   "p_away": 0.407,
-   "p_ot": 0.219,
-   "p_home_reg": 0.481,
-   "p_away_reg": 0.3,
-   "exp_total": 6.49,
-   "line": 6.5,
-   "p_over": 0.496,
-   "p_under": 0.504,
-   "fair_home": 1.69,
-   "fair_away": 2.46,
-   "b2b_away": false,
-   "b2b_home": false,
-   "pacific_home": false,
-   "playoff": false,
-   "neutral": false,
-   "out_home": false,
-   "out_away": false,
-   "new_coach_home": false,
-   "new_coach_away": false,
-   "p_ot_home": 0.513,
-   "shares_home": [
-    0.549,
-    0.533
-   ],
-   "shares_away": [
-    0.463,
-    0.479
-   ],
-   "shares_adj": 0.383,
-   "goalie_away": {
-    "name": "Joel Hofer (подтв.)",
-    "gsax_rate": 0.0601,
-    "basis": "starter",
-    "talent": 0.9072,
-    "team_level": 0.9,
-    "factor": 0.985,
-    "sv": 0.922,
-    "gp": 22,
-    "last": [
-     46,
-     1250,
-     0.91
-    ]
-   },
-   "goalie_home": {
-    "name": "Karel Vejmelka (не подтв.)",
-    "gsax_rate": -0.015,
-    "basis": "team",
-    "talent": 0.892,
-    "team_level": 0.889,
-    "factor": 1.004,
-    "sv": 0.875,
-    "gp": 21,
-    "last": [
-     64,
-     1626,
-     0.897
-    ]
-   },
-   "inj_away": [],
-   "inj_home": [
-    {
-     "name": "Nate Schmidt",
-     "ixg_pg": 0.064,
-     "toi": 19.1,
-     "basis": "toi",
-     "d_for": 0.011,
-     "d_against": 0.012
-    },
-    {
-     "name": "John Marino",
-     "ixg_pg": 0.056,
-     "toi": 20.4,
-     "basis": "toi",
-     "d_for": 0.016,
-     "d_against": 0.017
-    }
-   ],
-   "inj_adj_away": 0.0,
-   "inj_adj_home": 0.028,
-   "inj_def_away": 0.0,
-   "inj_def_home": 0.029,
-   "rating_away": {
-    "att": 0.992,
-    "dfn": 0.997
-   },
-   "rating_home": {
-    "att": 1.032,
-    "dfn": 1.01
-   },
-   "mkt_home": 0.588,
-   "mkt_away": 0.412,
-   "edge_home": 0.005,
-   "edge_away": -0.005,
-   "p_home_blend": 0.59,
-   "p_away_blend": 0.41,
-   "fatigue_edge": false,
-   "value": null,
-   "mkt_over": 0.491,
-   "edge_over": 0.005,
-   "p_over_blend": 0.493,
-   "p_under_blend": 0.507,
-   "value_total": null,
-   "soft": [],
-   "h2h": [
-    {
-     "date": "2026-11-12",
-     "away": "STL",
-     "home": "UTA",
-     "score": "1:0",
-     "end": "SO"
-    }
-   ],
-   "id": 2026020507,
-   "date": "2026-12-10",
-   "start": "2026-12-11T02:00:00Z",
-   "p_home_reg_raw": 0.387,
-   "p_ot_home_raw": 0.513,
-   "missing": [
-    "goalie_home_unconfirmed"
-   ],
-   "incomplete": false,
-   "verdict": {
-    "fav": "home",
-    "p_fav": 0.593,
-    "mkt_fav": "home",
-    "vs_market": false,
-    "level": "pass",
-    "edge_side": "home",
-    "edge": 0.005,
-    "fatigue": false,
-    "total": {
-     "side": "under",
-     "line": 6.5,
-     "p": 0.504,
-     "mkt_side": "under",
-     "vs_market": false,
-     "value": null
-    }
-   }
-  },
-  {
-   "away": "NSH",
-   "home": "VAN",
-   "lam_away": 4.03,
-   "lam_home": 2.53,
-   "p_home": 0.245,
-   "p_away": 0.755,
-   "p_ot": 0.184,
-   "p_home_reg": 0.184,
-   "p_away_reg": 0.632,
-   "exp_total": 6.7,
-   "line": 6.5,
-   "p_over": 0.524,
-   "p_under": 0.476,
-   "fair_home": 4.08,
-   "fair_away": 1.32,
-   "b2b_away": false,
-   "b2b_home": false,
-   "pacific_home": true,
-   "playoff": false,
-   "neutral": false,
-   "out_home": false,
-   "out_away": false,
-   "new_coach_home": false,
-   "new_coach_away": false,
-   "p_ot_home": 0.332,
-   "shares_home": [
-    0.469,
-    0.458
-   ],
-   "shares_away": [
-    0.485,
-    0.484
-   ],
-   "shares_adj": 0.237,
-   "goalie_away": {
-    "name": "Juuse Saros (не подтв.)",
-    "gsax_rate": 0.0217,
-    "basis": "team",
-    "talent": 0.8982,
-    "team_level": 0.8973,
-    "factor": 0.995,
-    "sv": 0.91,
-    "gp": 23,
-    "last": [
-     59,
-     1700,
-     0.894
-    ]
-   },
-   "goalie_home": {
-    "name": "Leevi Merilainen (не подтв.)",
-    "gsax_rate": -0.0624,
-    "basis": "team",
-    "talent": 0.89,
-    "team_level": 0.8825,
-    "factor": 1.016,
-    "sv": null,
-    "gp": null,
-    "last": null
-   },
-   "inj_away": [],
-   "inj_home": [
-    {
-     "name": "Elias Pettersson",
-     "ixg_pg": 0.166,
-     "toi": 18.0,
-     "basis": "toi",
-     "d_for": 0.009,
-     "d_against": 0.007
-    },
-    {
-     "name": "Filip Chytil",
-     "ixg_pg": 0.257,
-     "toi": 18.4,
-     "basis": "xg",
-     "d_for": 0.028,
-     "d_against": 0.028
-    },
-    {
-     "name": "Zeev Buium",
-     "ixg_pg": 0.069,
-     "toi": 22.1,
-     "basis": "toi",
-     "d_for": 0.026,
-     "d_against": 0.02
-    }
-   ],
-   "inj_adj_away": 0.0,
-   "inj_adj_home": 0.063,
-   "inj_def_away": 0.0,
-   "inj_def_home": 0.054,
-   "rating_away": {
-    "att": 1.009,
-    "dfn": 0.984
-   },
-   "rating_home": {
-    "att": 0.896,
-    "dfn": 1.17
-   },
-   "mkt_home": 0.286,
-   "mkt_away": 0.714,
-   "edge_home": -0.041,
-   "edge_away": 0.041,
-   "p_home_blend": 0.27,
-   "p_away_blend": 0.73,
-   "fatigue_edge": false,
-   "value": null,
-   "mkt_over": 0.503,
-   "edge_over": 0.021,
-   "p_over_blend": 0.512,
-   "p_under_blend": 0.488,
-   "value_total": null,
-   "soft": [],
-   "h2h": [],
-   "id": 2026020508,
-   "date": "2026-12-10",
-   "start": "2026-12-11T02:00:00Z",
-   "p_home_reg_raw": 0.203,
-   "p_ot_home_raw": 0.332,
-   "missing": [
-    "goalie_away_unconfirmed",
-    "goalie_home_unconfirmed"
-   ],
-   "incomplete": false,
-   "verdict": {
-    "fav": "away",
-    "p_fav": 0.755,
-    "mkt_fav": "away",
-    "vs_market": false,
-    "level": "lean",
-    "edge_side": "away",
-    "edge": 0.041,
-    "fatigue": false,
-    "sure": {
-     "side": "away",
-     "p": 0.755,
-     "mkt": 0.714,
-     "edge": 0.041,
-     "odds": 1.36
-    },
-    "bet": {
-     "kind": "win",
-     "side": "away",
-     "odds": 1.36,
-     "p_model": 0.755,
-     "p_mkt": 0.714,
-     "src": "Pinnacle"
-    },
-    "total": {
-     "side": "over",
-     "line": 6.5,
-     "p": 0.524,
-     "mkt_side": "over",
-     "vs_market": false,
-     "value": null
-    }
-   }
-  },
-  {
-   "away": "WSH",
-   "home": "SEA",
-   "lam_away": 3.78,
-   "lam_home": 2.96,
-   "p_home": 0.337,
-   "p_away": 0.663,
-   "p_ot": 0.202,
-   "p_home_reg": 0.253,
-   "p_away_reg": 0.545,
-   "exp_total": 6.89,
-   "line": 6.5,
-   "p_over": 0.557,
-   "p_under": 0.443,
-   "fair_home": 2.97,
-   "fair_away": 1.51,
-   "b2b_away": false,
-   "b2b_home": false,
-   "pacific_home": true,
-   "playoff": false,
-   "neutral": false,
-   "out_home": false,
-   "out_away": false,
-   "new_coach_home": false,
-   "new_coach_away": false,
-   "p_ot_home": 0.414,
-   "shares_home": [
-    0.452,
-    0.433
-   ],
-   "shares_away": [
-    0.514,
-    0.506
-   ],
-   "shares_adj": 0.038,
-   "goalie_away": {
-    "name": "Logan Thompson (не подтв.)",
-    "gsax_rate": 0.0397,
-    "basis": "team",
-    "talent": 0.9005,
-    "team_level": 0.8962,
-    "factor": 0.99,
-    "sv": 0.886,
-    "gp": 21,
-    "last": [
-     58,
-     1587,
-     0.912
-    ]
-   },
-   "goalie_home": {
-    "name": "Joey Daccord (не подтв.)",
-    "gsax_rate": -0.0155,
-    "basis": "team",
-    "talent": 0.8927,
-    "team_level": 0.8953,
-    "factor": 1.004,
-    "sv": 0.877,
-    "gp": 17,
-    "last": [
-     47,
-     1307,
-     0.897
-    ]
-   },
-   "inj_away": [
-    {
-     "name": "Jakob Chychrun",
-     "ixg_pg": 0.193,
-     "toi": 23.4,
-     "basis": "toi",
-     "d_for": 0.025,
-     "d_against": 0.028
-    }
-   ],
-   "inj_home": [
-    {
-     "name": "Jared McCann",
-     "ixg_pg": 0.317,
-     "toi": 16.1,
-     "basis": "xg",
-     "d_for": 0.03,
-     "d_against": 0.036
-    },
-    {
-     "name": "Mackie Samoskevich",
-     "ixg_pg": 0.237,
-     "toi": 15.6,
-     "basis": "xg",
-     "d_for": 0.023,
-     "d_against": 0.027
-    }
-   ],
-   "inj_adj_away": 0.025,
-   "inj_adj_home": 0.053,
-   "inj_def_away": 0.028,
-   "inj_def_home": 0.062,
-   "rating_away": {
-    "att": 1.08,
-    "dfn": 1.046
-   },
-   "rating_home": {
-    "att": 0.952,
-    "dfn": 1.057
-   },
-   "mkt_home": 0.354,
-   "mkt_away": 0.646,
-   "edge_home": -0.017,
-   "edge_away": 0.017,
-   "p_home_blend": 0.347,
-   "p_away_blend": 0.653,
-   "fatigue_edge": false,
-   "value": null,
-   "mkt_over": 0.542,
-   "edge_over": 0.015,
-   "p_over_blend": 0.548,
-   "p_under_blend": 0.452,
-   "value_total": null,
-   "soft": [],
-   "h2h": [
-    {
-     "date": "2026-10-11",
-     "away": "SEA",
-     "home": "WSH",
-     "score": "5:3",
-     "end": "REG"
-    }
-   ],
-   "id": 2026020509,
-   "date": "2026-12-10",
-   "start": "2026-12-11T02:30:00Z",
-   "p_home_reg_raw": 0.285,
-   "p_ot_home_raw": 0.414,
-   "missing": [
-    "goalie_away_unconfirmed",
-    "goalie_home_unconfirmed"
-   ],
-   "incomplete": false,
-   "verdict": {
-    "fav": "away",
-    "p_fav": 0.663,
-    "mkt_fav": "away",
-    "vs_market": false,
-    "level": "pass",
-    "edge_side": "away",
-    "edge": 0.017,
-    "fatigue": false,
-    "total": {
-     "side": "over",
-     "line": 6.5,
-     "p": 0.557,
-     "mkt_side": "over",
-     "vs_market": false,
-     "value": null
-    }
-   }
-  }
- ],
- "horizon": [
-  {
    "away": "NYR",
    "home": "DET",
    "lam_away": 2.86,
-   "lam_home": 3.13,
+   "lam_home": 3.14,
    "p_home": 0.606,
    "p_away": 0.394,
    "p_ot": 0.224,
@@ -1826,26 +86,34 @@
    ],
    "shares_adj": 0.148,
    "goalie_away": {
-    "name": null,
+    "name": "Joonas Korpisalo (не подтв.)",
     "gsax_rate": 0.0178,
     "basis": "team",
-    "talent": 0.89,
+    "talent": 0.895,
     "team_level": 0.8966,
     "factor": 0.996,
-    "sv": null,
-    "gp": null,
-    "last": null
+    "sv": 0.894,
+    "gp": 8,
+    "last": [
+     31,
+     851,
+     0.894
+    ]
    },
    "goalie_home": {
-    "name": null,
-    "gsax_rate": -0.0029,
-    "basis": "team",
-    "talent": 0.89,
+    "name": "Daniil Tarasov (подтв.)",
+    "gsax_rate": 0.002,
+    "basis": "starter",
+    "talent": 0.898,
     "team_level": 0.8939,
-    "factor": 1.001,
-    "sv": null,
-    "gp": null,
-    "last": null
+    "factor": 0.999,
+    "sv": 0.909,
+    "gp": 14,
+    "last": [
+     33,
+     925,
+     0.895
+    ]
    },
    "inj_away": [
     {
@@ -1868,35 +136,28 @@
    },
    "rating_home": {
     "att": 0.933,
-    "dfn": 0.994
+    "dfn": 0.995
    },
-   "mkt_home": 0.515,
-   "mkt_away": 0.485,
-   "edge_home": 0.091,
-   "edge_away": -0.091,
-   "p_home_blend": 0.551,
-   "p_away_blend": 0.449,
+   "mkt_home": 0.52,
+   "mkt_away": 0.48,
+   "edge_home": 0.086,
+   "edge_away": -0.086,
+   "p_home_blend": 0.554,
+   "p_away_blend": 0.446,
    "fatigue_edge": false,
    "value": "home",
-   "mkt_over": 0.522,
-   "edge_over": -0.024,
-   "p_over_blend": 0.512,
-   "p_under_blend": 0.488,
+   "mkt_over": 0.499,
+   "edge_over": -0.001,
+   "p_over_blend": 0.499,
+   "p_under_blend": 0.501,
    "value_total": null,
    "soft": [
     {
      "book": "1xBet",
      "bet": "П1 DET (осн. время)",
-     "odds": 2.44,
-     "fair": 2.33,
-     "ev": 0.047
-    },
-    {
-     "book": "1xBet",
-     "bet": "ТБ 5.5",
-     "odds": 1.83,
-     "fair": 1.76,
-     "ev": 0.039
+     "odds": 2.39,
+     "fair": 2.31,
+     "ev": 0.034
     }
    ],
    "h2h": [
@@ -1914,8 +175,7 @@
    "p_home_reg_raw": 0.429,
    "p_ot_home_raw": 0.554,
    "missing": [
-    "goalie_away",
-    "goalie_home",
+    "goalie_away_unconfirmed",
     "injuries_unmatched"
    ],
    "incomplete": true,
@@ -1926,22 +186,22 @@
     "vs_market": false,
     "level": "bet",
     "edge_side": "home",
-    "edge": 0.091,
+    "edge": 0.086,
     "fatigue": false,
     "bet": {
      "kind": "win",
      "side": "home",
      "odds": 1.88,
      "p_model": 0.606,
-     "p_mkt": 0.515,
-     "src": "betonlineag"
+     "p_mkt": 0.52,
+     "src": "Pinnacle"
     },
     "total": {
      "side": "under",
      "line": 6.0,
      "p": 0.502,
-     "mkt_side": "over",
-     "vs_market": true,
+     "mkt_side": "under",
+     "vs_market": false,
      "value": null
     }
    }
@@ -1951,17 +211,17 @@
    "home": "PHI",
    "lam_away": 2.5,
    "lam_home": 3.46,
-   "p_home": 0.712,
-   "p_away": 0.288,
+   "p_home": 0.716,
+   "p_away": 0.284,
    "p_ot": 0.21,
-   "p_home_reg": 0.576,
-   "p_away_reg": 0.213,
+   "p_home_reg": 0.581,
+   "p_away_reg": 0.209,
    "exp_total": 6.11,
-   "line": 5.5,
-   "p_over": 0.548,
-   "p_under": 0.452,
-   "fair_home": 1.41,
-   "fair_away": 3.47,
+   "line": 6.0,
+   "p_over": 0.489,
+   "p_under": 0.511,
+   "fair_home": 1.4,
+   "fair_away": 3.52,
    "b2b_away": true,
    "b2b_home": false,
    "pacific_home": false,
@@ -1977,31 +237,39 @@
     0.473
    ],
    "shares_away": [
-    0.485,
-    0.497
+    0.481,
+    0.494
    ],
-   "shares_adj": -0.044,
+   "shares_adj": -0.026,
    "goalie_away": {
-    "name": null,
-    "gsax_rate": 0.0097,
+    "name": "Devin Cooley (не подтв.)",
+    "gsax_rate": 0.0121,
     "basis": "team",
-    "talent": 0.89,
-    "team_level": 0.8961,
-    "factor": 0.998,
-    "sv": null,
-    "gp": null,
-    "last": null
+    "talent": 0.9004,
+    "team_level": 0.8966,
+    "factor": 0.997,
+    "sv": 0.899,
+    "gp": 15,
+    "last": [
+     31,
+     847,
+     0.909
+    ]
    },
    "goalie_home": {
-    "name": null,
+    "name": "Joseph Woll (не подтв.)",
     "gsax_rate": 0.0029,
     "basis": "team",
-    "talent": 0.89,
+    "talent": 0.8948,
     "team_level": 0.8958,
     "factor": 0.999,
-    "sv": null,
-    "gp": null,
-    "last": null
+    "sv": 0.885,
+    "gp": 18,
+    "last": [
+     39,
+     1220,
+     0.899
+    ]
    },
    "inj_away": [
     {
@@ -2028,24 +296,24 @@
    "inj_def_home": 0.0,
    "rating_away": {
     "att": 0.904,
-    "dfn": 1.059
+    "dfn": 1.061
    },
    "rating_home": {
     "att": 0.935,
     "dfn": 0.986
    },
-   "mkt_home": 0.617,
-   "mkt_away": 0.383,
-   "edge_home": 0.095,
-   "edge_away": -0.095,
-   "p_home_blend": 0.655,
-   "p_away_blend": 0.345,
+   "mkt_home": 0.629,
+   "mkt_away": 0.371,
+   "edge_home": 0.087,
+   "edge_away": -0.087,
+   "p_home_blend": 0.664,
+   "p_away_blend": 0.336,
    "fatigue_edge": true,
    "value": "home",
-   "mkt_over": 0.544,
-   "edge_over": 0.004,
-   "p_over_blend": 0.545,
-   "p_under_blend": 0.455,
+   "mkt_over": 0.495,
+   "edge_over": -0.006,
+   "p_over_blend": 0.492,
+   "p_under_blend": 0.508,
    "value_total": null,
    "soft": [],
    "h2h": [
@@ -2063,39 +331,39 @@
    "p_home_reg_raw": 0.536,
    "p_ot_home_raw": 0.644,
    "missing": [
-    "goalie_away",
-    "goalie_home"
+    "goalie_away_unconfirmed",
+    "goalie_home_unconfirmed"
    ],
-   "incomplete": true,
+   "incomplete": false,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.712,
+    "p_fav": 0.716,
     "mkt_fav": "home",
     "vs_market": false,
     "level": "bet",
     "edge_side": "home",
-    "edge": 0.095,
+    "edge": 0.087,
     "fatigue": true,
     "sure": {
      "side": "home",
-     "p": 0.712,
-     "mkt": 0.617,
-     "edge": 0.095,
-     "odds": 1.57
+     "p": 0.716,
+     "mkt": 0.629,
+     "edge": 0.087,
+     "odds": 1.55
     },
     "bet": {
      "kind": "win",
      "side": "home",
-     "odds": 1.57,
-     "p_model": 0.712,
-     "p_mkt": 0.617,
-     "src": "betonlineag"
+     "odds": 1.55,
+     "p_model": 0.716,
+     "p_mkt": 0.629,
+     "src": "Pinnacle"
     },
     "total": {
-     "side": "over",
-     "line": 5.5,
-     "p": 0.548,
-     "mkt_side": "over",
+     "side": "under",
+     "line": 6.0,
+     "p": 0.511,
+     "mkt_side": "under",
      "vs_market": false,
      "value": null
     }
@@ -2104,19 +372,19 @@
   {
    "away": "NYI",
    "home": "CAR",
-   "lam_away": 2.25,
-   "lam_home": 4.05,
-   "p_home": 0.877,
-   "p_away": 0.123,
-   "p_ot": 0.173,
-   "p_home_reg": 0.749,
-   "p_away_reg": 0.078,
+   "lam_away": 2.26,
+   "lam_home": 4.04,
+   "p_home": 0.873,
+   "p_away": 0.127,
+   "p_ot": 0.174,
+   "p_home_reg": 0.745,
+   "p_away_reg": 0.082,
    "exp_total": 6.43,
    "line": 6.0,
    "p_over": 0.546,
    "p_under": 0.454,
-   "fair_home": 1.14,
-   "fair_away": 8.11,
+   "fair_home": 1.15,
+   "fair_away": 7.86,
    "b2b_away": true,
    "b2b_home": false,
    "pacific_home": false,
@@ -2126,37 +394,41 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.739,
+   "p_ot_home": 0.738,
    "shares_home": [
     0.612,
     0.593
    ],
    "shares_away": [
-    0.481,
-    0.492
+    0.486,
+    0.495
    ],
-   "shares_adj": 0.215,
+   "shares_adj": 0.193,
    "goalie_away": {
-    "name": null,
-    "gsax_rate": 0.073,
+    "name": "Semyon Varlamov (не подтв.)",
+    "gsax_rate": 0.0725,
     "basis": "team",
-    "talent": 0.89,
-    "team_level": 0.9003,
+    "talent": 0.8911,
+    "team_level": 0.9004,
     "factor": 0.982,
-    "sv": null,
-    "gp": null,
+    "sv": 0.895,
+    "gp": 10,
     "last": null
    },
    "goalie_home": {
-    "name": null,
+    "name": "Brandon Bussi (не подтв.)",
     "gsax_rate": 0.0284,
     "basis": "team",
-    "talent": 0.89,
+    "talent": 0.8964,
     "team_level": 0.8972,
     "factor": 0.993,
-    "sv": null,
-    "gp": null,
-    "last": null
+    "sv": 0.901,
+    "gp": 12,
+    "last": [
+     39,
+     912,
+     0.895
+    ]
    },
    "inj_away": [
     {
@@ -2169,10 +441,10 @@
     },
     {
      "name": "Logan Stanley",
-     "ixg_pg": 0.047,
+     "ixg_pg": 0.049,
      "toi": 20.6,
      "basis": "toi",
-     "d_for": 0.022,
+     "d_for": 0.021,
      "d_against": 0.015
     }
    ],
@@ -2182,23 +454,23 @@
    "inj_def_away": 0.046,
    "inj_def_home": 0.0,
    "rating_away": {
-    "att": 0.949,
-    "dfn": 1.0
+    "att": 0.952,
+    "dfn": 0.999
    },
    "rating_home": {
-    "att": 1.171,
+    "att": 1.17,
     "dfn": 0.867
    },
-   "mkt_home": 0.769,
-   "mkt_away": 0.231,
-   "edge_home": 0.108,
-   "edge_away": -0.108,
-   "p_home_blend": 0.812,
-   "p_away_blend": 0.188,
+   "mkt_home": 0.777,
+   "mkt_away": 0.223,
+   "edge_home": 0.096,
+   "edge_away": -0.096,
+   "p_home_blend": 0.815,
+   "p_away_blend": 0.185,
    "fatigue_edge": true,
    "value": "home",
-   "mkt_over": 0.527,
-   "edge_over": 0.019,
+   "mkt_over": 0.528,
+   "edge_over": 0.018,
    "p_over_blend": 0.535,
    "p_under_blend": 0.465,
    "value_total": null,
@@ -2215,36 +487,36 @@
    "id": 2026020512,
    "date": "2026-12-11",
    "start": "2026-12-12T00:00:00Z",
-   "p_home_reg_raw": 0.66,
-   "p_ot_home_raw": 0.739,
+   "p_home_reg_raw": 0.658,
+   "p_ot_home_raw": 0.738,
    "missing": [
-    "goalie_away",
-    "goalie_home"
+    "goalie_away_unconfirmed",
+    "goalie_home_unconfirmed"
    ],
-   "incomplete": true,
+   "incomplete": false,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.877,
+    "p_fav": 0.873,
     "mkt_fav": "home",
     "vs_market": false,
     "level": "bet",
     "edge_side": "home",
-    "edge": 0.108,
+    "edge": 0.096,
     "fatigue": true,
     "sure": {
      "side": "home",
-     "p": 0.877,
-     "mkt": 0.769,
-     "edge": 0.108,
-     "odds": 1.26
+     "p": 0.873,
+     "mkt": 0.777,
+     "edge": 0.096,
+     "odds": 1.25
     },
     "bet": {
      "kind": "win",
      "side": "home",
-     "odds": 1.26,
-     "p_model": 0.877,
-     "p_mkt": 0.769,
-     "src": "betonlineag"
+     "odds": 1.25,
+     "p_model": 0.873,
+     "p_mkt": 0.777,
+     "src": "Pinnacle"
     },
     "total": {
      "side": "over",
@@ -2264,13 +536,13 @@
    "p_home": 0.327,
    "p_away": 0.673,
    "p_ot": 0.212,
-   "p_home_reg": 0.238,
+   "p_home_reg": 0.237,
    "p_away_reg": 0.551,
    "exp_total": 6.43,
    "line": 6.5,
    "p_over": 0.485,
    "p_under": 0.515,
-   "fair_home": 3.05,
+   "fair_home": 3.06,
    "fair_away": 1.49,
    "b2b_away": false,
    "b2b_home": false,
@@ -2292,26 +564,34 @@
    ],
    "shares_adj": -0.072,
    "goalie_away": {
-    "name": null,
+    "name": "Darcy Kuemper (не подтв.)",
     "gsax_rate": 0.02,
     "basis": "team",
-    "talent": 0.89,
+    "talent": 0.8927,
     "team_level": 0.8962,
     "factor": 0.995,
-    "sv": null,
-    "gp": null,
-    "last": null
+    "sv": 0.889,
+    "gp": 18,
+    "last": [
+     50,
+     1234,
+     0.891
+    ]
    },
    "goalie_home": {
-    "name": null,
+    "name": "Alex Nedeljkovic (не подтв.)",
     "gsax_rate": -0.0365,
     "basis": "team",
-    "talent": 0.89,
+    "talent": 0.8921,
     "team_level": 0.8897,
     "factor": 1.009,
-    "sv": null,
-    "gp": null,
-    "last": null
+    "sv": 0.873,
+    "gp": 13,
+    "last": [
+     40,
+     1049,
+     0.896
+    ]
    },
    "inj_away": [
     {
@@ -2338,25 +618,25 @@
    "inj_def_away": 0.015,
    "inj_def_home": 0.029,
    "rating_away": {
-    "att": 0.968,
+    "att": 0.969,
     "dfn": 0.97
    },
    "rating_home": {
     "att": 0.942,
     "dfn": 1.105
    },
-   "mkt_home": 0.449,
-   "mkt_away": 0.551,
-   "edge_home": -0.122,
-   "edge_away": 0.122,
-   "p_home_blend": 0.4,
-   "p_away_blend": 0.6,
+   "mkt_home": 0.451,
+   "mkt_away": 0.549,
+   "edge_home": -0.124,
+   "edge_away": 0.124,
+   "p_home_blend": 0.401,
+   "p_away_blend": 0.599,
    "fatigue_edge": false,
    "value": "away",
-   "mkt_over": 0.478,
-   "edge_over": 0.007,
-   "p_over_blend": 0.481,
-   "p_under_blend": 0.519,
+   "mkt_over": 0.494,
+   "edge_over": -0.009,
+   "p_over_blend": 0.49,
+   "p_under_blend": 0.51,
    "value_total": null,
    "soft": [
     {
@@ -2364,7 +644,7 @@
      "bet": "П2 LAK (осн. время)",
      "odds": 2.2,
      "fair": 2.1,
-     "ev": 0.048
+     "ev": 0.049
     },
     {
      "book": "Марафон",
@@ -2400,11 +680,11 @@
    "id": 2026020513,
    "date": "2026-12-11",
    "start": "2026-12-12T03:00:00Z",
-   "p_home_reg_raw": 0.291,
+   "p_home_reg_raw": 0.29,
    "p_ot_home_raw": 0.424,
    "missing": [
-    "goalie_away",
-    "goalie_home",
+    "goalie_away_unconfirmed",
+    "goalie_home_unconfirmed",
     "injuries_unmatched"
    ],
    "incomplete": true,
@@ -2415,21 +695,21 @@
     "vs_market": false,
     "level": "bet",
     "edge_side": "away",
-    "edge": 0.122,
+    "edge": 0.124,
     "fatigue": false,
     "sure": {
      "side": "away",
      "p": 0.673,
-     "mkt": 0.551,
-     "edge": 0.122,
-     "odds": 1.77
+     "mkt": 0.549,
+     "edge": 0.124,
+     "odds": 1.78
     },
     "bet": {
      "kind": "win",
      "side": "away",
-     "odds": 1.77,
+     "odds": 1.78,
      "p_model": 0.673,
-     "p_mkt": 0.551,
+     "p_mkt": 0.549,
      "src": "Pinnacle"
     },
     "total": {
@@ -2441,23 +721,25 @@
      "value": null
     }
    }
-  },
+  }
+ ],
+ "horizon": [
   {
    "away": "NJD",
    "home": "BOS",
-   "lam_away": 3.51,
+   "lam_away": 3.5,
    "lam_home": 3.0,
-   "p_home": 0.417,
-   "p_away": 0.583,
+   "p_home": 0.421,
+   "p_away": 0.579,
    "p_ot": 0.212,
-   "p_home_reg": 0.321,
-   "p_away_reg": 0.467,
+   "p_home_reg": 0.325,
+   "p_away_reg": 0.463,
    "exp_total": 6.66,
    "line": 5.5,
-   "p_over": 0.632,
-   "p_under": 0.368,
-   "fair_home": 2.4,
-   "fair_away": 1.71,
+   "p_over": 0.631,
+   "p_under": 0.369,
+   "fair_home": 2.37,
+   "fair_away": 1.73,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -2467,10 +749,10 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.451,
+   "p_ot_home": 0.453,
    "shares_home": [
-    0.504,
-    0.493
+    0.505,
+    0.492
    ],
    "shares_away": [
     0.527,
@@ -2479,7 +761,7 @@
    "shares_adj": 0.115,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.052,
+    "gsax_rate": 0.0525,
     "basis": "team",
     "talent": 0.89,
     "team_level": 0.8962,
@@ -2490,11 +772,11 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0482,
+    "gsax_rate": 0.0512,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8989,
-    "factor": 0.988,
+    "team_level": 0.8994,
+    "factor": 0.987,
     "sv": null,
     "gp": null,
     "last": null
@@ -2506,7 +788,7 @@
      "toi": 17.0,
      "basis": "xg",
      "d_for": 0.021,
-     "d_against": 0.033
+     "d_against": 0.032
     },
     {
      "name": "Brett Pesce",
@@ -2538,22 +820,22 @@
    "inj_adj_away": 0.039,
    "inj_adj_home": 0.063,
    "inj_def_away": 0.053,
-   "inj_def_home": 0.073,
+   "inj_def_home": 0.074,
    "rating_away": {
     "att": 1.105,
-    "dfn": 0.943
+    "dfn": 0.942
    },
    "rating_home": {
-    "att": 1.022,
-    "dfn": 1.014
+    "att": 1.025,
+    "dfn": 1.011
    },
    "soft": [],
    "h2h": [],
    "id": 2026020514,
    "date": "2026-12-12",
    "start": "2026-12-12T18:00:00Z",
-   "p_home_reg_raw": 0.321,
-   "p_ot_home_raw": 0.451,
+   "p_home_reg_raw": 0.323,
+   "p_ot_home_raw": 0.453,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -2562,7 +844,7 @@
    "incomplete": true,
    "verdict": {
     "fav": "away",
-    "p_fav": 0.583,
+    "p_fav": 0.579,
     "level": "noodds"
    }
   },
@@ -2570,18 +852,18 @@
    "away": "MTL",
    "home": "CBJ",
    "lam_away": 3.05,
-   "lam_home": 2.97,
-   "p_home": 0.443,
-   "p_away": 0.557,
-   "p_ot": 0.225,
-   "p_home_reg": 0.329,
-   "p_away_reg": 0.446,
-   "exp_total": 6.19,
+   "lam_home": 3.0,
+   "p_home": 0.448,
+   "p_away": 0.552,
+   "p_ot": 0.224,
+   "p_home_reg": 0.334,
+   "p_away_reg": 0.442,
+   "exp_total": 6.22,
    "line": 5.5,
-   "p_over": 0.557,
-   "p_under": 0.443,
-   "fair_home": 2.26,
-   "fair_away": 1.79,
+   "p_over": 0.562,
+   "p_under": 0.438,
+   "fair_home": 2.23,
+   "fair_away": 1.81,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -2591,30 +873,30 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.506,
+   "p_ot_home": 0.509,
    "shares_home": [
-    0.486,
-    0.505
+    0.483,
+    0.501
    ],
    "shares_away": [
-    0.518,
+    0.519,
     0.51
    ],
-   "shares_adj": -0.173,
+   "shares_adj": -0.175,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0505,
+    "gsax_rate": 0.0475,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8965,
-    "factor": 0.987,
+    "team_level": 0.8961,
+    "factor": 0.988,
     "sv": null,
     "gp": null,
     "last": null
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0399,
+    "gsax_rate": 0.0406,
     "basis": "team",
     "talent": 0.89,
     "team_level": 0.8976,
@@ -2630,7 +912,7 @@
      "toi": 13.3,
      "basis": "xg",
      "d_for": 0.026,
-     "d_against": 0.037
+     "d_against": 0.036
     }
    ],
    "inj_home": [
@@ -2645,23 +927,23 @@
    ],
    "inj_adj_away": 0.026,
    "inj_adj_home": 0.024,
-   "inj_def_away": 0.037,
+   "inj_def_away": 0.036,
    "inj_def_home": 0.03,
    "rating_away": {
-    "att": 0.997,
-    "dfn": 0.997
+    "att": 0.992,
+    "dfn": 0.994
    },
    "rating_home": {
-    "att": 0.933,
-    "dfn": 1.002
+    "att": 0.943,
+    "dfn": 1.008
    },
    "soft": [],
    "h2h": [],
    "id": 2026020515,
    "date": "2026-12-12",
    "start": "2026-12-12T18:00:00Z",
-   "p_home_reg_raw": 0.376,
-   "p_ot_home_raw": 0.506,
+   "p_home_reg_raw": 0.379,
+   "p_ot_home_raw": 0.509,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -2670,26 +952,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "away",
-    "p_fav": 0.557,
+    "p_fav": 0.552,
     "level": "noodds"
    }
   },
   {
    "away": "PIT",
    "home": "TBL",
-   "lam_away": 3.16,
-   "lam_home": 3.35,
-   "p_home": 0.508,
-   "p_away": 0.492,
+   "lam_away": 3.06,
+   "lam_home": 3.38,
+   "p_home": 0.532,
+   "p_away": 0.468,
    "p_ot": 0.215,
-   "p_home_reg": 0.392,
-   "p_away_reg": 0.393,
-   "exp_total": 6.67,
+   "p_home_reg": 0.412,
+   "p_away_reg": 0.373,
+   "exp_total": 6.6,
    "line": 5.5,
-   "p_over": 0.632,
-   "p_under": 0.368,
-   "fair_home": 1.97,
-   "fair_away": 2.03,
+   "p_over": 0.623,
+   "p_under": 0.377,
+   "fair_home": 1.88,
+   "fair_away": 2.14,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -2699,34 +981,34 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.542,
+   "p_ot_home": 0.558,
    "shares_home": [
     0.526,
-    0.545
+    0.544
    ],
    "shares_away": [
     0.527,
     0.513
    ],
-   "shares_adj": -0.164,
+   "shares_adj": -0.18,
    "goalie_away": {
     "name": null,
-    "gsax_rate": -0.0465,
+    "gsax_rate": -0.0448,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8892,
-    "factor": 1.012,
+    "team_level": 0.8897,
+    "factor": 1.011,
     "sv": null,
     "gp": null,
     "last": null
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0666,
+    "gsax_rate": 0.0649,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.9014,
-    "factor": 0.983,
+    "team_level": 0.901,
+    "factor": 0.984,
     "sv": null,
     "gp": null,
     "last": null
@@ -2740,35 +1022,27 @@
      "basis": "xg",
      "d_for": 0.041,
      "d_against": 0.063
-    },
-    {
-     "name": "Pontus Holmberg",
-     "ixg_pg": 0.208,
-     "toi": 14.5,
-     "basis": "xg",
-     "d_for": 0.018,
-     "d_against": 0.028
     }
    ],
    "inj_adj_away": 0.0,
-   "inj_adj_home": 0.059,
+   "inj_adj_home": 0.041,
    "inj_def_away": 0.0,
-   "inj_def_home": 0.091,
+   "inj_def_home": 0.063,
    "rating_away": {
-    "att": 1.01,
-    "dfn": 1.053
+    "att": 1.002,
+    "dfn": 1.047
    },
    "rating_home": {
-    "att": 1.045,
-    "dfn": 0.948
+    "att": 1.041,
+    "dfn": 0.951
    },
    "soft": [],
    "h2h": [],
    "id": 2026020516,
    "date": "2026-12-12",
    "start": "2026-12-12T20:30:00Z",
-   "p_home_reg_raw": 0.42,
-   "p_ot_home_raw": 0.542,
+   "p_home_reg_raw": 0.438,
+   "p_ot_home_raw": 0.558,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -2777,7 +1051,7 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.508,
+    "p_fav": 0.532,
     "level": "noodds"
    }
   },
@@ -2785,18 +1059,18 @@
    "away": "WPG",
    "home": "MIN",
    "lam_away": 2.84,
-   "lam_home": 3.35,
-   "p_home": 0.632,
-   "p_away": 0.368,
-   "p_ot": 0.217,
-   "p_home_reg": 0.505,
-   "p_away_reg": 0.278,
-   "exp_total": 6.35,
+   "lam_home": 3.41,
+   "p_home": 0.646,
+   "p_away": 0.354,
+   "p_ot": 0.215,
+   "p_home_reg": 0.518,
+   "p_away_reg": 0.266,
+   "exp_total": 6.41,
    "line": 5.5,
-   "p_over": 0.584,
-   "p_under": 0.416,
-   "fair_home": 1.58,
-   "fair_away": 2.72,
+   "p_over": 0.593,
+   "p_under": 0.407,
+   "fair_home": 1.55,
+   "fair_away": 2.82,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -2806,22 +1080,22 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.585,
+   "p_ot_home": 0.591,
    "shares_home": [
-    0.503,
-    0.491
+    0.506,
+    0.495
    ],
    "shares_away": [
-    0.477,
-    0.471
+    0.475,
+    0.472
    ],
-   "shares_adj": 0.039,
+   "shares_adj": 0.053,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0087,
+    "gsax_rate": 0.0099,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8917,
+    "team_level": 0.892,
     "factor": 0.998,
     "sv": null,
     "gp": null,
@@ -2829,16 +1103,25 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0327,
+    "gsax_rate": 0.03,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.9037,
+    "team_level": 0.9032,
     "factor": 0.992,
     "sv": null,
     "gp": null,
     "last": null
    },
-   "inj_away": [],
+   "inj_away": [
+    {
+     "name": "Dylan DeMelo",
+     "ixg_pg": 0.042,
+     "toi": 19.4,
+     "basis": "toi",
+     "d_for": 0.014,
+     "d_against": 0.012
+    }
+   ],
    "inj_home": [
     {
      "name": "Danila Yurov",
@@ -2846,20 +1129,20 @@
      "toi": 15.3,
      "basis": "xg",
      "d_for": 0.022,
-     "d_against": 0.035
+     "d_against": 0.034
     }
    ],
-   "inj_adj_away": 0.0,
+   "inj_adj_away": 0.014,
    "inj_adj_home": 0.022,
-   "inj_def_away": 0.0,
-   "inj_def_home": 0.035,
+   "inj_def_away": 0.012,
+   "inj_def_home": 0.034,
    "rating_away": {
-    "att": 0.997,
+    "att": 1.002,
     "dfn": 1.018
    },
    "rating_home": {
-    "att": 1.055,
-    "dfn": 0.903
+    "att": 1.06,
+    "dfn": 0.912
    },
    "soft": [],
    "h2h": [
@@ -2874,8 +1157,8 @@
    "id": 2026020517,
    "date": "2026-12-12",
    "start": "2026-12-12T20:30:00Z",
-   "p_home_reg_raw": 0.466,
-   "p_ot_home_raw": 0.585,
+   "p_home_reg_raw": 0.474,
+   "p_ot_home_raw": 0.591,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -2884,7 +1167,7 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.632,
+    "p_fav": 0.646,
     "level": "noodds"
    }
   },
@@ -2892,18 +1175,18 @@
    "away": "ANA",
    "home": "BUF",
    "lam_away": 3.32,
-   "lam_home": 3.51,
-   "p_home": 0.544,
-   "p_away": 0.456,
+   "lam_home": 3.48,
+   "p_home": 0.542,
+   "p_away": 0.458,
    "p_ot": 0.21,
-   "p_home_reg": 0.43,
-   "p_away_reg": 0.36,
-   "exp_total": 6.99,
+   "p_home_reg": 0.429,
+   "p_away_reg": 0.361,
+   "exp_total": 6.96,
    "line": 5.5,
-   "p_over": 0.678,
-   "p_under": 0.322,
-   "fair_home": 1.84,
-   "fair_away": 2.19,
+   "p_over": 0.674,
+   "p_under": 0.326,
+   "fair_home": 1.85,
+   "fair_away": 2.18,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -2913,30 +1196,30 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.541,
+   "p_ot_home": 0.537,
    "shares_home": [
-    0.501,
-    0.494
+    0.503,
+    0.495
    ],
    "shares_away": [
-    0.52,
-    0.521
+    0.519,
+    0.52
    ],
-   "shares_adj": -0.011,
+   "shares_adj": 0.004,
    "goalie_away": {
     "name": null,
-    "gsax_rate": -0.0133,
+    "gsax_rate": -0.0144,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8847,
-    "factor": 1.003,
+    "team_level": 0.8846,
+    "factor": 1.004,
     "sv": null,
     "gp": null,
     "last": null
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0089,
+    "gsax_rate": 0.0085,
     "basis": "team",
     "talent": 0.89,
     "team_level": 0.8955,
@@ -2970,12 +1253,12 @@
    "inj_def_away": 0.029,
    "inj_def_home": 0.026,
    "rating_away": {
-    "att": 1.049,
-    "dfn": 1.086
+    "att": 1.047,
+    "dfn": 1.081
    },
    "rating_home": {
-    "att": 1.007,
-    "dfn": 1.03
+    "att": 1.003,
+    "dfn": 1.031
    },
    "soft": [],
    "h2h": [
@@ -2990,8 +1273,8 @@
    "id": 2026020518,
    "date": "2026-12-12",
    "start": "2026-12-13T00:00:00Z",
-   "p_home_reg_raw": 0.421,
-   "p_ot_home_raw": 0.541,
+   "p_home_reg_raw": 0.417,
+   "p_ot_home_raw": 0.537,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -3000,26 +1283,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.544,
+    "p_fav": 0.542,
     "level": "noodds"
    }
   },
   {
    "away": "VGK",
    "home": "TOR",
-   "lam_away": 3.3,
-   "lam_home": 2.89,
-   "p_home": 0.43,
-   "p_away": 0.57,
+   "lam_away": 3.29,
+   "lam_home": 2.92,
+   "p_home": 0.433,
+   "p_away": 0.567,
    "p_ot": 0.219,
-   "p_home_reg": 0.328,
-   "p_away_reg": 0.453,
-   "exp_total": 6.36,
+   "p_home_reg": 0.331,
+   "p_away_reg": 0.45,
+   "exp_total": 6.37,
    "line": 5.5,
-   "p_over": 0.585,
-   "p_under": 0.415,
-   "fair_home": 2.33,
-   "fair_away": 1.75,
+   "p_over": 0.587,
+   "p_under": 0.413,
+   "fair_home": 2.31,
+   "fair_away": 1.76,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -3029,23 +1312,23 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.463,
+   "p_ot_home": 0.468,
    "shares_home": [
     0.473,
     0.471
    ],
    "shares_away": [
-    0.501,
+    0.503,
     0.513
    ],
-   "shares_adj": 0.079,
+   "shares_adj": 0.058,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0032,
+    "gsax_rate": 0.001,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.891,
-    "factor": 0.999,
+    "team_level": 0.8902,
+    "factor": 1.0,
     "sv": null,
     "gp": null,
     "last": null
@@ -3068,8 +1351,8 @@
    "inj_def_away": 0.0,
    "inj_def_home": 0.0,
    "rating_away": {
-    "att": 1.053,
-    "dfn": 0.948
+    "att": 1.048,
+    "dfn": 0.955
    },
    "rating_home": {
     "att": 0.956,
@@ -3088,8 +1371,8 @@
    "id": 2026020519,
    "date": "2026-12-12",
    "start": "2026-12-13T00:00:00Z",
-   "p_home_reg_raw": 0.331,
-   "p_ot_home_raw": 0.463,
+   "p_home_reg_raw": 0.336,
+   "p_ot_home_raw": 0.468,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -3098,26 +1381,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "away",
-    "p_fav": 0.57,
+    "p_fav": 0.567,
     "level": "noodds"
    }
   },
   {
    "away": "EDM",
    "home": "OTT",
-   "lam_away": 2.99,
-   "lam_home": 3.09,
-   "p_home": 0.53,
-   "p_away": 0.47,
+   "lam_away": 2.98,
+   "lam_home": 3.1,
+   "p_home": 0.533,
+   "p_away": 0.467,
    "p_ot": 0.223,
-   "p_home_reg": 0.412,
-   "p_away_reg": 0.365,
-   "exp_total": 6.24,
+   "p_home_reg": 0.414,
+   "p_away_reg": 0.363,
+   "exp_total": 6.25,
    "line": 5.5,
-   "p_over": 0.566,
-   "p_under": 0.434,
-   "fair_home": 1.89,
-   "fair_away": 2.13,
+   "p_over": 0.567,
+   "p_under": 0.433,
+   "fair_home": 1.88,
+   "fair_away": 2.14,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -3127,22 +1410,22 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.53,
+   "p_ot_home": 0.533,
    "shares_home": [
-    0.509,
-    0.52
+    0.506,
+    0.519
    ],
    "shares_away": [
-    0.49,
-    0.491
+    0.488,
+    0.49
    ],
-   "shares_adj": 0.009,
+   "shares_adj": 0.001,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0063,
+    "gsax_rate": 0.0078,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8939,
+    "team_level": 0.8943,
     "factor": 0.998,
     "sv": null,
     "gp": null,
@@ -3150,11 +1433,11 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.001,
+    "gsax_rate": 0.0027,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8951,
-    "factor": 1.0,
+    "team_level": 0.8952,
+    "factor": 0.999,
     "sv": null,
     "gp": null,
     "last": null
@@ -3184,20 +1467,20 @@
    "inj_def_away": 0.029,
    "inj_def_home": 0.047,
    "rating_away": {
-    "att": 1.03,
-    "dfn": 0.958
+    "att": 1.031,
+    "dfn": 0.956
    },
    "rating_home": {
-    "att": 1.015,
-    "dfn": 0.923
+    "att": 1.022,
+    "dfn": 0.92
    },
    "soft": [],
    "h2h": [],
    "id": 2026020520,
    "date": "2026-12-12",
    "start": "2026-12-13T00:00:00Z",
-   "p_home_reg_raw": 0.403,
-   "p_ot_home_raw": 0.53,
+   "p_home_reg_raw": 0.406,
+   "p_ot_home_raw": 0.533,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -3206,26 +1489,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.53,
+    "p_fav": 0.533,
     "level": "noodds"
    }
   },
   {
    "away": "FLA",
    "home": "DET",
-   "lam_away": 3.28,
-   "lam_home": 2.78,
-   "p_home": 0.378,
-   "p_away": 0.622,
+   "lam_away": 3.27,
+   "lam_home": 2.76,
+   "p_home": 0.376,
+   "p_away": 0.624,
    "p_ot": 0.22,
-   "p_home_reg": 0.278,
+   "p_home_reg": 0.277,
    "p_away_reg": 0.502,
-   "exp_total": 6.22,
+   "exp_total": 6.18,
    "line": 5.5,
-   "p_over": 0.564,
-   "p_under": 0.436,
-   "fair_home": 2.65,
-   "fair_away": 1.61,
+   "p_over": 0.558,
+   "p_under": 0.442,
+   "fair_home": 2.66,
+   "fair_away": 1.6,
    "b2b_away": false,
    "b2b_home": true,
    "pacific_home": false,
@@ -3235,23 +1518,23 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.451,
+   "p_ot_home": 0.449,
    "shares_home": [
     0.502,
     0.505
    ],
    "shares_away": [
-    0.533,
-    0.522
+    0.532,
+    0.521
    ],
-   "shares_adj": -0.048,
+   "shares_adj": -0.042,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0051,
+    "gsax_rate": 0.0075,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8926,
-    "factor": 0.999,
+    "team_level": 0.8933,
+    "factor": 0.998,
     "sv": null,
     "gp": null,
     "last": null
@@ -3274,12 +1557,12 @@
    "inj_def_away": 0.0,
    "inj_def_home": 0.0,
    "rating_away": {
-    "att": 1.019,
-    "dfn": 0.983
+    "att": 1.014,
+    "dfn": 0.974
    },
    "rating_home": {
     "att": 0.933,
-    "dfn": 0.994
+    "dfn": 0.995
    },
    "soft": [],
    "h2h": [
@@ -3301,8 +1584,8 @@
    "id": 2026020521,
    "date": "2026-12-12",
    "start": "2026-12-13T00:00:00Z",
-   "p_home_reg_raw": 0.317,
-   "p_ot_home_raw": 0.451,
+   "p_home_reg_raw": 0.315,
+   "p_ot_home_raw": 0.449,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -3311,26 +1594,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "away",
-    "p_fav": 0.622,
+    "p_fav": 0.624,
     "level": "noodds"
    }
   },
   {
    "away": "UTA",
    "home": "CHI",
-   "lam_away": 3.68,
-   "lam_home": 2.67,
-   "p_home": 0.243,
-   "p_away": 0.757,
-   "p_ot": 0.203,
-   "p_home_reg": 0.164,
-   "p_away_reg": 0.633,
-   "exp_total": 6.5,
+   "lam_away": 3.8,
+   "lam_home": 2.58,
+   "p_home": 0.218,
+   "p_away": 0.782,
+   "p_ot": 0.196,
+   "p_home_reg": 0.147,
+   "p_away_reg": 0.657,
+   "exp_total": 6.52,
    "line": 5.5,
-   "p_over": 0.609,
-   "p_under": 0.391,
-   "fair_home": 4.12,
-   "fair_away": 1.32,
+   "p_over": 0.612,
+   "p_under": 0.388,
+   "fair_home": 4.59,
+   "fair_away": 1.28,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -3340,22 +1623,22 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.388,
+   "p_ot_home": 0.363,
    "shares_home": [
-    0.439,
+    0.443,
     0.448
    ],
    "shares_away": [
     0.549,
     0.533
    ],
-   "shares_adj": -0.216,
+   "shares_adj": -0.161,
    "goalie_away": {
     "name": null,
-    "gsax_rate": -0.015,
+    "gsax_rate": -0.0145,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.889,
+    "team_level": 0.8897,
     "factor": 1.004,
     "sv": null,
     "gp": null,
@@ -3363,33 +1646,16 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0109,
+    "gsax_rate": 0.0101,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8949,
+    "team_level": 0.8948,
     "factor": 0.997,
     "sv": null,
     "gp": null,
     "last": null
    },
-   "inj_away": [
-    {
-     "name": "Nate Schmidt",
-     "ixg_pg": 0.064,
-     "toi": 19.1,
-     "basis": "toi",
-     "d_for": 0.011,
-     "d_against": 0.013
-    },
-    {
-     "name": "John Marino",
-     "ixg_pg": 0.056,
-     "toi": 20.4,
-     "basis": "toi",
-     "d_for": 0.015,
-     "d_against": 0.019
-    }
-   ],
+   "inj_away": [],
    "inj_home": [
     {
      "name": "Bowen Byram",
@@ -3416,17 +1682,17 @@
      "d_against": 0.029
     }
    ],
-   "inj_adj_away": 0.026,
-   "inj_adj_home": 0.101,
-   "inj_def_away": 0.032,
+   "inj_adj_away": 0.0,
+   "inj_adj_home": 0.102,
+   "inj_def_away": 0.0,
    "inj_def_home": 0.099,
    "rating_away": {
     "att": 1.032,
-    "dfn": 1.01
+    "dfn": 1.005
    },
    "rating_home": {
-    "att": 0.889,
-    "dfn": 1.086
+    "att": 0.891,
+    "dfn": 1.092
    },
    "soft": [],
    "h2h": [
@@ -3441,8 +1707,8 @@
    "id": 2026020522,
    "date": "2026-12-12",
    "start": "2026-12-13T00:00:00Z",
-   "p_home_reg_raw": 0.255,
-   "p_ot_home_raw": 0.388,
+   "p_home_reg_raw": 0.231,
+   "p_ot_home_raw": 0.363,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -3451,26 +1717,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "away",
-    "p_fav": 0.757,
+    "p_fav": 0.782,
     "level": "noodds"
    }
   },
   {
    "away": "STL",
    "home": "DAL",
-   "lam_away": 2.81,
+   "lam_away": 2.8,
    "lam_home": 3.05,
-   "p_home": 0.585,
-   "p_away": 0.415,
+   "p_home": 0.588,
+   "p_away": 0.412,
    "p_ot": 0.227,
-   "p_home_reg": 0.461,
-   "p_away_reg": 0.313,
-   "exp_total": 6.03,
+   "p_home_reg": 0.463,
+   "p_away_reg": 0.31,
+   "exp_total": 6.01,
    "line": 5.5,
-   "p_over": 0.532,
-   "p_under": 0.468,
-   "fair_home": 1.71,
-   "fair_away": 2.41,
+   "p_over": 0.529,
+   "p_under": 0.471,
+   "fair_home": 1.7,
+   "fair_away": 2.42,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -3480,7 +1746,7 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.549,
+   "p_ot_home": 0.551,
    "shares_home": [
     0.488,
     0.494
@@ -3489,14 +1755,14 @@
     0.463,
     0.479
    ],
-   "shares_adj": 0.095,
+   "shares_adj": 0.093,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0296,
+    "gsax_rate": 0.0305,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.9,
-    "factor": 0.993,
+    "team_level": 0.9003,
+    "factor": 0.992,
     "sv": null,
     "gp": null,
     "last": null
@@ -3528,7 +1794,7 @@
    "inj_def_away": 0.0,
    "inj_def_home": 0.018,
    "rating_away": {
-    "att": 0.992,
+    "att": 0.987,
     "dfn": 0.997
    },
    "rating_home": {
@@ -3555,8 +1821,8 @@
    "id": 2026020523,
    "date": "2026-12-12",
    "start": "2026-12-13T01:00:00Z",
-   "p_home_reg_raw": 0.422,
-   "p_ot_home_raw": 0.549,
+   "p_home_reg_raw": 0.424,
+   "p_ot_home_raw": 0.551,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -3565,26 +1831,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.585,
+    "p_fav": 0.588,
     "level": "noodds"
    }
   },
   {
    "away": "WSH",
    "home": "COL",
-   "lam_away": 3.1,
+   "lam_away": 3.11,
    "lam_home": 3.69,
-   "p_home": 0.653,
-   "p_away": 0.347,
+   "p_home": 0.65,
+   "p_away": 0.35,
    "p_ot": 0.206,
-   "p_home_reg": 0.531,
-   "p_away_reg": 0.263,
-   "exp_total": 6.94,
+   "p_home_reg": 0.528,
+   "p_away_reg": 0.266,
+   "exp_total": 6.96,
    "line": 5.5,
-   "p_over": 0.671,
-   "p_under": 0.329,
-   "fair_home": 1.53,
-   "fair_away": 2.88,
+   "p_over": 0.673,
+   "p_under": 0.327,
+   "fair_home": 1.54,
+   "fair_away": 2.86,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -3594,7 +1860,7 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.592,
+   "p_ot_home": 0.59,
    "shares_home": [
     0.561,
     0.549
@@ -3603,7 +1869,7 @@
     0.514,
     0.506
    ],
-   "shares_adj": 0.08,
+   "shares_adj": 0.082,
    "goalie_away": {
     "name": null,
     "gsax_rate": 0.0397,
@@ -3651,7 +1917,7 @@
    "inj_def_away": 0.024,
    "inj_def_home": 0.052,
    "rating_away": {
-    "att": 1.08,
+    "att": 1.086,
     "dfn": 1.046
    },
    "rating_home": {
@@ -3663,8 +1929,8 @@
    "id": 2026020524,
    "date": "2026-12-12",
    "start": "2026-12-13T02:00:00Z",
-   "p_home_reg_raw": 0.48,
-   "p_ot_home_raw": 0.592,
+   "p_home_reg_raw": 0.478,
+   "p_ot_home_raw": 0.59,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -3673,26 +1939,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.653,
+    "p_fav": 0.65,
     "level": "noodds"
    }
   },
   {
    "away": "VAN",
    "home": "LAK",
-   "lam_away": 2.76,
+   "lam_away": 2.74,
    "lam_home": 3.52,
-   "p_home": 0.668,
-   "p_away": 0.332,
+   "p_home": 0.673,
+   "p_away": 0.327,
    "p_ot": 0.211,
-   "p_home_reg": 0.538,
-   "p_away_reg": 0.251,
-   "exp_total": 6.43,
+   "p_home_reg": 0.543,
+   "p_away_reg": 0.247,
+   "exp_total": 6.42,
    "line": 5.5,
-   "p_over": 0.597,
-   "p_under": 0.403,
-   "fair_home": 1.5,
-   "fair_away": 3.01,
+   "p_over": 0.596,
+   "p_under": 0.404,
+   "fair_home": 1.49,
+   "fair_away": 3.06,
    "b2b_away": false,
    "b2b_home": true,
    "pacific_home": true,
@@ -3702,22 +1968,22 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.615,
+   "p_ot_home": 0.617,
    "shares_home": [
     0.506,
     0.501
    ],
    "shares_away": [
     0.469,
-    0.458
+    0.459
    ],
-   "shares_adj": -0.028,
+   "shares_adj": -0.023,
    "goalie_away": {
     "name": null,
     "gsax_rate": -0.0624,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8825,
+    "team_level": 0.8817,
     "factor": 1.016,
     "sv": null,
     "gp": null,
@@ -3738,7 +2004,7 @@
     {
      "name": "Elias Pettersson",
      "ixg_pg": 0.166,
-     "toi": 18.0,
+     "toi": 18.1,
      "basis": "toi",
      "d_for": 0.009,
      "d_against": 0.007
@@ -3748,7 +2014,7 @@
      "ixg_pg": 0.257,
      "toi": 18.4,
      "basis": "xg",
-     "d_for": 0.028,
+     "d_for": 0.029,
      "d_against": 0.029
     },
     {
@@ -3770,16 +2036,16 @@
      "d_against": 0.016
     }
    ],
-   "inj_adj_away": 0.064,
+   "inj_adj_away": 0.065,
    "inj_adj_home": 0.012,
    "inj_def_away": 0.056,
    "inj_def_home": 0.016,
    "rating_away": {
-    "att": 0.896,
+    "att": 0.892,
     "dfn": 1.17
    },
    "rating_home": {
-    "att": 0.968,
+    "att": 0.969,
     "dfn": 0.97
    },
    "soft": [],
@@ -3787,8 +2053,8 @@
    "id": 2026020525,
    "date": "2026-12-12",
    "start": "2026-12-13T03:00:00Z",
-   "p_home_reg_raw": 0.504,
-   "p_ot_home_raw": 0.615,
+   "p_home_reg_raw": 0.506,
+   "p_ot_home_raw": 0.617,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -3797,26 +2063,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.668,
+    "p_fav": 0.673,
     "level": "noodds"
    }
   },
   {
    "away": "NSH",
    "home": "SEA",
-   "lam_away": 3.64,
-   "lam_home": 2.71,
-   "p_home": 0.334,
-   "p_away": 0.666,
-   "p_ot": 0.205,
-   "p_home_reg": 0.253,
-   "p_away_reg": 0.542,
-   "exp_total": 6.5,
+   "lam_away": 3.66,
+   "lam_home": 2.69,
+   "p_home": 0.325,
+   "p_away": 0.675,
+   "p_ot": 0.204,
+   "p_home_reg": 0.245,
+   "p_away_reg": 0.551,
+   "exp_total": 6.51,
    "line": 5.5,
-   "p_over": 0.609,
-   "p_under": 0.391,
-   "fair_home": 2.99,
-   "fair_away": 1.5,
+   "p_over": 0.61,
+   "p_under": 0.39,
+   "fair_home": 3.07,
+   "fair_away": 1.48,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": true,
@@ -3826,22 +2092,22 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.398,
+   "p_ot_home": 0.393,
    "shares_home": [
     0.452,
     0.433
    ],
    "shares_away": [
-    0.485,
+    0.486,
     0.484
    ],
-   "shares_adj": 0.154,
+   "shares_adj": 0.153,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0217,
+    "gsax_rate": 0.0219,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8973,
+    "team_level": 0.8979,
     "factor": 0.995,
     "sv": null,
     "gp": null,
@@ -3878,24 +2144,24 @@
     }
    ],
    "inj_adj_away": 0.0,
-   "inj_adj_home": 0.056,
+   "inj_adj_home": 0.057,
    "inj_def_away": 0.0,
-   "inj_def_home": 0.067,
+   "inj_def_home": 0.066,
    "rating_away": {
-    "att": 1.009,
-    "dfn": 0.984
+    "att": 1.011,
+    "dfn": 0.978
    },
    "rating_home": {
     "att": 0.952,
-    "dfn": 1.057
+    "dfn": 1.063
    },
    "soft": [],
    "h2h": [],
    "id": 2026020526,
    "date": "2026-12-12",
    "start": "2026-12-13T03:00:00Z",
-   "p_home_reg_raw": 0.265,
-   "p_ot_home_raw": 0.398,
+   "p_home_reg_raw": 0.26,
+   "p_ot_home_raw": 0.393,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -3904,26 +2170,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "away",
-    "p_fav": 0.666,
+    "p_fav": 0.675,
     "level": "noodds"
    }
   },
   {
    "away": "BOS",
    "home": "CAR",
-   "lam_away": 2.39,
-   "lam_home": 4.22,
-   "p_home": 0.857,
-   "p_away": 0.143,
-   "p_ot": 0.169,
-   "p_home_reg": 0.732,
-   "p_away_reg": 0.099,
-   "exp_total": 6.73,
+   "lam_away": 2.4,
+   "lam_home": 4.2,
+   "p_home": 0.854,
+   "p_away": 0.146,
+   "p_ot": 0.17,
+   "p_home_reg": 0.729,
+   "p_away_reg": 0.101,
+   "exp_total": 6.72,
    "line": 5.5,
-   "p_over": 0.646,
-   "p_under": 0.354,
+   "p_over": 0.645,
+   "p_under": 0.355,
    "fair_home": 1.17,
-   "fair_away": 6.98,
+   "fair_away": 6.86,
    "b2b_away": true,
    "b2b_home": false,
    "pacific_home": false,
@@ -3933,23 +2199,23 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.739,
+   "p_ot_home": 0.736,
    "shares_home": [
     0.612,
     0.593
    ],
    "shares_away": [
-    0.504,
-    0.493
+    0.505,
+    0.492
    ],
-   "shares_adj": 0.054,
+   "shares_adj": 0.056,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0482,
+    "gsax_rate": 0.0512,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8989,
-    "factor": 0.988,
+    "team_level": 0.8994,
+    "factor": 0.987,
     "sv": null,
     "gp": null,
     "last": null
@@ -3984,16 +2250,16 @@
     }
    ],
    "inj_home": [],
-   "inj_adj_away": 0.07,
+   "inj_adj_away": 0.069,
    "inj_adj_home": 0.0,
    "inj_def_away": 0.069,
    "inj_def_home": 0.0,
    "rating_away": {
-    "att": 1.022,
-    "dfn": 1.014
+    "att": 1.025,
+    "dfn": 1.011
    },
    "rating_home": {
-    "att": 1.171,
+    "att": 1.17,
     "dfn": 0.867
    },
    "soft": [],
@@ -4009,8 +2275,8 @@
    "id": 2026020527,
    "date": "2026-12-13",
    "start": "2026-12-13T18:00:00Z",
-   "p_home_reg_raw": 0.662,
-   "p_ot_home_raw": 0.739,
+   "p_home_reg_raw": 0.658,
+   "p_ot_home_raw": 0.736,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -4019,26 +2285,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.857,
+    "p_fav": 0.854,
     "level": "noodds"
    }
   },
   {
    "away": "CBJ",
    "home": "NYR",
-   "lam_away": 2.79,
-   "lam_home": 3.22,
-   "p_home": 0.583,
-   "p_away": 0.417,
-   "p_ot": 0.222,
-   "p_home_reg": 0.456,
-   "p_away_reg": 0.322,
-   "exp_total": 6.18,
+   "lam_away": 2.83,
+   "lam_home": 3.24,
+   "p_home": 0.58,
+   "p_away": 0.42,
+   "p_ot": 0.221,
+   "p_home_reg": 0.454,
+   "p_away_reg": 0.325,
+   "exp_total": 6.23,
    "line": 5.5,
-   "p_over": 0.557,
-   "p_under": 0.443,
-   "fair_home": 1.71,
-   "fair_away": 2.4,
+   "p_over": 0.565,
+   "p_under": 0.435,
+   "fair_home": 1.72,
+   "fair_away": 2.38,
    "b2b_away": true,
    "b2b_home": false,
    "pacific_home": false,
@@ -4048,19 +2314,19 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.574,
+   "p_ot_home": 0.572,
    "shares_home": [
     0.464,
     0.483
    ],
    "shares_away": [
-    0.486,
-    0.505
+    0.483,
+    0.501
    ],
-   "shares_adj": -0.089,
+   "shares_adj": -0.088,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0399,
+    "gsax_rate": 0.0406,
     "basis": "team",
     "talent": 0.89,
     "team_level": 0.8976,
@@ -4087,7 +2353,7 @@
      "toi": 15.2,
      "basis": "xg",
      "d_for": 0.024,
-     "d_against": 0.031
+     "d_against": 0.03
     }
    ],
    "inj_home": [
@@ -4102,11 +2368,11 @@
    ],
    "inj_adj_away": 0.024,
    "inj_adj_home": 0.039,
-   "inj_def_away": 0.031,
+   "inj_def_away": 0.03,
    "inj_def_home": 0.054,
    "rating_away": {
-    "att": 0.933,
-    "dfn": 1.002
+    "att": 0.943,
+    "dfn": 1.008
    },
    "rating_home": {
     "att": 0.974,
@@ -4125,8 +2391,8 @@
    "id": 2026020528,
    "date": "2026-12-13",
    "start": "2026-12-13T23:00:00Z",
-   "p_home_reg_raw": 0.452,
-   "p_ot_home_raw": 0.574,
+   "p_home_reg_raw": 0.45,
+   "p_ot_home_raw": 0.572,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -4136,26 +2402,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.583,
+    "p_fav": 0.58,
     "level": "noodds"
    }
   },
   {
    "away": "ANA",
    "home": "TOR",
-   "lam_away": 3.22,
-   "lam_home": 3.43,
-   "p_home": 0.526,
-   "p_away": 0.474,
+   "lam_away": 3.21,
+   "lam_home": 3.42,
+   "p_home": 0.525,
+   "p_away": 0.475,
    "p_ot": 0.213,
-   "p_home_reg": 0.41,
-   "p_away_reg": 0.377,
-   "exp_total": 6.8,
+   "p_home_reg": 0.409,
+   "p_away_reg": 0.378,
+   "exp_total": 6.78,
    "line": 5.5,
-   "p_over": 0.652,
-   "p_under": 0.348,
-   "fair_home": 1.9,
-   "fair_away": 2.11,
+   "p_over": 0.649,
+   "p_under": 0.351,
+   "fair_home": 1.91,
+   "fair_away": 2.1,
    "b2b_away": true,
    "b2b_home": true,
    "pacific_home": false,
@@ -4165,23 +2431,23 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.544,
+   "p_ot_home": 0.543,
    "shares_home": [
     0.473,
     0.471
    ],
    "shares_away": [
-    0.52,
-    0.521
+    0.519,
+    0.52
    ],
-   "shares_adj": -0.107,
+   "shares_adj": -0.104,
    "goalie_away": {
     "name": null,
-    "gsax_rate": -0.0133,
+    "gsax_rate": -0.0144,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8847,
-    "factor": 1.003,
+    "team_level": 0.8846,
+    "factor": 1.004,
     "sv": null,
     "gp": null,
     "last": null
@@ -4213,8 +2479,8 @@
    "inj_def_away": 0.03,
    "inj_def_home": 0.0,
    "rating_away": {
-    "att": 1.049,
-    "dfn": 1.086
+    "att": 1.047,
+    "dfn": 1.081
    },
    "rating_home": {
     "att": 0.956,
@@ -4225,115 +2491,8 @@
    "id": 2026020529,
    "date": "2026-12-13",
    "start": "2026-12-14T00:00:00Z",
-   "p_home_reg_raw": 0.424,
-   "p_ot_home_raw": 0.544,
-   "missing": [
-    "goalie_away",
-    "goalie_home",
-    "odds"
-   ],
-   "incomplete": true,
-   "verdict": {
-    "fav": "home",
-    "p_fav": 0.526,
-    "level": "noodds"
-   }
-  },
-  {
-   "away": "TBL",
-   "home": "STL",
-   "lam_away": 2.98,
-   "lam_home": 3.23,
-   "p_home": 0.525,
-   "p_away": 0.475,
-   "p_ot": 0.22,
-   "p_home_reg": 0.404,
-   "p_away_reg": 0.376,
-   "exp_total": 6.37,
-   "line": 5.5,
-   "p_over": 0.587,
-   "p_under": 0.413,
-   "fair_home": 1.9,
-   "fair_away": 2.11,
-   "b2b_away": true,
-   "b2b_home": true,
-   "pacific_home": false,
-   "playoff": false,
-   "neutral": false,
-   "out_home": false,
-   "out_away": false,
-   "new_coach_home": false,
-   "new_coach_away": false,
-   "p_ot_home": 0.549,
-   "shares_home": [
-    0.463,
-    0.479
-   ],
-   "shares_away": [
-    0.526,
-    0.545
-   ],
-   "shares_adj": -0.15,
-   "goalie_away": {
-    "name": null,
-    "gsax_rate": 0.0666,
-    "basis": "team",
-    "talent": 0.89,
-    "team_level": 0.9014,
-    "factor": 0.983,
-    "sv": null,
-    "gp": null,
-    "last": null
-   },
-   "goalie_home": {
-    "name": null,
-    "gsax_rate": 0.0296,
-    "basis": "team",
-    "talent": 0.89,
-    "team_level": 0.9,
-    "factor": 0.993,
-    "sv": null,
-    "gp": null,
-    "last": null
-   },
-   "inj_away": [
-    {
-     "name": "Brandon Hagel",
-     "ixg_pg": 0.471,
-     "toi": 20.5,
-     "basis": "xg",
-     "d_for": 0.043,
-     "d_against": 0.064
-    },
-    {
-     "name": "Pontus Holmberg",
-     "ixg_pg": 0.208,
-     "toi": 14.5,
-     "basis": "xg",
-     "d_for": 0.019,
-     "d_against": 0.028
-    }
-   ],
-   "inj_home": [],
-   "inj_adj_away": 0.063,
-   "inj_adj_home": 0.0,
-   "inj_def_away": 0.092,
-   "inj_def_home": 0.0,
-   "rating_away": {
-    "att": 1.045,
-    "dfn": 0.948
-   },
-   "rating_home": {
-    "att": 0.992,
-    "dfn": 0.997
-   },
-   "soft": [],
-   "h2h": [],
-   "id": 2026020530,
-   "date": "2026-12-13",
-   "start": "2026-12-14T01:00:00Z",
-   "p_home_reg_raw": 0.426,
-   "p_ot_home_raw": 0.549,
+   "p_home_reg_raw": 0.422,
+   "p_ot_home_raw": 0.543,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -4347,21 +2506,120 @@
    }
   },
   {
+   "away": "TBL",
+   "home": "STL",
+   "lam_away": 3.03,
+   "lam_home": 3.14,
+   "p_home": 0.499,
+   "p_away": 0.501,
+   "p_ot": 0.222,
+   "p_home_reg": 0.381,
+   "p_away_reg": 0.397,
+   "exp_total": 6.33,
+   "line": 5.5,
+   "p_over": 0.581,
+   "p_under": 0.419,
+   "fair_home": 2.0,
+   "fair_away": 2.0,
+   "b2b_away": true,
+   "b2b_home": true,
+   "pacific_home": false,
+   "playoff": false,
+   "neutral": false,
+   "out_home": false,
+   "out_away": false,
+   "new_coach_home": false,
+   "new_coach_away": false,
+   "p_ot_home": 0.532,
+   "shares_home": [
+    0.463,
+    0.479
+   ],
+   "shares_away": [
+    0.526,
+    0.544
+   ],
+   "shares_adj": -0.129,
+   "goalie_away": {
+    "name": null,
+    "gsax_rate": 0.0649,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.901,
+    "factor": 0.984,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "goalie_home": {
+    "name": null,
+    "gsax_rate": 0.0305,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.9003,
+    "factor": 0.992,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "inj_away": [
+    {
+     "name": "Brandon Hagel",
+     "ixg_pg": 0.471,
+     "toi": 20.5,
+     "basis": "xg",
+     "d_for": 0.044,
+     "d_against": 0.064
+    }
+   ],
+   "inj_home": [],
+   "inj_adj_away": 0.044,
+   "inj_adj_home": 0.0,
+   "inj_def_away": 0.064,
+   "inj_def_home": 0.0,
+   "rating_away": {
+    "att": 1.041,
+    "dfn": 0.951
+   },
+   "rating_home": {
+    "att": 0.987,
+    "dfn": 0.997
+   },
+   "soft": [],
+   "h2h": [],
+   "id": 2026020530,
+   "date": "2026-12-13",
+   "start": "2026-12-14T01:00:00Z",
+   "p_home_reg_raw": 0.406,
+   "p_ot_home_raw": 0.532,
+   "missing": [
+    "goalie_away",
+    "goalie_home",
+    "odds"
+   ],
+   "incomplete": true,
+   "verdict": {
+    "fav": "away",
+    "p_fav": 0.501,
+    "level": "noodds"
+   }
+  },
+  {
    "away": "BUF",
    "home": "OTT",
-   "lam_away": 2.9,
-   "lam_home": 3.32,
-   "p_home": 0.576,
-   "p_away": 0.424,
-   "p_ot": 0.218,
-   "p_home_reg": 0.451,
-   "p_away_reg": 0.331,
+   "lam_away": 2.88,
+   "lam_home": 3.34,
+   "p_home": 0.579,
+   "p_away": 0.421,
+   "p_ot": 0.217,
+   "p_home_reg": 0.454,
+   "p_away_reg": 0.329,
    "exp_total": 6.38,
    "line": 5.5,
-   "p_over": 0.588,
-   "p_under": 0.412,
-   "fair_home": 1.74,
-   "fair_away": 2.36,
+   "p_over": 0.589,
+   "p_under": 0.411,
+   "fair_home": 1.73,
+   "fair_away": 2.38,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -4371,19 +2629,19 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.572,
+   "p_ot_home": 0.578,
    "shares_home": [
-    0.509,
-    0.52
+    0.506,
+    0.519
    ],
    "shares_away": [
-    0.501,
-    0.494
+    0.503,
+    0.495
    ],
-   "shares_adj": -0.103,
+   "shares_adj": -0.134,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0089,
+    "gsax_rate": 0.0085,
     "basis": "team",
     "talent": 0.89,
     "team_level": 0.8955,
@@ -4394,11 +2652,11 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.001,
+    "gsax_rate": 0.0027,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8951,
-    "factor": 1.0,
+    "team_level": 0.8952,
+    "factor": 0.999,
     "sv": null,
     "gp": null,
     "last": null
@@ -4419,21 +2677,21 @@
      "ixg_pg": 0.347,
      "toi": 13.9,
      "basis": "xg",
-     "d_for": 0.032,
+     "d_for": 0.031,
      "d_against": 0.048
     }
    ],
    "inj_adj_away": 0.031,
-   "inj_adj_home": 0.032,
+   "inj_adj_home": 0.031,
    "inj_def_away": 0.027,
    "inj_def_home": 0.048,
    "rating_away": {
-    "att": 1.007,
-    "dfn": 1.03
+    "att": 1.003,
+    "dfn": 1.031
    },
    "rating_home": {
-    "att": 1.015,
-    "dfn": 0.923
+    "att": 1.022,
+    "dfn": 0.92
    },
    "soft": [],
    "h2h": [
@@ -4448,8 +2706,8 @@
    "id": 2026020531,
    "date": "2026-12-14",
    "start": "2026-12-14T19:00:00Z",
-   "p_home_reg_raw": 0.452,
-   "p_ot_home_raw": 0.572,
+   "p_home_reg_raw": 0.459,
+   "p_ot_home_raw": 0.578,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -4458,26 +2716,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.576,
+    "p_fav": 0.579,
     "level": "noodds"
    }
   },
   {
    "away": "FLA",
    "home": "PHI",
-   "lam_away": 3.09,
-   "lam_home": 2.94,
-   "p_home": 0.443,
-   "p_away": 0.557,
-   "p_ot": 0.224,
-   "p_home_reg": 0.332,
-   "p_away_reg": 0.444,
-   "exp_total": 6.19,
+   "lam_away": 3.07,
+   "lam_home": 2.91,
+   "p_home": 0.441,
+   "p_away": 0.559,
+   "p_ot": 0.225,
+   "p_home_reg": 0.33,
+   "p_away_reg": 0.445,
+   "exp_total": 6.14,
    "line": 5.5,
-   "p_over": 0.558,
-   "p_under": 0.442,
-   "fair_home": 2.26,
-   "fair_away": 1.8,
+   "p_over": 0.551,
+   "p_under": 0.449,
+   "fair_home": 2.27,
+   "fair_away": 1.79,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -4487,23 +2745,23 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.497,
+   "p_ot_home": 0.495,
    "shares_home": [
     0.479,
     0.473
    ],
    "shares_away": [
-    0.533,
-    0.522
+    0.532,
+    0.521
    ],
-   "shares_adj": -0.106,
+   "shares_adj": -0.1,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0051,
+    "gsax_rate": 0.0075,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8926,
-    "factor": 0.999,
+    "team_level": 0.8933,
+    "factor": 0.998,
     "sv": null,
     "gp": null,
     "last": null
@@ -4526,8 +2784,8 @@
    "inj_def_away": 0.0,
    "inj_def_home": 0.0,
    "rating_away": {
-    "att": 1.019,
-    "dfn": 0.983
+    "att": 1.014,
+    "dfn": 0.974
    },
    "rating_home": {
     "att": 0.935,
@@ -4538,8 +2796,8 @@
    "id": 2026020532,
    "date": "2026-12-14",
    "start": "2026-12-15T00:00:00Z",
-   "p_home_reg_raw": 0.365,
-   "p_ot_home_raw": 0.497,
+   "p_home_reg_raw": 0.363,
+   "p_ot_home_raw": 0.495,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -4548,7 +2806,7 @@
    "incomplete": true,
    "verdict": {
     "fav": "away",
-    "p_fav": 0.557,
+    "p_fav": 0.559,
     "level": "noodds"
    }
   },
@@ -4556,18 +2814,18 @@
    "away": "EDM",
    "home": "MTL",
    "lam_away": 3.15,
-   "lam_home": 3.05,
-   "p_home": 0.52,
-   "p_away": 0.48,
+   "lam_home": 3.03,
+   "p_home": 0.518,
+   "p_away": 0.482,
    "p_ot": 0.221,
-   "p_home_reg": 0.408,
-   "p_away_reg": 0.371,
-   "exp_total": 6.37,
+   "p_home_reg": 0.407,
+   "p_away_reg": 0.372,
+   "exp_total": 6.35,
    "line": 5.5,
-   "p_over": 0.587,
-   "p_under": 0.413,
-   "fair_home": 1.92,
-   "fair_away": 2.08,
+   "p_over": 0.583,
+   "p_under": 0.417,
+   "fair_home": 1.93,
+   "fair_away": 2.07,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -4577,22 +2835,22 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.504,
+   "p_ot_home": 0.501,
    "shares_home": [
-    0.518,
+    0.519,
     0.51
    ],
    "shares_away": [
-    0.49,
-    0.491
+    0.488,
+    0.49
    ],
-   "shares_adj": 0.15,
+   "shares_adj": 0.162,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0063,
+    "gsax_rate": 0.0078,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8939,
+    "team_level": 0.8943,
     "factor": 0.998,
     "sv": null,
     "gp": null,
@@ -4600,11 +2858,11 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0505,
+    "gsax_rate": 0.0475,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8965,
-    "factor": 0.987,
+    "team_level": 0.8961,
+    "factor": 0.988,
     "sv": null,
     "gp": null,
     "last": null
@@ -4634,20 +2892,20 @@
    "inj_def_away": 0.03,
    "inj_def_home": 0.033,
    "rating_away": {
-    "att": 1.03,
-    "dfn": 0.958
+    "att": 1.031,
+    "dfn": 0.956
    },
    "rating_home": {
-    "att": 0.997,
-    "dfn": 0.997
+    "att": 0.992,
+    "dfn": 0.994
    },
    "soft": [],
    "h2h": [],
    "id": 2026020533,
    "date": "2026-12-14",
    "start": "2026-12-15T00:30:00Z",
-   "p_home_reg_raw": 0.375,
-   "p_ot_home_raw": 0.504,
+   "p_home_reg_raw": 0.372,
+   "p_ot_home_raw": 0.501,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -4656,26 +2914,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.52,
+    "p_fav": 0.518,
     "level": "noodds"
    }
   },
   {
    "away": "UTA",
    "home": "COL",
-   "lam_away": 2.96,
-   "lam_home": 3.61,
-   "p_home": 0.636,
-   "p_away": 0.364,
-   "p_ot": 0.208,
-   "p_home_reg": 0.511,
-   "p_away_reg": 0.281,
-   "exp_total": 6.73,
+   "lam_away": 3.05,
+   "lam_home": 3.51,
+   "p_home": 0.6,
+   "p_away": 0.4,
+   "p_ot": 0.212,
+   "p_home_reg": 0.478,
+   "p_away_reg": 0.31,
+   "exp_total": 6.72,
    "line": 5.5,
-   "p_over": 0.642,
-   "p_under": 0.358,
-   "fair_home": 1.57,
-   "fair_away": 2.75,
+   "p_over": 0.639,
+   "p_under": 0.361,
+   "fair_home": 1.67,
+   "fair_away": 2.5,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -4685,7 +2943,7 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.6,
+   "p_ot_home": 0.575,
    "shares_home": [
     0.561,
     0.549
@@ -4694,13 +2952,13 @@
     0.549,
     0.533
    ],
-   "shares_adj": -0.054,
+   "shares_adj": -0.027,
    "goalie_away": {
     "name": null,
-    "gsax_rate": -0.015,
+    "gsax_rate": -0.0145,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.889,
+    "team_level": 0.8897,
     "factor": 1.004,
     "sv": null,
     "gp": null,
@@ -4717,24 +2975,7 @@
     "gp": null,
     "last": null
    },
-   "inj_away": [
-    {
-     "name": "Nate Schmidt",
-     "ixg_pg": 0.064,
-     "toi": 19.1,
-     "basis": "toi",
-     "d_for": 0.013,
-     "d_against": 0.01
-    },
-    {
-     "name": "John Marino",
-     "ixg_pg": 0.056,
-     "toi": 20.4,
-     "basis": "toi",
-     "d_for": 0.018,
-     "d_against": 0.015
-    }
-   ],
+   "inj_away": [],
    "inj_home": [
     {
      "name": "Nathan MacKinnon",
@@ -4745,13 +2986,13 @@
      "d_against": 0.054
     }
    ],
-   "inj_adj_away": 0.03,
+   "inj_adj_away": 0.0,
    "inj_adj_home": 0.034,
-   "inj_def_away": 0.025,
+   "inj_def_away": 0.0,
    "inj_def_home": 0.054,
    "rating_away": {
     "att": 1.032,
-    "dfn": 1.01
+    "dfn": 1.005
    },
    "rating_home": {
     "att": 1.126,
@@ -4770,8 +3011,8 @@
    "id": 2026020534,
    "date": "2026-12-14",
    "start": "2026-12-15T02:00:00Z",
-   "p_home_reg_raw": 0.488,
-   "p_ot_home_raw": 0.6,
+   "p_home_reg_raw": 0.459,
+   "p_ot_home_raw": 0.575,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -4780,26 +3021,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.636,
+    "p_fav": 0.6,
     "level": "noodds"
    }
   },
   {
    "away": "VAN",
    "home": "SJS",
-   "lam_away": 3.1,
-   "lam_home": 3.57,
-   "p_home": 0.566,
-   "p_away": 0.434,
+   "lam_away": 3.08,
+   "lam_home": 3.58,
+   "p_home": 0.572,
+   "p_away": 0.428,
    "p_ot": 0.21,
-   "p_home_reg": 0.445,
-   "p_away_reg": 0.345,
-   "exp_total": 6.83,
+   "p_home_reg": 0.45,
+   "p_away_reg": 0.34,
+   "exp_total": 6.81,
    "line": 5.5,
-   "p_over": 0.655,
-   "p_under": 0.345,
-   "fair_home": 1.77,
-   "fair_away": 2.31,
+   "p_over": 0.654,
+   "p_under": 0.346,
+   "fair_home": 1.75,
+   "fair_away": 2.33,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": true,
@@ -4809,22 +3050,22 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.577,
+   "p_ot_home": 0.58,
    "shares_home": [
     0.464,
     0.48
    ],
    "shares_away": [
     0.469,
-    0.458
+    0.459
    ],
-   "shares_adj": -0.18,
+   "shares_adj": -0.175,
    "goalie_away": {
     "name": null,
     "gsax_rate": -0.0624,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8825,
+    "team_level": 0.8817,
     "factor": 1.016,
     "sv": null,
     "gp": null,
@@ -4845,7 +3086,7 @@
     {
      "name": "Elias Pettersson",
      "ixg_pg": 0.166,
-     "toi": 18.0,
+     "toi": 18.1,
      "basis": "toi",
      "d_for": 0.008,
      "d_against": 0.007
@@ -4877,12 +3118,12 @@
      "d_against": 0.032
     }
    ],
-   "inj_adj_away": 0.056,
+   "inj_adj_away": 0.057,
    "inj_adj_home": 0.021,
    "inj_def_away": 0.058,
    "inj_def_home": 0.032,
    "rating_away": {
-    "att": 0.896,
+    "att": 0.892,
     "dfn": 1.17
    },
    "rating_home": {
@@ -4902,8 +3143,8 @@
    "id": 2026020535,
    "date": "2026-12-14",
    "start": "2026-12-15T03:00:00Z",
-   "p_home_reg_raw": 0.462,
-   "p_ot_home_raw": 0.577,
+   "p_home_reg_raw": 0.465,
+   "p_ot_home_raw": 0.58,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -4913,26 +3154,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.566,
+    "p_fav": 0.572,
     "level": "noodds"
    }
   },
   {
    "away": "FLA",
    "home": "BOS",
-   "lam_away": 3.22,
-   "lam_home": 3.17,
-   "p_home": 0.485,
-   "p_away": 0.515,
-   "p_ot": 0.218,
-   "p_home_reg": 0.374,
-   "p_away_reg": 0.409,
-   "exp_total": 6.55,
+   "lam_away": 3.19,
+   "lam_home": 3.15,
+   "p_home": 0.487,
+   "p_away": 0.513,
+   "p_ot": 0.219,
+   "p_home_reg": 0.376,
+   "p_away_reg": 0.406,
+   "exp_total": 6.5,
    "line": 5.5,
-   "p_over": 0.615,
-   "p_under": 0.385,
-   "fair_home": 2.06,
-   "fair_away": 1.94,
+   "p_over": 0.607,
+   "p_under": 0.393,
+   "fair_home": 2.05,
+   "fair_away": 1.95,
    "b2b_away": true,
    "b2b_home": false,
    "pacific_home": false,
@@ -4942,34 +3183,34 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.51,
+   "p_ot_home": 0.511,
    "shares_home": [
-    0.504,
-    0.493
+    0.505,
+    0.492
    ],
    "shares_away": [
-    0.533,
-    0.522
+    0.532,
+    0.521
    ],
-   "shares_adj": -0.034,
+   "shares_adj": -0.029,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0051,
+    "gsax_rate": 0.0075,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8926,
-    "factor": 0.999,
+    "team_level": 0.8933,
+    "factor": 0.998,
     "sv": null,
     "gp": null,
     "last": null
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0482,
+    "gsax_rate": 0.0512,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8989,
-    "factor": 0.988,
+    "team_level": 0.8994,
+    "factor": 0.987,
     "sv": null,
     "gp": null,
     "last": null
@@ -4982,7 +3223,7 @@
      "toi": 16.9,
      "basis": "xg",
      "d_for": 0.027,
-     "d_against": 0.035
+     "d_against": 0.036
     },
     {
      "name": "David Pastrnak",
@@ -4990,7 +3231,7 @@
      "toi": 19.6,
      "basis": "xg",
      "d_for": 0.034,
-     "d_against": 0.044
+     "d_against": 0.045
     }
    ],
    "inj_adj_away": 0.0,
@@ -4998,12 +3239,12 @@
    "inj_def_away": 0.0,
    "inj_def_home": 0.08,
    "rating_away": {
-    "att": 1.019,
-    "dfn": 0.983
+    "att": 1.014,
+    "dfn": 0.974
    },
    "rating_home": {
-    "att": 1.022,
-    "dfn": 1.014
+    "att": 1.025,
+    "dfn": 1.011
    },
    "soft": [],
    "h2h": [
@@ -5026,7 +3267,7 @@
    "date": "2026-12-15",
    "start": "2026-12-16T00:00:00Z",
    "p_home_reg_raw": 0.384,
-   "p_ot_home_raw": 0.51,
+   "p_ot_home_raw": 0.511,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -5035,7 +3276,7 @@
    "incomplete": true,
    "verdict": {
     "fav": "away",
-    "p_fav": 0.515,
+    "p_fav": 0.513,
     "level": "noodds"
    }
   },
@@ -5043,18 +3284,18 @@
    "away": "CGY",
    "home": "BUF",
    "lam_away": 2.98,
-   "lam_home": 3.26,
-   "p_home": 0.597,
-   "p_away": 0.403,
+   "lam_home": 3.25,
+   "p_home": 0.601,
+   "p_away": 0.399,
    "p_ot": 0.219,
-   "p_home_reg": 0.476,
-   "p_away_reg": 0.305,
-   "exp_total": 6.4,
+   "p_home_reg": 0.48,
+   "p_away_reg": 0.3,
+   "exp_total": 6.39,
    "line": 5.5,
-   "p_over": 0.592,
-   "p_under": 0.408,
-   "fair_home": 1.68,
-   "fair_away": 2.48,
+   "p_over": 0.591,
+   "p_under": 0.409,
+   "fair_home": 1.66,
+   "fair_away": 2.51,
    "b2b_away": false,
    "b2b_home": true,
    "pacific_home": false,
@@ -5064,30 +3305,30 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.554,
+   "p_ot_home": 0.552,
    "shares_home": [
-    0.501,
-    0.494
+    0.503,
+    0.495
    ],
    "shares_away": [
-    0.485,
-    0.497
+    0.481,
+    0.494
    ],
-   "shares_adj": 0.109,
+   "shares_adj": 0.14,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0097,
+    "gsax_rate": 0.0121,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8961,
-    "factor": 0.998,
+    "team_level": 0.8966,
+    "factor": 0.997,
     "sv": null,
     "gp": null,
     "last": null
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0089,
+    "gsax_rate": 0.0085,
     "basis": "team",
     "talent": 0.89,
     "team_level": 0.8955,
@@ -5120,21 +3361,21 @@
      "ixg_pg": 0.082,
      "toi": 23.4,
      "basis": "toi",
-     "d_for": 0.026,
+     "d_for": 0.027,
      "d_against": 0.031
     }
    ],
    "inj_adj_away": 0.038,
-   "inj_adj_home": 0.026,
+   "inj_adj_home": 0.027,
    "inj_def_away": 0.037,
    "inj_def_home": 0.031,
    "rating_away": {
     "att": 0.904,
-    "dfn": 1.059
+    "dfn": 1.061
    },
    "rating_home": {
-    "att": 1.007,
-    "dfn": 1.03
+    "att": 1.003,
+    "dfn": 1.031
    },
    "soft": [],
    "h2h": [
@@ -5149,8 +3390,8 @@
    "id": 2026020537,
    "date": "2026-12-15",
    "start": "2026-12-16T00:00:00Z",
-   "p_home_reg_raw": 0.432,
-   "p_ot_home_raw": 0.554,
+   "p_home_reg_raw": 0.43,
+   "p_ot_home_raw": 0.552,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -5159,7 +3400,7 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.597,
+    "p_fav": 0.601,
     "level": "noodds"
    }
   },
@@ -5168,17 +3409,17 @@
    "home": "NJD",
    "lam_away": 2.82,
    "lam_home": 3.54,
-   "p_home": 0.696,
-   "p_away": 0.304,
+   "p_home": 0.697,
+   "p_away": 0.303,
    "p_ot": 0.21,
    "p_home_reg": 0.568,
-   "p_away_reg": 0.222,
+   "p_away_reg": 0.221,
    "exp_total": 6.51,
    "line": 5.5,
    "p_over": 0.61,
    "p_under": 0.39,
    "fair_home": 1.44,
-   "fair_away": 3.29,
+   "fair_away": 3.3,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -5211,7 +3452,7 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.052,
+    "gsax_rate": 0.0525,
     "basis": "team",
     "talent": 0.89,
     "team_level": 0.8962,
@@ -5237,7 +3478,7 @@
      "toi": 17.0,
      "basis": "xg",
      "d_for": 0.021,
-     "d_against": 0.034
+     "d_against": 0.035
     },
     {
      "name": "Brett Pesce",
@@ -5258,7 +3499,7 @@
    },
    "rating_home": {
     "att": 1.105,
-    "dfn": 0.943
+    "dfn": 0.942
    },
    "soft": [],
    "h2h": [
@@ -5280,7 +3521,7 @@
    "id": 2026020539,
    "date": "2026-12-15",
    "start": "2026-12-16T00:00:00Z",
-   "p_home_reg_raw": 0.498,
+   "p_home_reg_raw": 0.499,
    "p_ot_home_raw": 0.61,
    "missing": [
     "goalie_away",
@@ -5291,26 +3532,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.696,
+    "p_fav": 0.697,
     "level": "noodds"
    }
   },
   {
    "away": "TBL",
    "home": "PIT",
-   "lam_away": 3.22,
-   "lam_home": 3.28,
-   "p_home": 0.562,
-   "p_away": 0.438,
-   "p_ot": 0.216,
-   "p_home_reg": 0.448,
-   "p_away_reg": 0.336,
-   "exp_total": 6.66,
+   "lam_away": 3.25,
+   "lam_home": 3.18,
+   "p_home": 0.538,
+   "p_away": 0.462,
+   "p_ot": 0.217,
+   "p_home_reg": 0.427,
+   "p_away_reg": 0.356,
+   "exp_total": 6.59,
    "line": 5.5,
-   "p_over": 0.631,
-   "p_under": 0.369,
-   "fair_home": 1.78,
-   "fair_away": 2.28,
+   "p_over": 0.621,
+   "p_under": 0.379,
+   "fair_home": 1.86,
+   "fair_away": 2.16,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -5320,34 +3561,34 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.525,
+   "p_ot_home": 0.509,
    "shares_home": [
     0.527,
     0.513
    ],
    "shares_away": [
     0.526,
-    0.545
+    0.544
    ],
-   "shares_adj": 0.174,
+   "shares_adj": 0.19,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0666,
+    "gsax_rate": 0.0649,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.9014,
-    "factor": 0.983,
+    "team_level": 0.901,
+    "factor": 0.984,
     "sv": null,
     "gp": null,
     "last": null
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": -0.0465,
+    "gsax_rate": -0.0448,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8892,
-    "factor": 1.012,
+    "team_level": 0.8897,
+    "factor": 1.011,
     "sv": null,
     "gp": null,
     "last": null
@@ -5358,38 +3599,30 @@
      "ixg_pg": 0.471,
      "toi": 20.5,
      "basis": "xg",
-     "d_for": 0.041,
-     "d_against": 0.062
-    },
-    {
-     "name": "Pontus Holmberg",
-     "ixg_pg": 0.208,
-     "toi": 14.5,
-     "basis": "xg",
-     "d_for": 0.018,
-     "d_against": 0.028
+     "d_for": 0.042,
+     "d_against": 0.063
     }
    ],
    "inj_home": [],
-   "inj_adj_away": 0.059,
+   "inj_adj_away": 0.042,
    "inj_adj_home": 0.0,
-   "inj_def_away": 0.09,
+   "inj_def_away": 0.063,
    "inj_def_home": 0.0,
    "rating_away": {
-    "att": 1.045,
-    "dfn": 0.948
+    "att": 1.041,
+    "dfn": 0.951
    },
    "rating_home": {
-    "att": 1.01,
-    "dfn": 1.053
+    "att": 1.002,
+    "dfn": 1.047
    },
    "soft": [],
    "h2h": [],
    "id": 2026020540,
    "date": "2026-12-15",
    "start": "2026-12-16T00:00:00Z",
-   "p_home_reg_raw": 0.401,
-   "p_ot_home_raw": 0.525,
+   "p_home_reg_raw": 0.382,
+   "p_ot_home_raw": 0.509,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -5398,25 +3631,25 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.562,
+    "p_fav": 0.538,
     "level": "noodds"
    }
   },
   {
    "away": "CAR",
    "home": "CBJ",
-   "lam_away": 3.66,
-   "lam_home": 2.5,
-   "p_home": 0.201,
-   "p_away": 0.799,
-   "p_ot": 0.201,
-   "p_home_reg": 0.128,
-   "p_away_reg": 0.671,
-   "exp_total": 6.31,
+   "lam_away": 3.68,
+   "lam_home": 2.52,
+   "p_home": 0.203,
+   "p_away": 0.797,
+   "p_ot": 0.2,
+   "p_home_reg": 0.129,
+   "p_away_reg": 0.67,
+   "exp_total": 6.35,
    "line": 5.5,
-   "p_over": 0.579,
-   "p_under": 0.421,
-   "fair_home": 4.96,
+   "p_over": 0.586,
+   "p_under": 0.414,
+   "fair_home": 4.93,
    "fair_away": 1.25,
    "b2b_away": false,
    "b2b_home": false,
@@ -5427,16 +3660,16 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.367,
+   "p_ot_home": 0.368,
    "shares_home": [
-    0.486,
-    0.505
+    0.483,
+    0.501
    ],
    "shares_away": [
     0.612,
     0.593
    ],
-   "shares_adj": -0.291,
+   "shares_adj": -0.292,
    "goalie_away": {
     "name": null,
     "gsax_rate": 0.0284,
@@ -5450,7 +3683,7 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0399,
+    "gsax_rate": 0.0406,
     "basis": "team",
     "talent": 0.89,
     "team_level": 0.8976,
@@ -5466,21 +3699,21 @@
      "ixg_pg": 0.235,
      "toi": 15.2,
      "basis": "xg",
-     "d_for": 0.028,
+     "d_for": 0.027,
      "d_against": 0.026
     }
    ],
    "inj_adj_away": 0.0,
-   "inj_adj_home": 0.028,
+   "inj_adj_home": 0.027,
    "inj_def_away": 0.0,
    "inj_def_home": 0.026,
    "rating_away": {
-    "att": 1.171,
+    "att": 1.17,
     "dfn": 0.867
    },
    "rating_home": {
-    "att": 0.933,
-    "dfn": 1.002
+    "att": 0.943,
+    "dfn": 1.008
    },
    "soft": [],
    "h2h": [
@@ -5502,8 +3735,8 @@
    "id": 2026020541,
    "date": "2026-12-15",
    "start": "2026-12-16T00:00:00Z",
-   "p_home_reg_raw": 0.233,
-   "p_ot_home_raw": 0.367,
+   "p_home_reg_raw": 0.234,
+   "p_ot_home_raw": 0.368,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -5512,7 +3745,7 @@
    "incomplete": true,
    "verdict": {
     "fav": "away",
-    "p_fav": 0.799,
+    "p_fav": 0.797,
     "level": "noodds"
    }
   },
@@ -5521,10 +3754,10 @@
    "home": "DET",
    "lam_away": 2.92,
    "lam_home": 2.92,
-   "p_home": 0.501,
-   "p_away": 0.499,
+   "p_home": 0.5,
+   "p_away": 0.5,
    "p_ot": 0.228,
-   "p_home_reg": 0.383,
+   "p_home_reg": 0.382,
    "p_away_reg": 0.389,
    "exp_total": 6.01,
    "line": 5.5,
@@ -5589,12 +3822,12 @@
    "inj_def_away": 0.016,
    "inj_def_home": 0.0,
    "rating_away": {
-    "att": 0.968,
+    "att": 0.969,
     "dfn": 0.97
    },
    "rating_home": {
     "att": 0.933,
-    "dfn": 0.994
+    "dfn": 0.995
    },
    "soft": [],
    "h2h": [],
@@ -5611,26 +3844,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.501,
+    "p_fav": 0.5,
     "level": "noodds"
    }
   },
   {
    "away": "WPG",
    "home": "STL",
-   "lam_away": 3.03,
-   "lam_home": 3.22,
-   "p_home": 0.512,
-   "p_away": 0.488,
-   "p_ot": 0.22,
-   "p_home_reg": 0.393,
-   "p_away_reg": 0.387,
+   "lam_away": 3.0,
+   "lam_home": 3.24,
+   "p_home": 0.527,
+   "p_away": 0.473,
+   "p_ot": 0.219,
+   "p_home_reg": 0.407,
+   "p_away_reg": 0.373,
    "exp_total": 6.41,
    "line": 5.5,
-   "p_over": 0.594,
-   "p_under": 0.406,
-   "fair_home": 1.95,
-   "fair_away": 2.05,
+   "p_over": 0.593,
+   "p_under": 0.407,
+   "fair_home": 1.9,
+   "fair_away": 2.12,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -5640,22 +3873,22 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.542,
+   "p_ot_home": 0.548,
    "shares_home": [
     0.463,
     0.479
    ],
    "shares_away": [
-    0.477,
-    0.471
+    0.475,
+    0.472
    ],
-   "shares_adj": -0.146,
+   "shares_adj": -0.132,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.0087,
+    "gsax_rate": 0.0099,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8917,
+    "team_level": 0.892,
     "factor": 0.998,
     "sv": null,
     "gp": null,
@@ -5663,27 +3896,36 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0296,
+    "gsax_rate": 0.0305,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.9,
-    "factor": 0.993,
+    "team_level": 0.9003,
+    "factor": 0.992,
     "sv": null,
     "gp": null,
     "last": null
    },
-   "inj_away": [],
+   "inj_away": [
+    {
+     "name": "Dylan DeMelo",
+     "ixg_pg": 0.042,
+     "toi": 19.4,
+     "basis": "toi",
+     "d_for": 0.013,
+     "d_against": 0.013
+    }
+   ],
    "inj_home": [],
-   "inj_adj_away": 0.0,
+   "inj_adj_away": 0.013,
    "inj_adj_home": 0.0,
-   "inj_def_away": 0.0,
+   "inj_def_away": 0.013,
    "inj_def_home": 0.0,
    "rating_away": {
-    "att": 0.997,
+    "att": 1.002,
     "dfn": 1.018
    },
    "rating_home": {
-    "att": 0.992,
+    "att": 0.987,
     "dfn": 0.997
    },
    "soft": [],
@@ -5699,8 +3941,8 @@
    "id": 2026020542,
    "date": "2026-12-15",
    "start": "2026-12-16T01:00:00Z",
-   "p_home_reg_raw": 0.418,
-   "p_ot_home_raw": 0.542,
+   "p_home_reg_raw": 0.425,
+   "p_ot_home_raw": 0.548,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -5709,26 +3951,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.512,
+    "p_fav": 0.527,
     "level": "noodds"
    }
   },
   {
    "away": "SEA",
    "home": "NSH",
-   "lam_away": 2.7,
-   "lam_home": 3.65,
-   "p_home": 0.688,
-   "p_away": 0.312,
-   "p_ot": 0.205,
-   "p_home_reg": 0.557,
-   "p_away_reg": 0.238,
-   "exp_total": 6.5,
+   "lam_away": 2.68,
+   "lam_home": 3.67,
+   "p_home": 0.697,
+   "p_away": 0.303,
+   "p_ot": 0.203,
+   "p_home_reg": 0.566,
+   "p_away_reg": 0.231,
+   "exp_total": 6.51,
    "line": 5.5,
-   "p_over": 0.609,
-   "p_under": 0.391,
-   "fair_home": 1.45,
-   "fair_away": 3.21,
+   "p_over": 0.61,
+   "p_under": 0.39,
+   "fair_home": 1.44,
+   "fair_away": 3.3,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -5738,16 +3980,16 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.639,
+   "p_ot_home": 0.644,
    "shares_home": [
-    0.485,
+    0.486,
     0.484
    ],
    "shares_away": [
     0.452,
     0.433
    ],
-   "shares_adj": -0.113,
+   "shares_adj": -0.112,
    "goalie_away": {
     "name": null,
     "gsax_rate": -0.0155,
@@ -5761,10 +4003,10 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0217,
+    "gsax_rate": 0.0219,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8973,
+    "team_level": 0.8979,
     "factor": 0.995,
     "sv": null,
     "gp": null,
@@ -5777,7 +4019,7 @@
      "toi": 16.1,
      "basis": "xg",
      "d_for": 0.033,
-     "d_against": 0.038
+     "d_against": 0.037
     },
     {
      "name": "Mackie Samoskevich",
@@ -5791,23 +4033,23 @@
    "inj_home": [],
    "inj_adj_away": 0.057,
    "inj_adj_home": 0.0,
-   "inj_def_away": 0.066,
+   "inj_def_away": 0.065,
    "inj_def_home": 0.0,
    "rating_away": {
     "att": 0.952,
-    "dfn": 1.057
+    "dfn": 1.063
    },
    "rating_home": {
-    "att": 1.009,
-    "dfn": 0.984
+    "att": 1.011,
+    "dfn": 0.978
    },
    "soft": [],
    "h2h": [],
    "id": 2026020543,
    "date": "2026-12-15",
    "start": "2026-12-16T01:00:00Z",
-   "p_home_reg_raw": 0.533,
-   "p_ot_home_raw": 0.639,
+   "p_home_reg_raw": 0.539,
+   "p_ot_home_raw": 0.644,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -5816,26 +4058,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.688,
+    "p_fav": 0.697,
     "level": "noodds"
    }
   },
   {
    "away": "TOR",
    "home": "MIN",
-   "lam_away": 2.72,
-   "lam_home": 3.37,
-   "p_home": 0.664,
-   "p_away": 0.336,
+   "lam_away": 2.75,
+   "lam_home": 3.38,
+   "p_home": 0.661,
+   "p_away": 0.339,
    "p_ot": 0.216,
-   "p_home_reg": 0.534,
-   "p_away_reg": 0.25,
-   "exp_total": 6.25,
+   "p_home_reg": 0.531,
+   "p_away_reg": 0.253,
+   "exp_total": 6.3,
    "line": 5.5,
-   "p_over": 0.569,
-   "p_under": 0.431,
+   "p_over": 0.576,
+   "p_under": 0.424,
    "fair_home": 1.51,
-   "fair_away": 2.98,
+   "fair_away": 2.95,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -5845,16 +4087,16 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.602,
+   "p_ot_home": 0.599,
    "shares_home": [
-    0.503,
-    0.491
+    0.506,
+    0.495
    ],
    "shares_away": [
     0.473,
     0.471
    ],
-   "shares_adj": 0.052,
+   "shares_adj": 0.055,
    "goalie_away": {
     "name": null,
     "gsax_rate": 0.0293,
@@ -5868,10 +4110,10 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0327,
+    "gsax_rate": 0.03,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.9037,
+    "team_level": 0.9032,
     "factor": 0.992,
     "sv": null,
     "gp": null,
@@ -5897,8 +4139,8 @@
     "dfn": 1.028
    },
    "rating_home": {
-    "att": 1.055,
-    "dfn": 0.903
+    "att": 1.06,
+    "dfn": 0.912
    },
    "soft": [],
    "h2h": [
@@ -5913,8 +4155,8 @@
    "id": 2026020544,
    "date": "2026-12-15",
    "start": "2026-12-16T01:00:00Z",
-   "p_home_reg_raw": 0.486,
-   "p_ot_home_raw": 0.602,
+   "p_home_reg_raw": 0.484,
+   "p_ot_home_raw": 0.599,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -5923,26 +4165,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.664,
+    "p_fav": 0.661,
     "level": "noodds"
    }
   },
   {
    "away": "NYI",
    "home": "UTA",
-   "lam_away": 3.05,
-   "lam_home": 3.15,
-   "p_home": 0.6,
-   "p_away": 0.4,
-   "p_ot": 0.221,
-   "p_home_reg": 0.483,
-   "p_away_reg": 0.296,
-   "exp_total": 6.37,
+   "lam_away": 2.96,
+   "lam_home": 3.23,
+   "p_home": 0.628,
+   "p_away": 0.372,
+   "p_ot": 0.22,
+   "p_home_reg": 0.507,
+   "p_away_reg": 0.273,
+   "exp_total": 6.35,
    "line": 5.5,
-   "p_over": 0.587,
-   "p_under": 0.413,
-   "fair_home": 1.67,
-   "fair_away": 2.5,
+   "p_over": 0.584,
+   "p_under": 0.416,
+   "fair_home": 1.59,
+   "fair_away": 2.69,
    "b2b_away": false,
    "b2b_home": true,
    "pacific_home": false,
@@ -5952,22 +4194,22 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.53,
+   "p_ot_home": 0.553,
    "shares_home": [
     0.549,
     0.533
    ],
    "shares_away": [
-    0.481,
-    0.492
+    0.486,
+    0.495
    ],
-   "shares_adj": 0.296,
+   "shares_adj": 0.247,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.073,
+    "gsax_rate": 0.0725,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.9003,
+    "team_level": 0.9004,
     "factor": 0.982,
     "sv": null,
     "gp": null,
@@ -5975,10 +4217,10 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": -0.015,
+    "gsax_rate": -0.0145,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.889,
+    "team_level": 0.8897,
     "factor": 1.004,
     "sv": null,
     "gp": null,
@@ -5995,50 +4237,33 @@
     },
     {
      "name": "Logan Stanley",
-     "ixg_pg": 0.047,
+     "ixg_pg": 0.049,
      "toi": 20.6,
      "basis": "toi",
-     "d_for": 0.018,
+     "d_for": 0.019,
      "d_against": 0.017
     }
    ],
-   "inj_home": [
-    {
-     "name": "Nate Schmidt",
-     "ixg_pg": 0.064,
-     "toi": 19.1,
-     "basis": "toi",
-     "d_for": 0.011,
-     "d_against": 0.012
-    },
-    {
-     "name": "John Marino",
-     "ixg_pg": 0.056,
-     "toi": 20.4,
-     "basis": "toi",
-     "d_for": 0.016,
-     "d_against": 0.018
-    }
-   ],
-   "inj_adj_away": 0.047,
-   "inj_adj_home": 0.028,
+   "inj_home": [],
+   "inj_adj_away": 0.048,
+   "inj_adj_home": 0.0,
    "inj_def_away": 0.053,
-   "inj_def_home": 0.03,
+   "inj_def_home": 0.0,
    "rating_away": {
-    "att": 0.949,
-    "dfn": 1.0
+    "att": 0.952,
+    "dfn": 0.999
    },
    "rating_home": {
     "att": 1.032,
-    "dfn": 1.01
+    "dfn": 1.005
    },
    "soft": [],
    "h2h": [],
    "id": 2026020545,
    "date": "2026-12-15",
    "start": "2026-12-16T02:00:00Z",
-   "p_home_reg_raw": 0.404,
-   "p_ot_home_raw": 0.53,
+   "p_home_reg_raw": 0.43,
+   "p_ot_home_raw": 0.553,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -6047,26 +4272,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.6,
+    "p_fav": 0.628,
     "level": "noodds"
    }
   },
   {
    "away": "WSH",
    "home": "DAL",
-   "lam_away": 2.97,
+   "lam_away": 2.98,
    "lam_home": 3.28,
-   "p_home": 0.541,
-   "p_away": 0.459,
+   "p_home": 0.537,
+   "p_away": 0.463,
    "p_ot": 0.219,
-   "p_home_reg": 0.419,
-   "p_away_reg": 0.363,
-   "exp_total": 6.41,
+   "p_home_reg": 0.416,
+   "p_away_reg": 0.365,
+   "exp_total": 6.43,
    "line": 5.5,
-   "p_over": 0.593,
-   "p_under": 0.407,
-   "fair_home": 1.85,
-   "fair_away": 2.18,
+   "p_over": 0.596,
+   "p_under": 0.404,
+   "fair_home": 1.86,
+   "fair_away": 2.16,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": false,
@@ -6076,7 +4301,7 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.558,
+   "p_ot_home": 0.556,
    "shares_home": [
     0.488,
     0.494
@@ -6085,7 +4310,7 @@
     0.514,
     0.506
    ],
-   "shares_adj": -0.146,
+   "shares_adj": -0.144,
    "goalie_away": {
     "name": null,
     "gsax_rate": 0.0397,
@@ -6133,7 +4358,7 @@
    "inj_def_away": 0.028,
    "inj_def_home": 0.016,
    "rating_away": {
-    "att": 1.08,
+    "att": 1.086,
     "dfn": 1.046
    },
    "rating_home": {
@@ -6153,8 +4378,8 @@
    "id": 2026020546,
    "date": "2026-12-15",
    "start": "2026-12-16T02:30:00Z",
-   "p_home_reg_raw": 0.436,
-   "p_ot_home_raw": 0.558,
+   "p_home_reg_raw": 0.434,
+   "p_ot_home_raw": 0.556,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -6163,7 +4388,7 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.541,
+    "p_fav": 0.537,
     "level": "noodds"
    }
   },
@@ -6278,19 +4503,19 @@
   {
    "away": "NYI",
    "home": "COL",
-   "lam_away": 2.54,
-   "lam_home": 3.77,
-   "p_home": 0.79,
-   "p_away": 0.21,
-   "p_ot": 0.196,
-   "p_home_reg": 0.658,
-   "p_away_reg": 0.146,
+   "lam_away": 2.55,
+   "lam_home": 3.76,
+   "p_home": 0.784,
+   "p_away": 0.216,
+   "p_ot": 0.197,
+   "p_home_reg": 0.652,
+   "p_away_reg": 0.151,
    "exp_total": 6.45,
    "line": 5.5,
    "p_over": 0.602,
    "p_under": 0.398,
    "fair_home": 1.27,
-   "fair_away": 4.76,
+   "fair_away": 4.64,
    "b2b_away": true,
    "b2b_home": false,
    "pacific_home": false,
@@ -6300,22 +4525,22 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.673,
+   "p_ot_home": 0.672,
    "shares_home": [
     0.561,
     0.549
    ],
    "shares_away": [
-    0.481,
-    0.492
+    0.486,
+    0.495
    ],
-   "shares_adj": 0.15,
+   "shares_adj": 0.128,
    "goalie_away": {
     "name": null,
-    "gsax_rate": 0.073,
+    "gsax_rate": 0.0725,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.9003,
+    "team_level": 0.9004,
     "factor": 0.982,
     "sv": null,
     "gp": null,
@@ -6343,7 +4568,7 @@
     },
     {
      "name": "Logan Stanley",
-     "ixg_pg": 0.047,
+     "ixg_pg": 0.049,
      "toi": 20.6,
      "basis": "toi",
      "d_for": 0.02,
@@ -6365,8 +4590,8 @@
    "inj_def_away": 0.048,
    "inj_def_home": 0.059,
    "rating_away": {
-    "att": 0.949,
-    "dfn": 1.0
+    "att": 0.952,
+    "dfn": 0.999
    },
    "rating_home": {
     "att": 1.126,
@@ -6385,8 +4610,8 @@
    "id": 2026020548,
    "date": "2026-12-16",
    "start": "2026-12-17T02:00:00Z",
-   "p_home_reg_raw": 0.575,
-   "p_ot_home_raw": 0.673,
+   "p_home_reg_raw": 0.573,
+   "p_ot_home_raw": 0.672,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -6395,26 +4620,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.79,
+    "p_fav": 0.784,
     "level": "noodds"
    }
   },
   {
    "away": "VAN",
    "home": "ANA",
-   "lam_away": 3.02,
+   "lam_away": 3.0,
    "lam_home": 3.96,
-   "p_home": 0.693,
-   "p_away": 0.307,
+   "p_home": 0.698,
+   "p_away": 0.302,
    "p_ot": 0.196,
-   "p_home_reg": 0.569,
-   "p_away_reg": 0.235,
-   "exp_total": 7.13,
+   "p_home_reg": 0.574,
+   "p_away_reg": 0.23,
+   "exp_total": 7.1,
    "line": 5.5,
-   "p_over": 0.698,
-   "p_under": 0.302,
-   "fair_home": 1.44,
-   "fair_away": 3.26,
+   "p_over": 0.694,
+   "p_under": 0.306,
+   "fair_home": 1.43,
+   "fair_away": 3.31,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": true,
@@ -6424,22 +4649,22 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.633,
+   "p_ot_home": 0.636,
    "shares_home": [
-    0.52,
-    0.521
+    0.519,
+    0.52
    ],
    "shares_away": [
     0.469,
-    0.458
+    0.459
    ],
-   "shares_adj": -0.035,
+   "shares_adj": -0.033,
    "goalie_away": {
     "name": null,
     "gsax_rate": -0.0624,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8825,
+    "team_level": 0.8817,
     "factor": 1.016,
     "sv": null,
     "gp": null,
@@ -6447,11 +4672,11 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": -0.0133,
+    "gsax_rate": -0.0144,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.8847,
-    "factor": 1.003,
+    "team_level": 0.8846,
+    "factor": 1.004,
     "sv": null,
     "gp": null,
     "last": null
@@ -6460,17 +4685,17 @@
     {
      "name": "Elias Pettersson",
      "ixg_pg": 0.166,
-     "toi": 18.0,
+     "toi": 18.1,
      "basis": "toi",
      "d_for": 0.008,
-     "d_against": 0.006
+     "d_against": 0.007
     },
     {
      "name": "Filip Chytil",
      "ixg_pg": 0.257,
      "toi": 18.4,
      "basis": "xg",
-     "d_for": 0.025,
+     "d_for": 0.026,
      "d_against": 0.027
     },
     {
@@ -6489,20 +4714,20 @@
      "toi": 14.1,
      "basis": "xg",
      "d_for": 0.019,
-     "d_against": 0.032
+     "d_against": 0.033
     }
    ],
-   "inj_adj_away": 0.057,
+   "inj_adj_away": 0.058,
    "inj_adj_home": 0.019,
    "inj_def_away": 0.052,
-   "inj_def_home": 0.032,
+   "inj_def_home": 0.033,
    "rating_away": {
-    "att": 0.896,
+    "att": 0.892,
     "dfn": 1.17
    },
    "rating_home": {
-    "att": 1.049,
-    "dfn": 1.086
+    "att": 1.047,
+    "dfn": 1.081
    },
    "soft": [],
    "h2h": [
@@ -6524,8 +4749,8 @@
    "id": 2026020549,
    "date": "2026-12-16",
    "start": "2026-12-17T02:00:00Z",
-   "p_home_reg_raw": 0.53,
-   "p_ot_home_raw": 0.633,
+   "p_home_reg_raw": 0.534,
+   "p_ot_home_raw": 0.636,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -6534,26 +4759,26 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.693,
+    "p_fav": 0.698,
     "level": "noodds"
    }
   },
   {
    "away": "SJS",
    "home": "VGK",
-   "lam_away": 2.77,
-   "lam_home": 3.72,
-   "p_home": 0.709,
-   "p_away": 0.291,
-   "p_ot": 0.203,
-   "p_home_reg": 0.58,
-   "p_away_reg": 0.217,
-   "exp_total": 6.63,
+   "lam_away": 2.79,
+   "lam_home": 3.7,
+   "p_home": 0.706,
+   "p_away": 0.294,
+   "p_ot": 0.204,
+   "p_home_reg": 0.577,
+   "p_away_reg": 0.22,
+   "exp_total": 6.64,
    "line": 5.5,
-   "p_over": 0.629,
-   "p_under": 0.371,
-   "fair_home": 1.41,
-   "fair_away": 3.44,
+   "p_over": 0.63,
+   "p_under": 0.37,
+   "fair_home": 1.42,
+   "fair_away": 3.4,
    "b2b_away": false,
    "b2b_home": false,
    "pacific_home": true,
@@ -6563,16 +4788,16 @@
    "out_away": false,
    "new_coach_home": false,
    "new_coach_away": false,
-   "p_ot_home": 0.638,
+   "p_ot_home": 0.633,
    "shares_home": [
-    0.501,
+    0.503,
     0.513
    ],
    "shares_away": [
     0.464,
     0.48
    ],
-   "shares_adj": -0.005,
+   "shares_adj": 0.016,
    "goalie_away": {
     "name": null,
     "gsax_rate": -0.0365,
@@ -6586,11 +4811,11 @@
    },
    "goalie_home": {
     "name": null,
-    "gsax_rate": 0.0032,
+    "gsax_rate": 0.001,
     "basis": "team",
     "talent": 0.89,
-    "team_level": 0.891,
-    "factor": 0.999,
+    "team_level": 0.8902,
+    "factor": 1.0,
     "sv": null,
     "gp": null,
     "last": null
@@ -6615,8 +4840,8 @@
     "dfn": 1.105
    },
    "rating_home": {
-    "att": 1.053,
-    "dfn": 0.948
+    "att": 1.048,
+    "dfn": 0.955
    },
    "soft": [],
    "h2h": [
@@ -6631,8 +4856,8 @@
    "id": 2026020550,
    "date": "2026-12-16",
    "start": "2026-12-17T03:00:00Z",
-   "p_home_reg_raw": 0.533,
-   "p_ot_home_raw": 0.638,
+   "p_home_reg_raw": 0.527,
+   "p_ot_home_raw": 0.633,
    "missing": [
     "goalie_away",
     "goalie_home",
@@ -6642,47 +4867,913 @@
    "incomplete": true,
    "verdict": {
     "fav": "home",
-    "p_fav": 0.709,
+    "p_fav": 0.706,
+    "level": "noodds"
+   }
+  },
+  {
+   "away": "STL",
+   "home": "BOS",
+   "lam_away": 3.28,
+   "lam_home": 3.05,
+   "p_home": 0.523,
+   "p_away": 0.477,
+   "p_ot": 0.218,
+   "p_home_reg": 0.417,
+   "p_away_reg": 0.365,
+   "exp_total": 6.48,
+   "line": 5.5,
+   "p_over": 0.605,
+   "p_under": 0.395,
+   "fair_home": 1.91,
+   "fair_away": 2.1,
+   "b2b_away": false,
+   "b2b_home": false,
+   "pacific_home": false,
+   "playoff": false,
+   "neutral": false,
+   "out_home": false,
+   "out_away": false,
+   "new_coach_home": false,
+   "new_coach_away": false,
+   "p_ot_home": 0.487,
+   "shares_home": [
+    0.505,
+    0.492
+   ],
+   "shares_away": [
+    0.463,
+    0.479
+   ],
+   "shares_adj": 0.287,
+   "goalie_away": {
+    "name": null,
+    "gsax_rate": 0.0305,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.9003,
+    "factor": 0.992,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "goalie_home": {
+    "name": null,
+    "gsax_rate": 0.0512,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8994,
+    "factor": 0.987,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "inj_away": [],
+   "inj_home": [
+    {
+     "name": "Elias Lindholm",
+     "ixg_pg": 0.284,
+     "toi": 16.9,
+     "basis": "xg",
+     "d_for": 0.027,
+     "d_against": 0.037
+    },
+    {
+     "name": "David Pastrnak",
+     "ixg_pg": 0.358,
+     "toi": 19.6,
+     "basis": "xg",
+     "d_for": 0.033,
+     "d_against": 0.046
+    }
+   ],
+   "inj_adj_away": 0.0,
+   "inj_adj_home": 0.06,
+   "inj_def_away": 0.0,
+   "inj_def_home": 0.082,
+   "rating_away": {
+    "att": 0.987,
+    "dfn": 0.997
+   },
+   "rating_home": {
+    "att": 1.025,
+    "dfn": 1.011
+   },
+   "soft": [],
+   "h2h": [
+    {
+     "date": "2026-10-29",
+     "away": "BOS",
+     "home": "STL",
+     "score": "1:4",
+     "end": "REG"
+    }
+   ],
+   "id": 2026020551,
+   "date": "2026-12-17",
+   "start": "2026-12-18T00:00:00Z",
+   "p_home_reg_raw": 0.357,
+   "p_ot_home_raw": 0.487,
+   "missing": [
+    "goalie_away",
+    "goalie_home",
+    "odds"
+   ],
+   "incomplete": true,
+   "verdict": {
+    "fav": "home",
+    "p_fav": 0.523,
+    "level": "noodds"
+   }
+  },
+  {
+   "away": "CGY",
+   "home": "TBL",
+   "lam_away": 2.67,
+   "lam_home": 3.5,
+   "p_home": 0.688,
+   "p_away": 0.312,
+   "p_ot": 0.211,
+   "p_home_reg": 0.556,
+   "p_away_reg": 0.233,
+   "exp_total": 6.32,
+   "line": 5.5,
+   "p_over": 0.58,
+   "p_under": 0.42,
+   "fair_home": 1.45,
+   "fair_away": 3.2,
+   "b2b_away": false,
+   "b2b_home": false,
+   "pacific_home": false,
+   "playoff": false,
+   "neutral": false,
+   "out_home": false,
+   "out_away": false,
+   "new_coach_home": false,
+   "new_coach_away": false,
+   "p_ot_home": 0.625,
+   "shares_home": [
+    0.526,
+    0.544
+   ],
+   "shares_away": [
+    0.481,
+    0.494
+   ],
+   "shares_adj": -0.014,
+   "goalie_away": {
+    "name": null,
+    "gsax_rate": 0.0121,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8966,
+    "factor": 0.997,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "goalie_home": {
+    "name": null,
+    "gsax_rate": 0.0649,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.901,
+    "factor": 0.984,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "inj_away": [
+    {
+     "name": "Kevin Bahl",
+     "ixg_pg": 0.05,
+     "toi": 21.9,
+     "basis": "toi",
+     "d_for": 0.026,
+     "d_against": 0.02
+    },
+    {
+     "name": "Jonathan Huberdeau",
+     "ixg_pg": 0.273,
+     "toi": null,
+     "basis": "xg",
+     "d_for": 0.015,
+     "d_against": 0.016
+    }
+   ],
+   "inj_home": [
+    {
+     "name": "Brandon Hagel",
+     "ixg_pg": 0.471,
+     "toi": 20.5,
+     "basis": "xg",
+     "d_for": 0.041,
+     "d_against": 0.07
+    }
+   ],
+   "inj_adj_away": 0.042,
+   "inj_adj_home": 0.041,
+   "inj_def_away": 0.036,
+   "inj_def_home": 0.07,
+   "rating_away": {
+    "att": 0.904,
+    "dfn": 1.061
+   },
+   "rating_home": {
+    "att": 1.041,
+    "dfn": 0.951
+   },
+   "soft": [],
+   "h2h": [],
+   "id": 2026020552,
+   "date": "2026-12-17",
+   "start": "2026-12-18T00:00:00Z",
+   "p_home_reg_raw": 0.515,
+   "p_ot_home_raw": 0.625,
+   "missing": [
+    "goalie_away",
+    "goalie_home",
+    "odds"
+   ],
+   "incomplete": true,
+   "verdict": {
+    "fav": "home",
+    "p_fav": 0.688,
+    "level": "noodds"
+   }
+  },
+  {
+   "away": "LAK",
+   "home": "PIT",
+   "lam_away": 3.11,
+   "lam_home": 3.14,
+   "p_home": 0.54,
+   "p_away": 0.46,
+   "p_ot": 0.22,
+   "p_home_reg": 0.425,
+   "p_away_reg": 0.355,
+   "exp_total": 6.41,
+   "line": 5.5,
+   "p_over": 0.593,
+   "p_under": 0.407,
+   "fair_home": 1.85,
+   "fair_away": 2.17,
+   "b2b_away": false,
+   "b2b_home": false,
+   "pacific_home": false,
+   "playoff": false,
+   "neutral": false,
+   "out_home": false,
+   "out_away": false,
+   "new_coach_home": false,
+   "new_coach_away": false,
+   "p_ot_home": 0.521,
+   "shares_home": [
+    0.527,
+    0.513
+   ],
+   "shares_away": [
+    0.506,
+    0.501
+   ],
+   "shares_adj": 0.114,
+   "goalie_away": {
+    "name": null,
+    "gsax_rate": 0.02,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8962,
+    "factor": 0.995,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "goalie_home": {
+    "name": null,
+    "gsax_rate": -0.0448,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8897,
+    "factor": 1.011,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "inj_away": [
+    {
+     "name": "Erik Gustafsson",
+     "ixg_pg": 0.087,
+     "toi": 19.7,
+     "basis": "toi",
+     "d_for": 0.014,
+     "d_against": 0.015
+    }
+   ],
+   "inj_home": [],
+   "inj_adj_away": 0.014,
+   "inj_adj_home": 0.0,
+   "inj_def_away": 0.015,
+   "inj_def_home": 0.0,
+   "rating_away": {
+    "att": 0.969,
+    "dfn": 0.97
+   },
+   "rating_home": {
+    "att": 1.002,
+    "dfn": 1.047
+   },
+   "soft": [],
+   "h2h": [
+    {
+     "date": "2026-11-07",
+     "away": "PIT",
+     "home": "LAK",
+     "score": "5:2",
+     "end": "REG"
+    }
+   ],
+   "id": 2026020554,
+   "date": "2026-12-17",
+   "start": "2026-12-18T00:00:00Z",
+   "p_home_reg_raw": 0.394,
+   "p_ot_home_raw": 0.521,
+   "missing": [
+    "goalie_away",
+    "goalie_home",
+    "odds"
+   ],
+   "incomplete": true,
+   "verdict": {
+    "fav": "home",
+    "p_fav": 0.54,
+    "level": "noodds"
+   }
+  },
+  {
+   "away": "DET",
+   "home": "WSH",
+   "lam_away": 3.06,
+   "lam_home": 3.36,
+   "p_home": 0.589,
+   "p_away": 0.411,
+   "p_ot": 0.216,
+   "p_home_reg": 0.469,
+   "p_away_reg": 0.316,
+   "exp_total": 6.58,
+   "line": 5.5,
+   "p_over": 0.619,
+   "p_under": 0.381,
+   "fair_home": 1.7,
+   "fair_away": 2.43,
+   "b2b_away": false,
+   "b2b_home": false,
+   "pacific_home": false,
+   "playoff": false,
+   "neutral": false,
+   "out_home": false,
+   "out_away": false,
+   "new_coach_home": false,
+   "new_coach_away": false,
+   "p_ot_home": 0.557,
+   "shares_home": [
+    0.514,
+    0.506
+   ],
+   "shares_away": [
+    0.502,
+    0.505
+   ],
+   "shares_adj": 0.057,
+   "goalie_away": {
+    "name": null,
+    "gsax_rate": -0.0029,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8939,
+    "factor": 1.001,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "goalie_home": {
+    "name": null,
+    "gsax_rate": 0.0397,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8962,
+    "factor": 0.99,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "inj_away": [],
+   "inj_home": [
+    {
+     "name": "Jakob Chychrun",
+     "ixg_pg": 0.193,
+     "toi": 23.4,
+     "basis": "toi",
+     "d_for": 0.026,
+     "d_against": 0.029
+    }
+   ],
+   "inj_adj_away": 0.0,
+   "inj_adj_home": 0.026,
+   "inj_def_away": 0.0,
+   "inj_def_home": 0.029,
+   "rating_away": {
+    "att": 0.933,
+    "dfn": 0.995
+   },
+   "rating_home": {
+    "att": 1.086,
+    "dfn": 1.046
+   },
+   "soft": [],
+   "h2h": [],
+   "id": 2026020555,
+   "date": "2026-12-17",
+   "start": "2026-12-18T00:00:00Z",
+   "p_home_reg_raw": 0.436,
+   "p_ot_home_raw": 0.557,
+   "missing": [
+    "goalie_away",
+    "goalie_home",
+    "odds"
+   ],
+   "incomplete": true,
+   "verdict": {
+    "fav": "home",
+    "p_fav": 0.589,
+    "level": "noodds"
+   }
+  },
+  {
+   "away": "SEA",
+   "home": "CBJ",
+   "lam_away": 2.84,
+   "lam_home": 3.37,
+   "p_home": 0.589,
+   "p_away": 0.411,
+   "p_ot": 0.217,
+   "p_home_reg": 0.462,
+   "p_away_reg": 0.321,
+   "exp_total": 6.37,
+   "line": 5.5,
+   "p_over": 0.587,
+   "p_under": 0.413,
+   "fair_home": 1.7,
+   "fair_away": 2.43,
+   "b2b_away": false,
+   "b2b_home": false,
+   "pacific_home": false,
+   "playoff": false,
+   "neutral": false,
+   "out_home": false,
+   "out_away": false,
+   "new_coach_home": false,
+   "new_coach_away": false,
+   "p_ot_home": 0.585,
+   "shares_home": [
+    0.483,
+    0.501
+   ],
+   "shares_away": [
+    0.452,
+    0.433
+   ],
+   "shares_adj": -0.147,
+   "goalie_away": {
+    "name": null,
+    "gsax_rate": -0.0155,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8953,
+    "factor": 1.004,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "goalie_home": {
+    "name": null,
+    "gsax_rate": 0.0406,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8976,
+    "factor": 0.99,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "inj_away": [
+    {
+     "name": "Jared McCann",
+     "ixg_pg": 0.317,
+     "toi": 16.1,
+     "basis": "xg",
+     "d_for": 0.032,
+     "d_against": 0.04
+    },
+    {
+     "name": "Mackie Samoskevich",
+     "ixg_pg": 0.237,
+     "toi": 15.6,
+     "basis": "xg",
+     "d_for": 0.024,
+     "d_against": 0.03
+    }
+   ],
+   "inj_home": [
+    {
+     "name": "Mathieu Olivier",
+     "ixg_pg": 0.235,
+     "toi": 15.2,
+     "basis": "xg",
+     "d_for": 0.022,
+     "d_against": 0.031
+    }
+   ],
+   "inj_adj_away": 0.055,
+   "inj_adj_home": 0.022,
+   "inj_def_away": 0.07,
+   "inj_def_home": 0.031,
+   "rating_away": {
+    "att": 0.952,
+    "dfn": 1.063
+   },
+   "rating_home": {
+    "att": 0.943,
+    "dfn": 1.008
+   },
+   "soft": [],
+   "h2h": [],
+   "id": 2026020556,
+   "date": "2026-12-17",
+   "start": "2026-12-18T00:00:00Z",
+   "p_home_reg_raw": 0.467,
+   "p_ot_home_raw": 0.585,
+   "missing": [
+    "goalie_away",
+    "goalie_home",
+    "odds"
+   ],
+   "incomplete": true,
+   "verdict": {
+    "fav": "home",
+    "p_fav": 0.589,
+    "level": "noodds"
+   }
+  },
+  {
+   "away": "TOR",
+   "home": "NJD",
+   "lam_away": 2.89,
+   "lam_home": 3.47,
+   "p_home": 0.645,
+   "p_away": 0.355,
+   "p_ot": 0.213,
+   "p_home_reg": 0.519,
+   "p_away_reg": 0.268,
+   "exp_total": 6.51,
+   "line": 5.5,
+   "p_over": 0.61,
+   "p_under": 0.39,
+   "fair_home": 1.55,
+   "fair_away": 2.82,
+   "b2b_away": false,
+   "b2b_home": false,
+   "pacific_home": false,
+   "playoff": false,
+   "neutral": false,
+   "out_home": false,
+   "out_away": false,
+   "new_coach_home": false,
+   "new_coach_away": false,
+   "p_ot_home": 0.592,
+   "shares_home": [
+    0.527,
+    0.531
+   ],
+   "shares_away": [
+    0.473,
+    0.471
+   ],
+   "shares_adj": 0.041,
+   "goalie_away": {
+    "name": null,
+    "gsax_rate": 0.0293,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8911,
+    "factor": 0.993,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "goalie_home": {
+    "name": null,
+    "gsax_rate": 0.0525,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8962,
+    "factor": 0.987,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "inj_away": [],
+   "inj_home": [
+    {
+     "name": "Jesper Bratt",
+     "ixg_pg": 0.247,
+     "toi": 17.0,
+     "basis": "xg",
+     "d_for": 0.021,
+     "d_against": 0.035
+    },
+    {
+     "name": "Brett Pesce",
+     "ixg_pg": 0.055,
+     "toi": 21.1,
+     "basis": "toi",
+     "d_for": 0.017,
+     "d_against": 0.022
+    }
+   ],
+   "inj_adj_away": 0.0,
+   "inj_adj_home": 0.038,
+   "inj_def_away": 0.0,
+   "inj_def_home": 0.057,
+   "rating_away": {
+    "att": 0.956,
+    "dfn": 1.028
+   },
+   "rating_home": {
+    "att": 1.105,
+    "dfn": 0.942
+   },
+   "soft": [],
+   "h2h": [
+    {
+     "date": "2026-11-08",
+     "away": "NJD",
+     "home": "TOR",
+     "score": "4:0",
+     "end": "REG"
+    }
+   ],
+   "id": 2026020553,
+   "date": "2026-12-17",
+   "start": "2026-12-18T00:30:00Z",
+   "p_home_reg_raw": 0.477,
+   "p_ot_home_raw": 0.592,
+   "missing": [
+    "goalie_away",
+    "goalie_home",
+    "odds"
+   ],
+   "incomplete": true,
+   "verdict": {
+    "fav": "home",
+    "p_fav": 0.645,
+    "level": "noodds"
+   }
+  },
+  {
+   "away": "DAL",
+   "home": "EDM",
+   "lam_away": 2.91,
+   "lam_home": 2.97,
+   "p_home": 0.527,
+   "p_away": 0.473,
+   "p_ot": 0.227,
+   "p_home_reg": 0.407,
+   "p_away_reg": 0.365,
+   "exp_total": 6.05,
+   "line": 5.5,
+   "p_over": 0.535,
+   "p_under": 0.465,
+   "fair_home": 1.9,
+   "fair_away": 2.11,
+   "b2b_away": false,
+   "b2b_home": false,
+   "pacific_home": false,
+   "playoff": false,
+   "neutral": false,
+   "out_home": false,
+   "out_away": false,
+   "new_coach_home": false,
+   "new_coach_away": false,
+   "p_ot_home": 0.525,
+   "shares_home": [
+    0.488,
+    0.49
+   ],
+   "shares_away": [
+    0.488,
+    0.494
+   ],
+   "shares_adj": 0.031,
+   "goalie_away": {
+    "name": null,
+    "gsax_rate": 0.0437,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.9001,
+    "factor": 0.989,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "goalie_home": {
+    "name": null,
+    "gsax_rate": 0.0078,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8943,
+    "factor": 0.998,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "inj_away": [
+    {
+     "name": "Matt Duchene",
+     "ixg_pg": 0.251,
+     "toi": null,
+     "basis": "xg",
+     "d_for": 0.013,
+     "d_against": 0.017
+    }
+   ],
+   "inj_home": [
+    {
+     "name": "Filip Hallander",
+     "ixg_pg": 0.223,
+     "toi": 10.3,
+     "basis": "xg",
+     "d_for": 0.023,
+     "d_against": 0.031
+    }
+   ],
+   "inj_adj_away": 0.013,
+   "inj_adj_home": 0.023,
+   "inj_def_away": 0.017,
+   "inj_def_home": 0.031,
+   "rating_away": {
+    "att": 0.976,
+    "dfn": 0.916
+   },
+   "rating_home": {
+    "att": 1.031,
+    "dfn": 0.956
+   },
+   "soft": [],
+   "h2h": [],
+   "id": 2026020557,
+   "date": "2026-12-17",
+   "start": "2026-12-18T01:00:00Z",
+   "p_home_reg_raw": 0.395,
+   "p_ot_home_raw": 0.525,
+   "missing": [
+    "goalie_away",
+    "goalie_home",
+    "odds"
+   ],
+   "incomplete": true,
+   "verdict": {
+    "fav": "home",
+    "p_fav": 0.527,
+    "level": "noodds"
+   }
+  },
+  {
+   "away": "CAR",
+   "home": "UTA",
+   "lam_away": 3.63,
+   "lam_home": 2.84,
+   "p_home": 0.324,
+   "p_away": 0.676,
+   "p_ot": 0.207,
+   "p_home_reg": 0.238,
+   "p_away_reg": 0.555,
+   "exp_total": 6.62,
+   "line": 5.5,
+   "p_over": 0.626,
+   "p_under": 0.374,
+   "fair_home": 3.09,
+   "fair_away": 1.48,
+   "b2b_away": false,
+   "b2b_home": false,
+   "pacific_home": false,
+   "playoff": false,
+   "neutral": false,
+   "out_home": false,
+   "out_away": false,
+   "new_coach_home": false,
+   "new_coach_away": false,
+   "p_ot_home": 0.416,
+   "shares_home": [
+    0.549,
+    0.533
+   ],
+   "shares_away": [
+    0.612,
+    0.593
+   ],
+   "shares_adj": -0.032,
+   "goalie_away": {
+    "name": null,
+    "gsax_rate": 0.0284,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8972,
+    "factor": 0.993,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "goalie_home": {
+    "name": null,
+    "gsax_rate": -0.0145,
+    "basis": "team",
+    "talent": 0.89,
+    "team_level": 0.8897,
+    "factor": 1.004,
+    "sv": null,
+    "gp": null,
+    "last": null
+   },
+   "inj_away": [],
+   "inj_home": [],
+   "inj_adj_away": 0.0,
+   "inj_adj_home": 0.0,
+   "inj_def_away": 0.0,
+   "inj_def_home": 0.0,
+   "rating_away": {
+    "att": 1.17,
+    "dfn": 0.867
+   },
+   "rating_home": {
+    "att": 1.032,
+    "dfn": 1.005
+   },
+   "soft": [],
+   "h2h": [],
+   "id": 2026020558,
+   "date": "2026-12-17",
+   "start": "2026-12-18T02:00:00Z",
+   "p_home_reg_raw": 0.284,
+   "p_ot_home_raw": 0.416,
+   "missing": [
+    "goalie_away",
+    "goalie_home",
+    "odds"
+   ],
+   "incomplete": true,
+   "verdict": {
+    "fav": "away",
+    "p_fav": 0.676,
     "level": "noodds"
    }
   }
  ],
  "teams": {
   "ANA": {
-   "gp": 32,
-   "gf_pg": 3.72,
-   "ga_pg": 3.84,
-   "sf_pg": 26.5,
-   "sa_pg": 25.6,
+   "gp": 33,
+   "gf_pg": 3.73,
+   "ga_pg": 3.82,
+   "sf_pg": 26.4,
+   "sa_pg": 25.5,
    "ppg": 33,
-   "ppga": 26,
-   "att": 1.049,
-   "dfn": 1.086,
-   "power": 0.966
+   "ppga": 28,
+   "att": 1.047,
+   "dfn": 1.081,
+   "power": 0.968
   },
   "BOS": {
-   "gp": 29,
-   "gf_pg": 3.52,
-   "ga_pg": 3.0,
-   "sf_pg": 27.1,
-   "sa_pg": 27.8,
-   "ppg": 21,
+   "gp": 30,
+   "gf_pg": 3.57,
+   "ga_pg": 2.93,
+   "sf_pg": 27.2,
+   "sa_pg": 28.0,
+   "ppg": 22,
    "ppga": 21,
-   "att": 1.022,
-   "dfn": 1.014,
-   "power": 1.007
+   "att": 1.025,
+   "dfn": 1.011,
+   "power": 1.014
   },
   "BUF": {
-   "gp": 30,
-   "gf_pg": 3.2,
-   "ga_pg": 3.4,
-   "sf_pg": 26.9,
-   "sa_pg": 27.6,
+   "gp": 31,
+   "gf_pg": 3.13,
+   "ga_pg": 3.39,
+   "sf_pg": 26.8,
+   "sa_pg": 27.7,
    "ppg": 15,
-   "ppga": 25,
-   "att": 1.007,
-   "dfn": 1.03,
-   "power": 0.977
+   "ppga": 27,
+   "att": 1.003,
+   "dfn": 1.031,
+   "power": 0.973
   },
   "CAR": {
    "gp": 30,
@@ -6692,45 +5783,45 @@
    "sa_pg": 22.4,
    "ppg": 28,
    "ppga": 15,
-   "att": 1.171,
+   "att": 1.17,
    "dfn": 0.867,
    "power": 1.35
   },
   "CBJ": {
-   "gp": 28,
-   "gf_pg": 2.54,
-   "ga_pg": 3.0,
-   "sf_pg": 26.5,
-   "sa_pg": 28.1,
-   "ppg": 10,
+   "gp": 29,
+   "gf_pg": 2.69,
+   "ga_pg": 3.03,
+   "sf_pg": 26.4,
+   "sa_pg": 28.3,
+   "ppg": 12,
    "ppga": 19,
-   "att": 0.933,
-   "dfn": 1.002,
-   "power": 0.931
+   "att": 0.943,
+   "dfn": 1.008,
+   "power": 0.936
   },
   "CGY": {
-   "gp": 32,
-   "gf_pg": 2.56,
-   "ga_pg": 3.59,
-   "sf_pg": 27.8,
-   "sa_pg": 29.5,
+   "gp": 33,
+   "gf_pg": 2.58,
+   "ga_pg": 3.55,
+   "sf_pg": 27.7,
+   "sa_pg": 29.8,
    "ppg": 17,
    "ppga": 20,
    "att": 0.904,
-   "dfn": 1.059,
-   "power": 0.854
+   "dfn": 1.061,
+   "power": 0.852
   },
   "CHI": {
-   "gp": 32,
-   "gf_pg": 2.5,
-   "ga_pg": 3.75,
-   "sf_pg": 22.3,
-   "sa_pg": 30.1,
+   "gp": 33,
+   "gf_pg": 2.48,
+   "ga_pg": 3.79,
+   "sf_pg": 22.5,
+   "sa_pg": 30.2,
    "ppg": 20,
    "ppga": 19,
-   "att": 0.889,
-   "dfn": 1.086,
-   "power": 0.819
+   "att": 0.891,
+   "dfn": 1.092,
+   "power": 0.816
   },
   "COL": {
    "gp": 31,
@@ -6742,7 +5833,7 @@
    "ppga": 15,
    "att": 1.126,
    "dfn": 0.919,
-   "power": 1.225
+   "power": 1.226
   },
   "DAL": {
    "gp": 30,
@@ -6765,32 +5856,32 @@
    "ppg": 15,
    "ppga": 22,
    "att": 0.933,
-   "dfn": 0.994,
+   "dfn": 0.995,
    "power": 0.938
   },
   "EDM": {
-   "gp": 33,
-   "gf_pg": 3.79,
-   "ga_pg": 2.88,
-   "sf_pg": 25.4,
-   "sa_pg": 26.8,
-   "ppg": 32,
+   "gp": 34,
+   "gf_pg": 3.76,
+   "ga_pg": 2.82,
+   "sf_pg": 25.5,
+   "sa_pg": 26.7,
+   "ppg": 34,
    "ppga": 22,
-   "att": 1.03,
-   "dfn": 0.958,
-   "power": 1.075
+   "att": 1.031,
+   "dfn": 0.956,
+   "power": 1.079
   },
   "FLA": {
-   "gp": 31,
-   "gf_pg": 3.29,
-   "ga_pg": 2.87,
+   "gp": 32,
+   "gf_pg": 3.25,
+   "ga_pg": 2.78,
    "sf_pg": 28.6,
    "sa_pg": 25.2,
    "ppg": 26,
    "ppga": 19,
-   "att": 1.019,
-   "dfn": 0.983,
-   "power": 1.037
+   "att": 1.014,
+   "dfn": 0.974,
+   "power": 1.041
   },
   "LAK": {
    "gp": 28,
@@ -6800,33 +5891,33 @@
    "sa_pg": 27.9,
    "ppg": 21,
    "ppga": 26,
-   "att": 0.968,
+   "att": 0.969,
    "dfn": 0.97,
    "power": 0.998
   },
   "MIN": {
-   "gp": 33,
-   "gf_pg": 3.52,
-   "ga_pg": 2.48,
-   "sf_pg": 27.8,
-   "sa_pg": 25.5,
+   "gp": 34,
+   "gf_pg": 3.53,
+   "ga_pg": 2.62,
+   "sf_pg": 28.1,
+   "sa_pg": 25.4,
    "ppg": 24,
-   "ppga": 21,
-   "att": 1.055,
-   "dfn": 0.903,
-   "power": 1.169
+   "ppga": 23,
+   "att": 1.06,
+   "dfn": 0.912,
+   "power": 1.162
   },
   "MTL": {
-   "gp": 32,
-   "gf_pg": 2.78,
-   "ga_pg": 3.03,
-   "sf_pg": 27.8,
+   "gp": 33,
+   "gf_pg": 2.79,
+   "ga_pg": 3.06,
+   "sf_pg": 27.7,
    "sa_pg": 26.8,
-   "ppg": 13,
+   "ppg": 15,
    "ppga": 25,
-   "att": 0.997,
-   "dfn": 0.997,
-   "power": 1.0
+   "att": 0.992,
+   "dfn": 0.994,
+   "power": 0.998
   },
   "NJD": {
    "gp": 32,
@@ -6837,32 +5928,32 @@
    "ppg": 23,
    "ppga": 21,
    "att": 1.105,
-   "dfn": 0.943,
-   "power": 1.172
+   "dfn": 0.942,
+   "power": 1.173
   },
   "NSH": {
-   "gp": 31,
-   "gf_pg": 3.23,
-   "ga_pg": 3.03,
+   "gp": 32,
+   "gf_pg": 3.28,
+   "ga_pg": 2.97,
    "sf_pg": 27.0,
-   "sa_pg": 29.0,
-   "ppg": 24,
+   "sa_pg": 28.9,
+   "ppg": 25,
    "ppga": 8,
-   "att": 1.009,
-   "dfn": 0.984,
-   "power": 1.026
+   "att": 1.011,
+   "dfn": 0.978,
+   "power": 1.034
   },
   "NYI": {
-   "gp": 30,
-   "gf_pg": 2.93,
+   "gp": 31,
+   "gf_pg": 2.9,
    "ga_pg": 2.87,
-   "sf_pg": 26.0,
-   "sa_pg": 28.8,
+   "sf_pg": 26.5,
+   "sa_pg": 28.7,
    "ppg": 13,
    "ppga": 14,
-   "att": 0.949,
-   "dfn": 1.0,
-   "power": 0.949
+   "att": 0.952,
+   "dfn": 0.999,
+   "power": 0.953
   },
   "NYR": {
    "gp": 31,
@@ -6877,16 +5968,16 @@
    "power": 0.972
   },
   "OTT": {
-   "gp": 33,
-   "gf_pg": 3.27,
-   "ga_pg": 2.73,
-   "sf_pg": 25.7,
-   "sa_pg": 26.4,
+   "gp": 34,
+   "gf_pg": 3.32,
+   "ga_pg": 2.71,
+   "sf_pg": 25.5,
+   "sa_pg": 26.1,
    "ppg": 14,
    "ppga": 21,
-   "att": 1.015,
-   "dfn": 0.923,
-   "power": 1.1
+   "att": 1.022,
+   "dfn": 0.92,
+   "power": 1.111
   },
   "PHI": {
    "gp": 33,
@@ -6901,28 +5992,28 @@
    "power": 0.948
   },
   "PIT": {
-   "gp": 31,
-   "gf_pg": 3.13,
-   "ga_pg": 3.58,
-   "sf_pg": 28.0,
+   "gp": 32,
+   "gf_pg": 3.03,
+   "ga_pg": 3.53,
+   "sf_pg": 27.9,
    "sa_pg": 27.4,
    "ppg": 15,
    "ppga": 17,
-   "att": 1.01,
-   "dfn": 1.053,
-   "power": 0.959
+   "att": 1.002,
+   "dfn": 1.047,
+   "power": 0.956
   },
   "SEA": {
-   "gp": 29,
-   "gf_pg": 3.31,
-   "ga_pg": 3.55,
-   "sf_pg": 24.2,
-   "sa_pg": 30.0,
-   "ppg": 16,
+   "gp": 30,
+   "gf_pg": 3.3,
+   "ga_pg": 3.63,
+   "sf_pg": 23.8,
+   "sa_pg": 30.2,
+   "ppg": 17,
    "ppga": 27,
    "att": 0.952,
-   "dfn": 1.057,
-   "power": 0.901
+   "dfn": 1.063,
+   "power": 0.895
   },
   "SJS": {
    "gp": 35,
@@ -6937,28 +6028,28 @@
    "power": 0.852
   },
   "STL": {
-   "gp": 31,
-   "gf_pg": 3.39,
-   "ga_pg": 3.1,
+   "gp": 32,
+   "gf_pg": 3.31,
+   "ga_pg": 3.09,
    "sf_pg": 26.0,
-   "sa_pg": 30.1,
-   "ppg": 17,
-   "ppga": 18,
-   "att": 0.992,
+   "sa_pg": 29.9,
+   "ppg": 18,
+   "ppga": 19,
+   "att": 0.987,
    "dfn": 0.997,
-   "power": 0.995
+   "power": 0.99
   },
   "TBL": {
-   "gp": 29,
-   "gf_pg": 3.21,
-   "ga_pg": 2.97,
-   "sf_pg": 28.3,
-   "sa_pg": 24.3,
+   "gp": 30,
+   "gf_pg": 3.13,
+   "ga_pg": 3.03,
+   "sf_pg": 28.5,
+   "sa_pg": 24.5,
    "ppg": 17,
-   "ppga": 16,
-   "att": 1.045,
-   "dfn": 0.948,
-   "power": 1.103
+   "ppga": 17,
+   "att": 1.041,
+   "dfn": 0.951,
+   "power": 1.094
   },
   "TOR": {
    "gp": 32,
@@ -6973,64 +6064,64 @@
    "power": 0.93
   },
   "UTA": {
-   "gp": 32,
-   "gf_pg": 3.28,
-   "ga_pg": 3.59,
-   "sf_pg": 28.9,
+   "gp": 33,
+   "gf_pg": 3.27,
+   "ga_pg": 3.52,
+   "sf_pg": 28.8,
    "sa_pg": 25.8,
-   "ppg": 27,
-   "ppga": 28,
+   "ppg": 28,
+   "ppga": 29,
    "att": 1.032,
-   "dfn": 1.01,
-   "power": 1.022
+   "dfn": 1.005,
+   "power": 1.027
   },
   "VAN": {
-   "gp": 33,
-   "gf_pg": 2.67,
-   "ga_pg": 4.42,
-   "sf_pg": 22.2,
-   "sa_pg": 30.2,
+   "gp": 34,
+   "gf_pg": 2.62,
+   "ga_pg": 4.44,
+   "sf_pg": 22.4,
+   "sa_pg": 30.1,
    "ppg": 22,
-   "ppga": 43,
-   "att": 0.896,
+   "ppga": 44,
+   "att": 0.892,
    "dfn": 1.17,
-   "power": 0.766
+   "power": 0.762
   },
   "VGK": {
-   "gp": 32,
-   "gf_pg": 3.56,
-   "ga_pg": 2.94,
-   "sf_pg": 29.2,
-   "sa_pg": 26.0,
+   "gp": 33,
+   "gf_pg": 3.52,
+   "ga_pg": 3.0,
+   "sf_pg": 28.8,
+   "sa_pg": 25.7,
    "ppg": 30,
    "ppga": 16,
-   "att": 1.053,
-   "dfn": 0.948,
-   "power": 1.111
+   "att": 1.048,
+   "dfn": 0.955,
+   "power": 1.098
   },
   "WPG": {
-   "gp": 33,
-   "gf_pg": 3.12,
-   "ga_pg": 3.27,
-   "sf_pg": 26.5,
+   "gp": 34,
+   "gf_pg": 3.18,
+   "ga_pg": 3.24,
+   "sf_pg": 26.7,
    "sa_pg": 28.6,
    "ppg": 21,
    "ppga": 23,
-   "att": 0.997,
+   "att": 1.002,
    "dfn": 1.018,
-   "power": 0.979
+   "power": 0.984
   },
   "WSH": {
-   "gp": 28,
-   "gf_pg": 3.71,
-   "ga_pg": 3.54,
-   "sf_pg": 28.8,
-   "sa_pg": 26.4,
+   "gp": 29,
+   "gf_pg": 3.79,
+   "ga_pg": 3.52,
+   "sf_pg": 29.0,
+   "sa_pg": 25.9,
    "ppg": 21,
-   "ppga": 18,
-   "att": 1.08,
+   "ppga": 19,
+   "att": 1.086,
    "dfn": 1.046,
-   "power": 1.033
+   "power": 1.038
   }
  },
  "unmatched": {
