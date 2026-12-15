@@ -44,25 +44,24 @@ def norm(s):
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
 
 
-def main():
-    now = dt.datetime.now(dt.timezone.utc)
-    D = load(f"{SITE}/data.json", {})
-    NR = load(f"{SITE}/names_ru.json", {}) or {}
-    feed = (load(f"{TG}/feed.json", {}) or {}).get("items", [])
-    queue = (load(f"{TG}/news_queue.json", {}) or {}).get("items", [])
-    state = load(f"{TG}/state.json", {}) or {}
+def active_news_queue(queue, posted, now):
+    today = now.astimezone(MSK).date()
+    for q in queue:
+        if q.get("tg") is False or f"feed:{q.get('id')}" in posted or f"news:{q.get('url')}" in posted:
+            continue
+        ready = dt.datetime.fromisoformat((q.get("ready") or q.get("written") or now.isoformat()).replace("Z", "+00:00"))
+        if ready.astimezone(MSK).date() <= today and now < ready + dt.timedelta(hours=10):
+            yield q, ready
+
+
+def build_candidates(D, NR, feed, queue, state, stories, now):
+    """Build the existing editorial shortlist without filesystem writes."""
     P = state.get("posted") or {}
     done_ids = {q.get("id") for q in queue} | {k[5:] for k in P if k.startswith("feed:")}
     site_urls = {n.get("url") for n in (D.get("news") or []) + queue} | {k[5:] for k in P if k.startswith("news:")}
     today = now.astimezone(MSK).date()
     fed_today = sum(t.astimezone(MSK).date() == today for t in published_news_times(P))
-    queued = []
-    for q in queue:
-        if q.get("tg") is False or f"feed:{q.get('id')}" in P or f"news:{q.get('url')}" in P:
-            continue
-        ready = dt.datetime.fromisoformat((q.get("ready") or q.get("written") or now.isoformat()).replace("Z", "+00:00"))
-        if ready.astimezone(MSK).date() <= today and now < ready + dt.timedelta(hours=10):
-            queued.append(q)
+    queued_count = sum(1 for _ in active_news_queue(queue, P, now))
 
     # кто есть кто
     rus = {x["name"] for x in D.get("russians") or []}
@@ -132,19 +131,39 @@ def main():
                           teams=[dict(abbr=t, place=f"{place[t][0]}-е, {place[t][1]}", pts=place[t][2], gp=place[t][3]) for t in teams if t in place]))
     cands.sort(key=lambda c: (c["tier"], str(c.get("time") or "")), reverse=False)
     cands = sorted(cands, key=lambda c: (c["tier"], -(dt.datetime.fromisoformat(str(c["time"]).replace("Z", "+00:00")).timestamp() if c.get("time") else 0)))[:12]
-    left = FEED_CAP - fed_today - len(queued)
+    left = FEED_CAP - fed_today - queued_count
     if not cands:
         status = "empty"
     elif left <= 0:
         status = "site"  # канал на сегодня полон — пишем только для сайта (tg = false)
     else:
         status = "ok"
-    out = dict(t=now.strftime("%Y-%m-%dT%H:%M:%SZ"), status=status, cap=FEED_CAP, posted_today=fed_today, queued_not_posted=len(queued),
-               slots_left=max(0, left), msk_now=now.astimezone(MSK).strftime("%H:%M"),
-               recent_titles=[q.get("title") for q in queue[-16:]] + [x.get("title") for x in (load(f"{SITE}/stories.json", []) or [])[:4] if isinstance(x, dict)], morning_site_news=[n.get("title") for n in D.get("news") or []],
-               candidates=cands)
+    return dict(
+        t=now.strftime("%Y-%m-%dT%H:%M:%SZ"), status=status, cap=FEED_CAP,
+        posted_today=fed_today, queued_not_posted=queued_count, slots_left=max(0, left),
+        msk_now=now.astimezone(MSK).strftime("%H:%M"),
+        recent_titles=[q.get("title") for q in queue[-16:]]
+        + [x.get("title") for x in stories[:4] if isinstance(x, dict)],
+        morning_site_news=[n.get("title") for n in D.get("news") or []],
+        candidates=cands,
+    )
+
+
+def main():
+    out = build_candidates(
+        load(f"{SITE}/data.json", {}),
+        load(f"{SITE}/names_ru.json", {}) or {},
+        (load(f"{TG}/feed.json", {}) or {}).get("items", []),
+        (load(f"{TG}/news_queue.json", {}) or {}).get("items", []),
+        load(f"{TG}/state.json", {}) or {},
+        load(f"{SITE}/stories.json", []) or [],
+        dt.datetime.now(dt.timezone.utc),
+    )
     json.dump(out, open(f"{TG}/news_candidates.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"news_candidates: {status}, кандидатов {len(cands)} (уровни {[c['tier'] for c in cands]}), сегодня вышло {fed_today}, в очереди {len(queued)}")
+    candidates = out["candidates"]
+    tiers = [item["tier"] for item in candidates]
+    print(f"news_candidates: {out['status']}, кандидатов {len(candidates)} (уровни {tiers}), "
+          f"сегодня вышло {out['posted_today']}, в очереди {out['queued_not_posted']}")
 
 
 if __name__ == "__main__":
