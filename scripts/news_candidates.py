@@ -61,7 +61,10 @@ def build_candidates(D, NR, feed, queue, state, stories, now):
     site_urls = {n.get("url") for n in (D.get("news") or []) + queue} | {k[5:] for k in P if k.startswith("news:")}
     today = now.astimezone(MSK).date()
     fed_today = sum(t.astimezone(MSK).date() == today for t in published_news_times(P))
-    queued_count = sum(1 for _ in active_news_queue(queue, P, now))
+    urgent_keys = set(state.get("urgent_news") or [])
+    counted_today = sum(t.astimezone(MSK).date() == today for t in published_news_times(P, urgent_keys))
+    pending = list(active_news_queue(queue, P, now))
+    counted_pending = sum(q.get("urgent") is not True for q, _ in pending)
 
     # кто есть кто
     rus = {x["name"] for x in D.get("russians") or []}
@@ -131,7 +134,7 @@ def build_candidates(D, NR, feed, queue, state, stories, now):
                           teams=[dict(abbr=t, place=f"{place[t][0]}-е, {place[t][1]}", pts=place[t][2], gp=place[t][3]) for t in teams if t in place]))
     cands.sort(key=lambda c: (c["tier"], str(c.get("time") or "")), reverse=False)
     cands = sorted(cands, key=lambda c: (c["tier"], -(dt.datetime.fromisoformat(str(c["time"]).replace("Z", "+00:00")).timestamp() if c.get("time") else 0)))[:12]
-    left = FEED_CAP - fed_today - queued_count
+    left = FEED_CAP - counted_today - counted_pending
     if not cands:
         status = "empty"
     elif left <= 0:
@@ -140,7 +143,8 @@ def build_candidates(D, NR, feed, queue, state, stories, now):
         status = "ok"
     return dict(
         t=now.strftime("%Y-%m-%dT%H:%M:%SZ"), status=status, cap=FEED_CAP,
-        posted_today=fed_today, queued_not_posted=queued_count, slots_left=max(0, left),
+        posted_today=fed_today, urgent_posted_today=fed_today - counted_today,
+        queued_not_posted=len(pending), slots_left=max(0, left),
         msk_now=now.astimezone(MSK).strftime("%H:%M"),
         recent_titles=[q.get("title") for q in queue[-16:]]
         + [x.get("title") for x in stories[:4] if isinstance(x, dict)],

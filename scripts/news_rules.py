@@ -7,6 +7,6 @@ FEED_GAP = 75
 NEWS_PREFIXES = ("feed:", "news:")
 
 
-def published_news_times(posted):
+def published_news_times(posted, excluded_keys=()):
     return [datetime.fromisoformat(t.replace("Z", "+00:00"))
-            for key, t in posted.items() if key.startswith(NEWS_PREFIXES)]
+            for key, t in posted.items() if key.startswith(NEWS_PREFIXES) and key not in excluded_keys]

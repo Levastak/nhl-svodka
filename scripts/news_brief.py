@@ -96,7 +96,7 @@ def make_brief(data, names, feed, queue, state, stories, now, feed_time):
         + ([last_post + dt.timedelta(minutes=20)] if last_post else [])
     )
     return {
-        **{k: classic[k] for k in ("t", "cap", "posted_today", "queued_not_posted",
+        **{k: classic[k] for k in ("t", "cap", "posted_today", "urgent_posted_today", "queued_not_posted",
                                    "slots_left", "msk_now", "recent_titles", "morning_site_news")},
         "shortlist_status": classic["status"],
         "feed_updated": feed_time,

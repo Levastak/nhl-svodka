@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import tg
+from news_candidates import build_candidates
 
 
 class PublicationRules(unittest.TestCase):
@@ -60,7 +61,8 @@ class PublicationRules(unittest.TestCase):
         self.assertEqual([method for method, _ in calls], ["editMessageMedia", "editMessageText"])
         self.assertTrue(all(fields["message_id"] == 296 for _, fields in calls))
 
-    def run_auto(self, local_time, key="feed:new", gap_minutes=60, posted=None, hot=False):
+    def run_auto(self, local_time, key="feed:new", gap_minutes=60, posted=None, hot=False,
+                 urgent=False):
         now = dt.datetime.fromisoformat(local_time).astimezone(dt.timezone.utc)
 
         class Clock(dt.datetime):
@@ -69,7 +71,7 @@ class PublicationRules(unittest.TestCase):
                 return now.astimezone(tz) if tz else now.replace(tzinfo=None)
 
         item = {"key": key, "due": now - dt.timedelta(hours=1),
-                "expires": now + dt.timedelta(hours=1), "text": "Проверяемый пост", "hot": hot}
+                "expires": now + dt.timedelta(hours=1), "text": "Проверяемый пост", "hot": hot, "urgent": urgent}
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             site, queue = root / "site", root / "tg"
@@ -130,6 +132,25 @@ class PublicationRules(unittest.TestCase):
         self.assertEqual(calls, 0)
         calls, state = self.run_auto("2026-10-18T18:15:00+03:00", posted=posted, hot=True)
         self.assertEqual(calls, 1)
+
+    def test_urgent_news_bypasses_daily_cap_and_respects_news_gap(self):
+        start = dt.datetime(2026, 10, 18, 3, 45, tzinfo=dt.timezone.utc)
+        posted = {f"feed:{i}": (start + dt.timedelta(minutes=75 * i)).isoformat() for i in range(10)}
+        calls, _ = self.run_auto("2026-10-18T19:14:00+03:00", posted=posted, urgent=True)
+        self.assertEqual(calls, 0)
+        calls, state = self.run_auto("2026-10-18T19:15:00+03:00", posted=posted, urgent=True)
+        self.assertEqual(calls, 1)
+        self.assertEqual(state["urgent_news"], ["feed:new"])
+
+    def test_urgent_news_does_not_use_regular_slots(self):
+        now = dt.datetime.fromisoformat("2026-10-18T19:00:00+03:00")
+        posted = {"feed:urgent": (now - dt.timedelta(hours=2)).isoformat()}
+        queue = [{"id": "pending", "ready": now.isoformat(), "urgent": True}]
+        brief = build_candidates({}, {}, [], queue, {"posted": posted, "urgent_news": list(posted)}, [], now)
+        self.assertEqual(brief["posted_today"], 1)
+        self.assertEqual(brief["urgent_posted_today"], 1)
+        self.assertEqual(brief["queued_not_posted"], 1)
+        self.assertEqual(brief["slots_left"], 10)
 
     def test_site_lead_and_editorial_queue_share_daily_cap(self):
         start = dt.datetime(2026, 10, 18, tzinfo=dt.timezone.utc)

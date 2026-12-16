@@ -802,7 +802,7 @@ def build(D, A, M, E, S, N, *, reuse_number=False):
         if clips:
             txt = f"<b>{e(q.get('title'))}</b>\n\n{e(q['text'])}\n\n<i>Кадры трансляции: НХЛ / ТНТ Спортс</i>"
         out.append(dict(key=f"feed:{q['id']}", due=ready, expires=ready + dt.timedelta(hours=10), text=txt + FOOT, photo=q.get("image"),
-                        video=dict(clips=clips) if clips else None, hot=bool(q.get("hot")),
+                        video=dict(clips=clips) if clips else None, hot=bool(q.get("hot")), urgent=q.get("urgent") is True,
                         duplicate_of=f"news:{q['url']}" if q.get("url") else None))
     # 8. Вечером передумали
     fin = D.get("final") or {}
@@ -974,6 +974,7 @@ def main(mode, arg=None):
         if mode == "discover" or not cfg.get("chat_id"):
             return
     chat = cfg["chat_id"]
+    urgent_news = set(state.get("urgent_news") or [])
 
     def post(x):
         try:
@@ -994,6 +995,8 @@ def main(mode, arg=None):
                 ids = send(chat, x["text"], images=imgs[:1], photo_url=None if imgs and imgs[0] else x.get("photo"))
             P[x["key"]] = LOG["t"]
             MSG[x["key"]] = ids
+            if x.get("urgent") and x["key"].startswith(NEWS_PREFIXES):
+                urgent_news.add(x["key"])
             if x.get("num_sig"):
                 state["num_hist"] = (state.get("num_hist") or [])[-6:] + [x["num_sig"]]
             state["last_post"] = dt.datetime.now(dt.timezone.utc).isoformat()
@@ -1122,15 +1125,15 @@ def main(mode, arg=None):
         due = [x for x in due if x.get("expires") or (now - x["due"]).total_seconds() < 8 * 3600]
         due = [x for x in due if not (x["key"].startswith("video:") and
                all(str(clip["id"]) in covered_clips for clip in x["video"]["clips"]))]
-        # лента новостей (решение Льва 17.10): не больше FEED_CAP в день ВСЕГО, включая горячие; hot — только первыми в очереди;
-        # между новостями ленты — не меньше FEED_GAP минут
+        # Срочные исключения не расходуют суточный лимит. Интервал общий для всех новостей.
         today = now.astimezone(MSK).date()
-        feed_t = published_news_times(P)
-        fed = sum(1 for t in feed_t if t.astimezone(MSK).date() == today)
-        feed_gap = min(((now - t).total_seconds() / 60 for t in feed_t), default=999)
-        if fed >= FEED_CAP or feed_gap < FEED_GAP:
+        fed = sum(t.astimezone(MSK).date() == today for t in published_news_times(P, urgent_news))
+        last_news = max(published_news_times(P), default=None)
+        if last_news and now - last_news < dt.timedelta(minutes=FEED_GAP):
             due = [x for x in due if not x["key"].startswith(NEWS_PREFIXES)]
-        due.sort(key=lambda x: (not x.get("hot"), not x["key"].startswith("result:"), x["due"]))
+        elif fed >= FEED_CAP:
+            due = [x for x in due if x.get("urgent") or not x["key"].startswith(NEWS_PREFIXES)]
+        due.sort(key=lambda x: (not x.get("urgent"), not x.get("hot"), not x["key"].startswith("result:"), x["due"]))
         if due and not state.get("paused"):
             x = due[0]
             if gap >= 20:
@@ -1138,6 +1141,8 @@ def main(mode, arg=None):
     cut = (now - dt.timedelta(days=30)).strftime("%Y-%m-%d")
     state["posted"] = {k: v for k, v in P.items() if v[:10] >= cut}
     state["messages"] = {k: v for k, v in MSG.items() if k in state["posted"]}
+    if urgent_news or "urgent_news" in state:
+        state["urgent_news"] = sorted(urgent_news.intersection(state["posted"]))
     if covered_clips:
         state["video_clips"] = {k: v for k, v in covered_clips.items() if v[:10] >= cut}
     save(f"{TG}/state.json", state)
