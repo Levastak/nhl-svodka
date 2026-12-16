@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-FEED_CAP = 5
+FEED_CAP = 10
 FEED_GAP = 75
 NEWS_PREFIXES = ("feed:", "news:")
 

@@ -113,10 +113,16 @@ class PublicationRules(unittest.TestCase):
         self.assertEqual(calls, 1)
 
     def test_hot_news_does_not_bypass_daily_cap(self):
-        posted = {f"feed:{i}": f"2026-10-18T{8+i:02}:00:00Z" for i in range(5)}
+        start = dt.datetime(2026, 10, 18, tzinfo=dt.timezone.utc)
+        posted = {f"feed:{i}": (start + dt.timedelta(minutes=75 * i)).isoformat() for i in range(9)}
         calls, state = self.run_auto("2026-10-18T19:00:00+03:00", posted=posted, hot=True)
+        self.assertEqual(calls, 1)
+        self.assertEqual(len(state["posted"]), 10)
+
+        calls, state = self.run_auto("2026-10-18T20:15:00+03:00", key="feed:next",
+                                     posted=state["posted"], hot=True)
         self.assertEqual(calls, 0)
-        self.assertEqual(len(state["posted"]), 5)
+        self.assertEqual(len(state["posted"]), 10)
 
     def test_hot_news_does_not_bypass_seventy_five_minute_gap(self):
         posted = {"feed:previous": "2026-10-18T14:00:00Z"}
@@ -126,10 +132,11 @@ class PublicationRules(unittest.TestCase):
         self.assertEqual(calls, 1)
 
     def test_site_lead_and_editorial_queue_share_daily_cap(self):
-        posted = {f"feed:{i}": f"2026-10-18T{8+i:02}:00:00Z" for i in range(5)}
+        start = dt.datetime(2026, 10, 18, tzinfo=dt.timezone.utc)
+        posted = {f"feed:{i}": (start + dt.timedelta(minutes=75 * i)).isoformat() for i in range(10)}
         calls, _ = self.run_auto("2026-10-18T19:00:00+03:00", key="news:site-lead", posted=posted)
         self.assertEqual(calls, 0)
-        posted["news:site-lead"] = posted.pop("feed:4")
+        posted["news:site-lead"] = posted.pop("feed:9")
         calls, _ = self.run_auto("2026-10-18T19:00:00+03:00", posted=posted)
         self.assertEqual(calls, 0)
 
