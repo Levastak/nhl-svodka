@@ -14,6 +14,19 @@ from news_candidates import build_candidates
 
 
 class PublicationRules(unittest.TestCase):
+    def test_news_missing_photo_is_not_sent(self):
+        with patch.object(tg, "_call") as api:
+            with self.assertRaisesRegex(ValueError, "нужно фото"):
+                tg.send(1, "Новость", require_photo=True)
+            api.assert_not_called()
+
+    def test_news_rejected_photo_does_not_fall_back_to_text(self):
+        with patch.object(tg, "_call", side_effect=RuntimeError("failed to get HTTP URL content")) as api:
+            with self.assertRaisesRegex(RuntimeError, "failed to get HTTP URL content"):
+                tg.send(1, "Новость", photo_url="https://example.com/news.jpg", require_photo=True)
+            self.assertEqual(api.call_count, 1)
+            self.assertEqual(api.call_args.args[0], "sendPhoto")
+
     def run_news_recard(self, text, media_error=False):
         key = "feed:existing"
         photo = "https://example.com/replacement.jpg"

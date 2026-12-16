@@ -137,11 +137,13 @@ def _call(method, fields, files=None):
     return j["result"]
 
 
-def send(chat, text, images=None, photo_url=None):
+def send(chat, text, images=None, photo_url=None, *, require_photo=False):
     """Пост: альбом из картинок (подпись у первой), одна картинка, фото по адресу или текст. Возвращает id сообщений."""
     images = [p for p in images or [] if p]
     import re as _re
     vis = len(_re.sub("<[^>]+>", "", html.unescape(text)))
+    if require_photo and (vis > 1024 or not (photo_url or images)):
+        raise ValueError("Для новости нужно фото и подпись до 1024 знаков")
     if vis > 1024 and images:
         url = host(images[0])
         if url:
@@ -164,6 +166,8 @@ def send(chat, text, images=None, photo_url=None):
             r = _call("sendPhoto", dict(chat_id=chat, photo=photo_url, caption=text, parse_mode="HTML"))
             return [r["message_id"]]
     except Exception as ex:
+        if require_photo:
+            raise
         LOG["fail"].append(f"картинка не ушла, шлю текстом: {ex}"[:200])
     r = _call("sendMessage", dict(chat_id=chat, text=text, parse_mode="HTML", link_preview_options={"is_disabled": True}))
     return [r["message_id"]]
@@ -992,7 +996,8 @@ def main(mode, arg=None):
                     LOG["fail"].append(f"{x['key']}: видео недоступно, отправляю карточку: {ex}"[:250])
             if ids is None:
                 imgs = cards([s for s in x.get("specs") or [] if s], D) if x.get("specs") else []
-                ids = send(chat, x["text"], images=imgs[:1], photo_url=None if imgs and imgs[0] else x.get("photo"))
+                ids = send(chat, x["text"], images=imgs[:1], photo_url=None if imgs and imgs[0] else x.get("photo"),
+                           require_photo=x["key"].startswith(NEWS_PREFIXES))
             P[x["key"]] = LOG["t"]
             MSG[x["key"]] = ids
             if x.get("urgent") and x["key"].startswith(NEWS_PREFIXES):
